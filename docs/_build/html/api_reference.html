@@ -5530,8 +5530,9 @@ simulated one speak the same names.</p>
 <dd><p>Bases: <a class="reference internal" href="#pySEA.rayTEM.seashells.SEASerializable" title="pySEA.rayTEM.seashells.SEASerializable"><code class="xref py py-class docutils literal notranslate"><span class="pre">SEASerializable</span></code></a></p>
 <p>A set of axial aberration coefficients, and the phase they produce.</p>
 <p>Coefficients are <strong>complex</strong>: for a term of multiplicity <code class="docutils literal notranslate"><span class="pre">m</span></code> the two
-components fix both size and orientation, exactly as a Nion file’s
-<code class="docutils literal notranslate"><span class="pre">C12.a</span></code> / <code class="docutils literal notranslate"><span class="pre">C12.b</span></code> pair does. The contribution to the phase is</p>
+components fix both size and orientation, exactly as the <code class="docutils literal notranslate"><span class="pre">C12.ax</span></code> /
+<code class="docutils literal notranslate"><span class="pre">C12.ay</span></code> pair in sea-eco metadata does (corrector axes; a Nion file’s
+<code class="docutils literal notranslate"><span class="pre">C12.a</span></code> / <code class="docutils literal notranslate"><span class="pre">C12.b</span></code>). The contribution to the phase is</p>
 <div class="math notranslate nohighlight">
 \[\frac{\theta^{n+1}}{n+1}\,\big(a\cos m\phi + b\sin m\phi\big),
 \qquad C_{n,m} = a + ib\]</div>
@@ -5760,14 +5761,16 @@ ever one stored convention.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="id7">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_metadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">metadata</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pySEA.rayTEM.aberrations.Aberrations" title="pySEA.rayTEM.aberrations.Aberrations"><span class="pre">Aberrations</span></a></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/aberrations.html#Aberrations.from_metadata"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id7" title="Link to this definition"></a></dt>
-<dd><p>Read coefficients as sea-eco’s swift reader stores them.</p>
-<p>A Nion file carries each term’s two components under separate keys,
-<code class="docutils literal notranslate"><span class="pre">C12.a</span></code> and <code class="docutils literal notranslate"><span class="pre">C12.b</span></code>, with the rotationally symmetric ones (<code class="docutils literal notranslate"><span class="pre">C10</span></code>,
-<code class="docutils literal notranslate"><span class="pre">C30</span></code>) as a single value. This performs the <code class="docutils literal notranslate"><span class="pre">a</span></code>/<code class="docutils literal notranslate"><span class="pre">b</span></code> → complex
-step the reader itself leaves as a TODO.</p>
+<dd><p>Read coefficients as sea-eco’s readers store them.</p>
+<p>Each term’s two components sit under separate keys, <code class="docutils literal notranslate"><span class="pre">C12.ax</span></code> and
+<code class="docutils literal notranslate"><span class="pre">C12.ay</span></code> (cosine and sine in the corrector’s axes, sea-eco
+instrument-metadata INST-6), with the rotationally symmetric ones
+(<code class="docutils literal notranslate"><span class="pre">C10</span></code>, <code class="docutils literal notranslate"><span class="pre">C30</span></code>) as a single value; this combines them into one
+complex coefficient. A vendor’s spelling (Nion’s <code class="docutils literal notranslate"><span class="pre">.a</span></code>/<code class="docutils literal notranslate"><span class="pre">.b</span></code>) is
+translated by the reader that wrote the metadata, never here.</p>
 <p>Accepts a sea-eco <code class="docutils literal notranslate"><span class="pre">Metadata</span></code> tree or a plain mapping, and looks for
-an <code class="docutils literal notranslate"><span class="pre">Aberrations</span></code> node anywhere within it, so either the whole
-metadata or just the aberration sub-tree can be handed in.</p>
+the coefficients anywhere within it, so either the whole metadata or
+just the aberration sub-tree can be handed in.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>metadata</strong> (<em>Metadata</em><em> or </em><em>Mapping</em>) – Metadata as loaded from an experimental file.</p>
@@ -5779,7 +5782,9 @@ metadata or just the aberration sub-tree can be handed in.</p>
 <dd class="field-odd"><p><a class="reference internal" href="#pySEA.rayTEM.aberrations.Aberrations" title="pySEA.rayTEM.aberrations.Aberrations">Aberrations</a></p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>None</strong> – Unknown keys are ignored rather than raising, because instrument
+<dd class="field-even"><p><strong>ValueError</strong> – For a coefficient key with a suffix other than <code class="docutils literal notranslate"><span class="pre">.ax</span></code>/<code class="docutils literal notranslate"><span class="pre">.ay</span></code>
+    (<code class="docutils literal notranslate"><span class="pre">C12.a</span></code>, <code class="docutils literal notranslate"><span class="pre">C12.y</span></code>): its component cannot be told. Keys that
+    name no Krivanek coefficient are ignored, because instrument
     metadata legitimately carries entries this class does not model.</p>
 </dd>
 </dl>
@@ -5791,7 +5796,8 @@ metadata or just the aberration sub-tree can be handed in.</p>
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Aberrations</span><span class="o">.</span><span class="n">from_metadata</span><span class="p">({</span><span class="s1">'C30'</span><span class="p">:</span> <span class="mf">1e-3</span><span class="p">,</span> <span class="s1">'C12.a'</span><span class="p">:</span> <span class="mf">2e-9</span><span class="p">})</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Aberrations</span><span class="o">.</span><span class="n">from_metadata</span><span class="p">({</span><span class="s1">'C30'</span><span class="p">:</span> <span class="mf">1e-3</span><span class="p">,</span> <span class="s1">'C12.ax'</span><span class="p">:</span> <span class="mf">2e-9</span><span class="p">,</span> <span class="s1">'C12.ay'</span><span class="p">:</span> <span class="o">-</span><span class="mf">1e-9</span><span class="p">})[</span><span class="s1">'C12'</span><span class="p">]</span>
+<span class="go">(2e-09-1e-09j)</span>
 </pre></div>
 </div>
 </dd></dl>

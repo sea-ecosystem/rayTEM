@@ -186,8 +186,9 @@
 <span class="w">	</span><span class="sa">r</span><span class="sd">"""A set of axial aberration coefficients, and the phase they produce.</span>
 
 <span class="sd">	Coefficients are **complex**: for a term of multiplicity ``m`` the two</span>
-<span class="sd">	components fix both size and orientation, exactly as a Nion file's</span>
-<span class="sd">	``C12.a`` / ``C12.b`` pair does. The contribution to the phase is</span>
+<span class="sd">	components fix both size and orientation, exactly as the ``C12.ax`` /</span>
+<span class="sd">	``C12.ay`` pair in sea-eco metadata does (corrector axes; a Nion file's</span>
+<span class="sd">	``C12.a`` / ``C12.b``). The contribution to the phase is</span>
 
 <span class="sd">	.. math::</span>
 
@@ -574,16 +575,18 @@
 <a class="viewcode-back" href="../../../api_reference.html#pySEA.rayTEM.aberrations.Aberrations.from_metadata">[docs]</a>
 	<span class="nd">@classmethod</span>
 	<span class="k">def</span><span class="w"> </span><span class="nf">from_metadata</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">metadata</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">'Aberrations'</span><span class="p">:</span>
-<span class="w">		</span><span class="sa">r</span><span class="sd">"""Read coefficients as sea-eco's swift reader stores them.</span>
+<span class="w">		</span><span class="sa">r</span><span class="sd">"""Read coefficients as sea-eco's readers store them.</span>
 
-<span class="sd">		A Nion file carries each term's two components under separate keys,</span>
-<span class="sd">		``C12.a`` and ``C12.b``, with the rotationally symmetric ones (``C10``,</span>
-<span class="sd">		``C30``) as a single value. This performs the ``a``/``b`` → complex</span>
-<span class="sd">		step the reader itself leaves as a TODO.</span>
+<span class="sd">		Each term's two components sit under separate keys, ``C12.ax`` and</span>
+<span class="sd">		``C12.ay`` (cosine and sine in the corrector's axes, sea-eco</span>
+<span class="sd">		instrument-metadata INST-6), with the rotationally symmetric ones</span>
+<span class="sd">		(``C10``, ``C30``) as a single value; this combines them into one</span>
+<span class="sd">		complex coefficient. A vendor's spelling (Nion's ``.a``/``.b``) is</span>
+<span class="sd">		translated by the reader that wrote the metadata, never here.</span>
 
 <span class="sd">		Accepts a sea-eco ``Metadata`` tree or a plain mapping, and looks for</span>
-<span class="sd">		an ``Aberrations`` node anywhere within it, so either the whole</span>
-<span class="sd">		metadata or just the aberration sub-tree can be handed in.</span>
+<span class="sd">		the coefficients anywhere within it, so either the whole metadata or</span>
+<span class="sd">		just the aberration sub-tree can be handed in.</span>
 
 <span class="sd">		Parameters</span>
 <span class="sd">		----------</span>
@@ -597,8 +600,10 @@
 
 <span class="sd">		Raises</span>
 <span class="sd">		------</span>
-<span class="sd">		None</span>
-<span class="sd">			Unknown keys are ignored rather than raising, because instrument</span>
+<span class="sd">		ValueError</span>
+<span class="sd">			For a coefficient key with a suffix other than ``.ax``/``.ay``</span>
+<span class="sd">			(``C12.a``, ``C12.y``): its component cannot be told. Keys that</span>
+<span class="sd">			name no Krivanek coefficient are ignored, because instrument</span>
 <span class="sd">			metadata legitimately carries entries this class does not model.</span>
 
 <span class="sd">		Related</span>
@@ -607,20 +612,24 @@
 
 <span class="sd">		Examples</span>
 <span class="sd">		--------</span>
-<span class="sd">		&gt;&gt;&gt; Aberrations.from_metadata({'C30': 1e-3, 'C12.a': 2e-9})  # doctest: +SKIP</span>
+<span class="sd">		&gt;&gt;&gt; Aberrations.from_metadata({'C30': 1e-3, 'C12.ax': 2e-9, 'C12.ay': -1e-9})['C12']</span>
+<span class="sd">		(2e-09-1e-09j)</span>
 <span class="sd">		"""</span>
 		<span class="n">flat</span> <span class="o">=</span> <span class="n">_flatten_metadata</span><span class="p">(</span><span class="n">metadata</span><span class="p">)</span>
 		<span class="n">found</span> <span class="o">=</span> <span class="p">{}</span>
 		<span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">flat</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-			<span class="n">stem</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">part</span> <span class="o">=</span> <span class="n">key</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)</span>
+			<span class="n">stem</span><span class="p">,</span> <span class="n">dot</span><span class="p">,</span> <span class="n">part</span> <span class="o">=</span> <span class="n">key</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)</span>
 			<span class="k">if</span> <span class="n">stem</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">KRIVANEK_TERMS</span> <span class="ow">or</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
 				<span class="k">continue</span>
+			<span class="k">if</span> <span class="n">dot</span> <span class="ow">and</span> <span class="n">part</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'ax'</span><span class="p">,</span> <span class="s1">'ay'</span><span class="p">):</span>
+				<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"aberration </span><span class="si">{</span><span class="n">key</span><span class="si">!r}</span><span class="s2">: a component is '.ax' or '.ay' (</span><span class="si">{</span><span class="n">stem</span><span class="si">}</span><span class="s2">.ax, </span><span class="si">{</span><span class="n">stem</span><span class="si">}</span><span class="s2">.ay); "</span>
+				                 <span class="s2">"the reader that wrote the metadata translates a vendor's suffix"</span><span class="p">)</span>
 			<span class="k">try</span><span class="p">:</span>
 				<span class="n">value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
 			<span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
 				<span class="k">continue</span>
 			<span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">found</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">stem</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
-			<span class="k">if</span> <span class="n">part</span> <span class="o">==</span> <span class="s1">'b'</span><span class="p">:</span>
+			<span class="k">if</span> <span class="n">part</span> <span class="o">==</span> <span class="s1">'ay'</span><span class="p">:</span>
 				<span class="n">found</span><span class="p">[</span><span class="n">stem</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
 			<span class="k">else</span><span class="p">:</span>
 				<span class="n">found</span><span class="p">[</span><span class="n">stem</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
