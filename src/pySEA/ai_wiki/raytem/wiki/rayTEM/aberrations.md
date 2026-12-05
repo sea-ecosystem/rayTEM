@@ -12,10 +12,10 @@
 |   `Aberrations.from_letters(cls, coefficients)` | 118 |
 |   `Aberrations.to_letters(self)` | 126 |
 |   `Aberrations.from_metadata(cls, metadata)` | 131 |
-|   `Aberrations.phase_at(self, X, Y, wavelength, power)` | 146 |
-|   `Aberrations.deflection_at(self, X, Y, power)` | 160 |
-|   `Aberrations.phase(self, shape, dx, dy, wavelength, power)` | 179 |
-|   `Aberrations.gradient(self, shape, dx, dy, wavelength, power)` | 184 |
+|   `Aberrations.phase_at(self, X, Y, wavelength, power)` | 150 |
+|   `Aberrations.deflection_at(self, X, Y, power)` | 164 |
+|   `Aberrations.phase(self, shape, dx, dy, wavelength, power)` | 183 |
+|   `Aberrations.gradient(self, shape, dx, dy, wavelength, power)` | 188 |
 <!-- END AUTO-GENERATED TOC -->
 
 # aberrations.py
@@ -56,7 +56,7 @@ A set of axial aberration coefficients, and the phase they produce.
 | `Aberrations.as_dict(self)` | method | The nonzero coefficients as ``{name: complex}``. |
 | `Aberrations.from_letters(cls, coefficients)` | classmethod | Build from the letter notation (``C1``, ``A1``, ``B2``, ``S3``...). |
 | `Aberrations.to_letters(self)` | method | Express the stored set in the letter notation. |
-| `Aberrations.from_metadata(cls, metadata)` | classmethod | Read coefficients as sea-eco's swift reader stores them. |
+| `Aberrations.from_metadata(cls, metadata)` | classmethod | Read coefficients as sea-eco's readers store them. |
 | `Aberrations.phase_at(self, X, Y, wavelength, power)` | method | The wave aberration function :math:`\chi` at given coordinates. |
 | `Aberrations.deflection_at(self, X, Y, power)` | method | The transverse ray aberration at given coordinates, for every term. |
 | `Aberrations.phase(self, shape, dx, dy, wavelength, power)` | method | The wave aberration function :math:`\chi` on a sampled grid. |
@@ -129,19 +129,23 @@ Express the stored set in the letter notation.
 <!-- AI: add cross-links and non-obvious notes here -->
 
 ### `Aberrations.from_metadata(cls, metadata)` *(line 460)*
-Read coefficients as sea-eco's swift reader stores them.
+Read coefficients as sea-eco's readers store them.
 
-Performs the `a`/`b` → complex step that `sea_eco.io`'s swift reader
-deliberately leaves undone — the reader stores the components as the file gives
-them, because combining them needs to know the target convention.
+Performs the `.ax`/`.ay` → complex step that sea-eco's readers leave undone.
+The readers write our component names (sea-eco instrument-metadata INST-6,
+2026-12-05): the Swift reader translates Nion's `.a`/`.b`, and older `.sea`
+files are renamed on load. Any other suffix (`.a`, `.b`, `.x`, `.y`) raises
+`ValueError`: before, every suffix but `b` was read as the cosine part, so a
+`.ay` or `.y` landed on the wrong component.
 
 Searches by **leaf name**, not by path (`_flatten_metadata`), because
 instrument metadata nests aberrations differently per detector
 (`Instrument/Condensers/Aberrations` vs `Instrument/Aberrations`). Either the
 whole metadata tree or just the sub-tree can be passed.
 
-Unknown keys are ignored rather than raising: instrument metadata legitimately
-carries entries this class does not model.
+Keys that name no Krivanek coefficient are ignored rather than raising:
+instrument metadata legitimately carries entries this class does not model.
+Tests: `tests/test_aberrations_from_metadata.py`.
 
 ### `Aberrations.phase_at(self, X, Y, wavelength, power)` *(line 574)*
 The wave aberration function :math:`\chi` at given coordinates.

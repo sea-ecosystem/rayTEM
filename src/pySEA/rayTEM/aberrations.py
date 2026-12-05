@@ -90,8 +90,9 @@ class Aberrations(SEASerializable):
 	r"""A set of axial aberration coefficients, and the phase they produce.
 
 	Coefficients are **complex**: for a term of multiplicity ``m`` the two
-	components fix both size and orientation, exactly as a Nion file's
-	``C12.a`` / ``C12.b`` pair does. The contribution to the phase is
+	components fix both size and orientation, exactly as the ``C12.ax`` /
+	``C12.ay`` pair in sea-eco metadata does (corrector axes; a Nion file's
+	``C12.a`` / ``C12.b``). The contribution to the phase is
 
 	.. math::
 
@@ -458,16 +459,18 @@ class Aberrations(SEASerializable):
 
 	@classmethod
 	def from_metadata(cls, metadata) -> 'Aberrations':
-		r"""Read coefficients as sea-eco's swift reader stores them.
+		r"""Read coefficients as sea-eco's readers store them.
 
-		A Nion file carries each term's two components under separate keys,
-		``C12.a`` and ``C12.b``, with the rotationally symmetric ones (``C10``,
-		``C30``) as a single value. This performs the ``a``/``b`` → complex
-		step the reader itself leaves as a TODO.
+		Each term's two components sit under separate keys, ``C12.ax`` and
+		``C12.ay`` (cosine and sine in the corrector's axes, sea-eco
+		instrument-metadata INST-6), with the rotationally symmetric ones
+		(``C10``, ``C30``) as a single value; this combines them into one
+		complex coefficient. A vendor's spelling (Nion's ``.a``/``.b``) is
+		translated by the reader that wrote the metadata, never here.
 
 		Accepts a sea-eco ``Metadata`` tree or a plain mapping, and looks for
-		an ``Aberrations`` node anywhere within it, so either the whole
-		metadata or just the aberration sub-tree can be handed in.
+		the coefficients anywhere within it, so either the whole metadata or
+		just the aberration sub-tree can be handed in.
 
 		Parameters
 		----------
@@ -481,8 +484,10 @@ class Aberrations(SEASerializable):
 
 		Raises
 		------
-		None
-			Unknown keys are ignored rather than raising, because instrument
+		ValueError
+			For a coefficient key with a suffix other than ``.ax``/``.ay``
+			(``C12.a``, ``C12.y``): its component cannot be told. Keys that
+			name no Krivanek coefficient are ignored, because instrument
 			metadata legitimately carries entries this class does not model.
 
 		Related
@@ -491,20 +496,24 @@ class Aberrations(SEASerializable):
 
 		Examples
 		--------
-		>>> Aberrations.from_metadata({'C30': 1e-3, 'C12.a': 2e-9})  # doctest: +SKIP
+		>>> Aberrations.from_metadata({'C30': 1e-3, 'C12.ax': 2e-9, 'C12.ay': -1e-9})['C12']
+		(2e-09-1e-09j)
 		"""
 		flat = _flatten_metadata(metadata)
 		found = {}
 		for key, value in flat.items():
-			stem, _, part = key.partition('.')
+			stem, dot, part = key.partition('.')
 			if stem not in KRIVANEK_TERMS or value is None:
 				continue
+			if dot and part not in ('ax', 'ay'):
+				raise ValueError(f"aberration {key!r}: a component is '.ax' or '.ay' ({stem}.ax, {stem}.ay); "
+				                 "the reader that wrote the metadata translates a vendor's suffix")
 			try:
 				value = float(value)
 			except (TypeError, ValueError):
 				continue
 			a, b = found.get(stem, (0.0, 0.0))
-			if part == 'b':
+			if part == 'ay':
 				found[stem] = (a, value)
 			else:
 				found[stem] = (value, b)

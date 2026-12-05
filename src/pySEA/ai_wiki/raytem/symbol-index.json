@@ -2368,6 +2368,15 @@
   },
   {
     "kind": "function",
+    "name": "test_another_suffix_is_refused",
+    "qualname": "test_another_suffix_is_refused",
+    "path": "src/pySEA/rayTEM/tests/test_aberrations_from_metadata.py",
+    "source_lineno": 18,
+    "signature": "test_another_suffix_is_refused(key)",
+    "doc": "A vendor's or camera's suffix cannot say which component it is, so it raises."
+  },
+  {
+    "kind": "function",
     "name": "test_aperture_current_types",
     "qualname": "test_aperture_current_types",
     "path": "src/pySEA/rayTEM/tests/test_elements_sections_microscopes.py",
@@ -2455,6 +2464,15 @@
     "source_lineno": 195,
     "signature": "test_at_z()",
     "doc": ""
+  },
+  {
+    "kind": "function",
+    "name": "test_ax_ay_combine_into_one_complex_coefficient",
+    "qualname": "test_ax_ay_combine_into_one_complex_coefficient",
+    "path": "src/pySEA/rayTEM/tests/test_aberrations_from_metadata.py",
+    "source_lineno": 8,
+    "signature": "test_ax_ay_combine_into_one_complex_coefficient()",
+    "doc": "The cosine and sine parts make ``a + ib``; a round term is one value; anything else is ignored."
   },
   {
     "kind": "function",
