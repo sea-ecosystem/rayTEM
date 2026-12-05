@@ -2,11 +2,12 @@
 
 Newest entries at top.
 
-## 2026-12-05 — [Under Construction] Aberration components read as `.ax`/`.ay`
+## 2026-12-05 — [Done] Aberration components read as `.ax`/`.ay`
 **Goal:** `Aberrations.from_metadata` reads `C12.ax`/`C12.ay` and refuses other suffixes.
 **Why:** sea-eco now writes our names (INST-6, Eric: "I should be using our convention"), and any suffix but `b` was read as the cosine part.
-TODO: [TODO_ACTIVE_2026-12-05_aberration-names-ours.md](TODO_ACTIVE_2026-12-05_aberration-names-ours.md)
-- [ ] from_metadata strict; docstrings; test; wiki; merge
+TODO: [TODO_DONE_2026-12-05_aberration-names-ours.md](TODO_DONE_2026-12-05_aberration-names-ours.md)
+- [x] from_metadata strict; docstrings; test; wiki; merge
+**Outcome:** `from_metadata` combines `.ax`/`.ay` and raises `ValueError` on `.a`/`.b`/`.x`/`.y`; no new failures (the same 7 fail on `dev`).
 
 ## 2026-11-17 — [Done] View levels on elements and sections
 **Goal:** see sea-pearl `notes/eric/TODO_DONE_2026-11-17_microscope-view-levels.md` (branch `claude/microscope-view-levels-wv2dhh` in sea-pearl, rayTEM, Poseidon).

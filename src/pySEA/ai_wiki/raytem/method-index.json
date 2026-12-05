@@ -18,7 +18,7 @@
     "signature": "__init__(self, coefficients, convention)",
     "doc": "Create a coefficient set.",
     "source_path": "src/pySEA/rayTEM/aberrations.py",
-    "source_lineno": 161,
+    "source_lineno": 162,
     "wiki_path": "src/pySEA/ai_wiki/raytem/wiki/rayTEM/aberrations.md",
     "wiki_lineno": 47,
     "wiki_method_lineno": 90
@@ -30,7 +30,7 @@
     "signature": "order_and_multiplicity(name)",
     "doc": "Look up ``(n, m)`` for a term name.",
     "source_path": "src/pySEA/rayTEM/aberrations.py",
-    "source_lineno": 190,
+    "source_lineno": 191,
     "wiki_path": "src/pySEA/ai_wiki/raytem/wiki/rayTEM/aberrations.md",
     "wiki_lineno": 47,
     "wiki_method_lineno": 95
@@ -42,7 +42,7 @@
     "signature": "__setitem__(self, name, value)",
     "doc": "Set one coefficient.",
     "source_path": "src/pySEA/rayTEM/aberrations.py",
-    "source_lineno": 218,
+    "source_lineno": 219,
     "wiki_path": "src/pySEA/ai_wiki/raytem/wiki/rayTEM/aberrations.md",
     "wiki_lineno": 47,
     "wiki_method_lineno": null
@@ -54,7 +54,7 @@
     "signature": "__getitem__(self, name)",
     "doc": "Return one coefficient as a complex number.",
     "source_path": "src/pySEA/rayTEM/aberrations.py",
-    "source_lineno": 260,
+    "source_lineno": 261,
     "wiki_path": "src/pySEA/ai_wiki/raytem/wiki/rayTEM/aberrations.md",
     "wiki_lineno": 47,
     "wiki_method_lineno": null
@@ -66,7 +66,7 @@
     "signature": "__contains__(self, name)",
     "doc": "Whether a term is set to a nonzero value.",
     "source_path": "src/pySEA/rayTEM/aberrations.py",
-    "source_lineno": 284,
+    "source_lineno": 285,
     "wiki_path": "src/pySEA/ai_wiki/raytem/wiki/rayTEM/aberrations.md",
     "wiki_lineno": 47,
     "wiki_method_lineno": null
@@ -78,7 +78,7 @@
     "signature": "__bool__(self)",
     "doc": "Whether any coefficient is nonzero.",
     "source_path": "src/pySEA/rayTEM/aberrations.py",
-    "source_lineno": 303,
+    "source_lineno": 304,
     "wiki_path": "src/pySEA/ai_wiki/raytem/wiki/rayTEM/aberrations.md",
     "wiki_lineno": 47,
     "wiki_method_lineno": null
@@ -90,7 +90,7 @@
     "signature": "__repr__(self)",
     "doc": "Compact, readable summary.",
     "source_path": "src/pySEA/rayTEM/aberrations.py",
-    "source_lineno": 318,
+    "source_lineno": 319,
     "wiki_path": "src/pySEA/ai_wiki/raytem/wiki/rayTEM/aberrations.md",
     "wiki_lineno": 47,
     "wiki_method_lineno": null
@@ -102,7 +102,7 @@
     "signature": "items(self)",
     "doc": "Iterate ``(name, complex)`` over the nonzero terms.",
     "source_path": "src/pySEA/rayTEM/aberrations.py",
-    "source_lineno": 333,
+    "source_lineno": 334,
     "wiki_path": "src/pySEA/ai_wiki/raytem/wiki/rayTEM/aberrations.md",
     "wiki_lineno": 47,
     "wiki_method_lineno": 100
@@ -114,7 +114,7 @@
     "signature": "setdefault(self, name, value)",
     "doc": "Set a coefficient only if it is not already nonzero.",
     "source_path": "src/pySEA/rayTEM/aberrations.py",
-    "source_lineno": 351,
+    "source_lineno": 352,
     "wiki_path": "src/pySEA/ai_wiki/raytem/wiki/rayTEM/aberrations.md",
     "wiki_lineno": 47,
     "wiki_method_lineno": 105
@@ -126,7 +126,7 @@
     "signature": "as_dict(self)",
     "doc": "The nonzero coefficients as ``{name: complex}``.",
     "source_path": "src/pySEA/rayTEM/aberrations.py",
-    "source_lineno": 385,
+    "source_lineno": 386,
     "wiki_path": "src/pySEA/ai_wiki/raytem/wiki/rayTEM/aberrations.md",
     "wiki_lineno": 47,
     "wiki_method_lineno": 113
@@ -138,7 +138,7 @@
     "signature": "from_letters(cls, coefficients)",
     "doc": "Build from the letter notation (``C1``, ``A1``, ``B2``, ``S3``...).",
     "source_path": "src/pySEA/rayTEM/aberrations.py",
-    "source_lineno": 405,
+    "source_lineno": 406,
     "wiki_path": "src/pySEA/ai_wiki/raytem/wiki/rayTEM/aberrations.md",
     "wiki_lineno": 47,
     "wiki_method_lineno": 118
@@ -150,7 +150,7 @@
     "signature": "to_letters(self)",
     "doc": "Express the stored set in the letter notation.",
     "source_path": "src/pySEA/rayTEM/aberrations.py",
-    "source_lineno": 440,
+    "source_lineno": 441,
     "wiki_path": "src/pySEA/ai_wiki/raytem/wiki/rayTEM/aberrations.md",
     "wiki_lineno": 47,
     "wiki_method_lineno": 126
@@ -160,9 +160,9 @@
     "method": "from_metadata",
     "kind": "classmethod",
     "signature": "from_metadata(cls, metadata)",
-    "doc": "Read coefficients as sea-eco's swift reader stores them.",
+    "doc": "Read coefficients as sea-eco's readers store them.",
     "source_path": "src/pySEA/rayTEM/aberrations.py",
-    "source_lineno": 460,
+    "source_lineno": 461,
     "wiki_path": "src/pySEA/ai_wiki/raytem/wiki/rayTEM/aberrations.md",
     "wiki_lineno": 47,
     "wiki_method_lineno": 131
@@ -174,10 +174,10 @@
     "signature": "phase_at(self, X, Y, wavelength, power)",
     "doc": "The wave aberration function :math:`\\chi` at given coordinates.",
     "source_path": "src/pySEA/rayTEM/aberrations.py",
-    "source_lineno": 574,
+    "source_lineno": 583,
     "wiki_path": "src/pySEA/ai_wiki/raytem/wiki/rayTEM/aberrations.md",
     "wiki_lineno": 47,
-    "wiki_method_lineno": 146
+    "wiki_method_lineno": 150
   },
   {
     "class": "Aberrations",
@@ -186,10 +186,10 @@
     "signature": "deflection_at(self, X, Y, power)",
     "doc": "The transverse ray aberration at given coordinates, for every term.",
     "source_path": "src/pySEA/rayTEM/aberrations.py",
-    "source_lineno": 627,
+    "source_lineno": 636,
     "wiki_path": "src/pySEA/ai_wiki/raytem/wiki/rayTEM/aberrations.md",
     "wiki_lineno": 47,
-    "wiki_method_lineno": 160
+    "wiki_method_lineno": 164
   },
   {
     "class": "Aberrations",
@@ -198,10 +198,10 @@
     "signature": "phase(self, shape, dx, dy, wavelength, power)",
     "doc": "The wave aberration function :math:`\\chi` on a sampled grid.",
     "source_path": "src/pySEA/rayTEM/aberrations.py",
-    "source_lineno": 698,
+    "source_lineno": 707,
     "wiki_path": "src/pySEA/ai_wiki/raytem/wiki/rayTEM/aberrations.md",
     "wiki_lineno": 47,
-    "wiki_method_lineno": 179
+    "wiki_method_lineno": 183
   },
   {
     "class": "Aberrations",
@@ -210,10 +210,10 @@
     "signature": "gradient(self, shape, dx, dy, wavelength, power)",
     "doc": "``(\u2202\u03c7/\u2202x, \u2202\u03c7/\u2202y)`` on a sampled grid, in radians per metre.",
     "source_path": "src/pySEA/rayTEM/aberrations.py",
-    "source_lineno": 740,
+    "source_lineno": 749,
     "wiki_path": "src/pySEA/ai_wiki/raytem/wiki/rayTEM/aberrations.md",
     "wiki_lineno": 47,
-    "wiki_method_lineno": 184
+    "wiki_method_lineno": 188
   },
   {
     "class": "AS2querier",
@@ -5072,6 +5072,30 @@
     "source_path": "src/pySEA/rayTEM/seashells.py",
     "source_lineno": 268,
     "wiki_path": "src/pySEA/ai_wiki/raytem/wiki/rayTEM/seashells.md",
+    "wiki_lineno": null,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": null,
+    "method": "test_ax_ay_combine_into_one_complex_coefficient",
+    "kind": "method",
+    "signature": "test_ax_ay_combine_into_one_complex_coefficient()",
+    "doc": "The cosine and sine parts make ``a + ib``; a round term is one value; anything else is ignored.",
+    "source_path": "src/pySEA/rayTEM/tests/test_aberrations_from_metadata.py",
+    "source_lineno": 8,
+    "wiki_path": "src/pySEA/ai_wiki/raytem/wiki/rayTEM/tests/test_aberrations_from_metadata.md",
+    "wiki_lineno": null,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": null,
+    "method": "test_another_suffix_is_refused",
+    "kind": "method",
+    "signature": "test_another_suffix_is_refused(key)",
+    "doc": "A vendor's or camera's suffix cannot say which component it is, so it raises.",
+    "source_path": "src/pySEA/rayTEM/tests/test_aberrations_from_metadata.py",
+    "source_lineno": 18,
+    "wiki_path": "src/pySEA/ai_wiki/raytem/wiki/rayTEM/tests/test_aberrations_from_metadata.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
   },

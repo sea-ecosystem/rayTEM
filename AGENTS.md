@@ -339,6 +339,7 @@ If `wiki_method_lineno` is non-null, use it instead for a tighter read.
 - `src/pySEA/rayTEM/references/andys_functions.py`
 - `src/pySEA/rayTEM/schema.py` — Column naming schema for rayTEM microscopes.
 - `src/pySEA/rayTEM/seashells.py` — seashells serves as a wrapper around the sea_eco SEASerializable object, enabling easy integration with sea_eco.
+- `src/pySEA/rayTEM/tests/test_aberrations_from_metadata.py` — ``Aberrations.from_metadata`` reads our component names, ``C<nm>.ax``/``.ay``, and no other.
 - `src/pySEA/rayTEM/tests/test_aperture_transmission.py` — An aperture's ``transmission``: current the traced rays do not sample.
 - `src/pySEA/rayTEM/tests/test_axes.py` — A scope's axes (``pySEA.rayTEM.axes``): the golden cases, the twin's own, and a round trip.
 - `src/pySEA/rayTEM/tests/test_collins_wave.py` — Collins wave propagation (``propagate_wave_collins``) and its contracted transfers.

@@ -7,6 +7,8 @@
 Eric, 2026-12-04/05: "I should be using our convention"; sea-eco's readers now write
 `C<nm>.ax`/`.ay` (instrument-metadata INST-6).
 
-- [ ] `Aberrations.from_metadata` reads `.ax`/`.ay` and raises on any other suffix (it took
+- [x] `Aberrations.from_metadata` reads `.ax`/`.ay` and raises on any other suffix (it took
       `.ay` and `.y` as the cosine part)
-- [ ] docstrings, test, wiki, merge into `dev`
+- [x] docstrings, test, wiki, merge into `dev`
+
+Outcome: full suite 7 failed / 393 passed; the same 7 fail on `dev`.
