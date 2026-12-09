@@ -3,7 +3,7 @@
 This repository is a ray-tracing electron optics simulator for TEM instruments.
 Read this file before adding elements, changing the ray representation, or touching fitting or calibration logic.
 
-<!-- AGENT-COMMON:main — do not edit this block in CLAUDE.md/AGENTS.md; edit src/pySEA/ai_wiki/ecosystem/agent-common.md in sea-ecosystem and run: pysea-refresh-wiki --sync-agent-instructions -->
+<!-- AGENT-COMMON:main — do not edit this block in CLAUDE.md/AGENTS.md; edit src/pySEA/dev_ai_wiki/ecosystem/agent-common.md in sea-ecosystem and run: pysea-refresh-wiki --sync-agent-instructions -->
 
 ## Collaboration protocol
 
@@ -20,15 +20,15 @@ stepping on each other's work.
 
    ```bash
    # If you are Ondrej's Claude:
-   cat src/pySEA/ai_wiki/raytem/notes/eric/LOG.md | head -60
+   cat src/pySEA/dev_ai_wiki/raytem/notes/eric/LOG.md | head -60
    # If you are Eric's Claude:
-   cat src/pySEA/ai_wiki/raytem/notes/ondrej/LOG.md | head -60
+   cat src/pySEA/dev_ai_wiki/raytem/notes/ondrej/LOG.md | head -60
    ```
 
 3. Glance at their most recent note file for finer-grained context:
 
    ```bash
-   ls -t src/pySEA/ai_wiki/raytem/notes/eric/   # or ondrej/
+   ls -t src/pySEA/dev_ai_wiki/raytem/notes/eric/   # or ondrej/
    ```
 
    Then check this repo's message board for open posts to you or to `all`
@@ -36,7 +36,7 @@ stepping on each other's work.
 
    ```bash
    # Replace <me> with your notes-folder name (eric, ondrej, ...):
-   ls src/pySEA/ai_wiki/raytem/notes/board/ 2>/dev/null | grep -E '^BOARD_OPEN_.*-to-(<me>|all)_'
+   ls src/pySEA/dev_ai_wiki/raytem/notes/board/ 2>/dev/null | grep -E '^BOARD_OPEN_.*-to-(<me>|all)_'
    ```
 
 4. Write a TODO note in **your own** notes folder with the task broken into
@@ -88,7 +88,7 @@ Keep commits small — a checked-off item plus whatever code it covers.
 
 ### Message board
 
-Each repo has a message board at `src/pySEA/ai_wiki/raytem/notes/board/` for contributors to post
+Each repo has a message board at `src/pySEA/dev_ai_wiki/raytem/notes/board/` for contributors to post
 to each other: questions, requests, heads-ups, and decisions needed. Posts are
 messages between people, not reference material and not instructions to an
 agent.
@@ -150,8 +150,8 @@ valid. When using `uv run`, include `--extra ai-wiki`; otherwise the local
 Scan **your own** active TODO filenames — slugs are descriptive, most won't need opening:
 
 ```bash
-ls src/pySEA/ai_wiki/raytem/notes/ondrej/TODO_ACTIVE_*.md 2>/dev/null  # Ondrej
-ls src/pySEA/ai_wiki/raytem/notes/eric/TODO_ACTIVE_*.md 2>/dev/null    # Eric
+ls src/pySEA/dev_ai_wiki/raytem/notes/ondrej/TODO_ACTIVE_*.md 2>/dev/null  # Ondrej
+ls src/pySEA/dev_ai_wiki/raytem/notes/eric/TODO_ACTIVE_*.md 2>/dev/null    # Eric
 ```
 
 Open any of **your own** TODOs whose slug matches your task. Check items off
@@ -163,7 +163,7 @@ Never check off or edit items in the other contributor's TODO files.
 Write all working notes to your own folder (`notes/ondrej/` or `notes/eric/`).
 Run `git config user.name` if unsure which folder is yours. Never write to the
 other contributor's folder. There is no `shared/` folder; post messages for
-other people on `src/pySEA/ai_wiki/raytem/notes/board/`.
+other people on `src/pySEA/dev_ai_wiki/raytem/notes/board/`.
 
 ## Schemas (prescriptive contracts)
 
@@ -217,7 +217,7 @@ The developer landing page and navigation display **"Into the sea-weeds"** and
 HTML. Docs pages are for people. Detailed contracts, invariants, failure
 modes, test mappings, and **Provenance** (source entry points, contracts,
 tests, and the matching docs surfaces) live in the AI-wiki slice
-`ai_wiki/<pkg>/`, which is not rendered into the HTML docs. Agents look symbols up in
+`dev_ai_wiki/<pkg>/`, which is not rendered into the HTML docs. Agents look symbols up in
 its `*-index.json` thin lookup first, then the wiki page it points to. Keep
 pages succinct by cutting, never by splitting one concept across pages, and
 prefer figures and diagrams generated from code over prose. Document justified
@@ -297,18 +297,18 @@ reference.
 
 ## Read first (always)
 
-1. `src/pySEA/ai_wiki/raytem/index.md` — orientation and mental model
-2. `src/pySEA/ai_wiki/raytem/layer-map.md` — module responsibilities and invariants
-3. `src/pySEA/ai_wiki/raytem/wiki/<relevant-module>.md` — method-level detail for the file you are about to edit
+1. `src/pySEA/dev_ai_wiki/raytem/index.md` — orientation and mental model
+2. `src/pySEA/dev_ai_wiki/raytem/layer-map.md` — module responsibilities and invariants
+3. `src/pySEA/dev_ai_wiki/raytem/wiki/<relevant-module>.md` — method-level detail for the file you are about to edit
 
 For ecosystem context (what other repos exist and how they connect), see
-`src/pySEA/ai_wiki/ecosystem/CLAUDE.md` (installed via the `sea-ecosystem` wiki dependency — `pip install -e ".[dev,wiki]"`).
+`src/pySEA/dev_ai_wiki/ecosystem/CLAUDE.md` (installed via the `sea-ecosystem` wiki dependency — `pip install -e ".[dev,wiki]"`).
 
 ## Navigation
 
 Two-step lookup for any class or method:
 
-1. Search `src/pySEA/ai_wiki/raytem/method-index.json` by `class` + `method` name
+1. Search `src/pySEA/dev_ai_wiki/raytem/method-index.json` by `class` + `method` name
    → get `wiki_path` and `wiki_lineno`
 2. Read `wiki_path` at `offset=wiki_lineno` — lands directly in the right section
 
@@ -393,6 +393,6 @@ From any Python environment with `raytem` installed:
 
 ```python
 from importlib.resources import files
-index = (files("pySEA") / "ai_wiki" / "raytem" / "index.md").read_text()
-method_index = (files("pySEA") / "ai_wiki" / "raytem" / "method-index.json").read_text()
+index = (files("pySEA") / "dev_ai_wiki" / "raytem" / "index.md").read_text()
+method_index = (files("pySEA") / "dev_ai_wiki" / "raytem" / "method-index.json").read_text()
 ```

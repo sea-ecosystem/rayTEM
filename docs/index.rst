@@ -48,5 +48,5 @@ The distribution package is ``raytem``; it installs the import package
 ``pySEA.rayTEM`` into the shared ``pySEA`` namespace, alongside siblings such
 as ``pySEA.sea_eco`` (the data model this repo serializes through) and
 ``pySEA.sea_sand`` (identifiers). The generated catalog of installed wiki
-slices lives at ``pySEA/ai_wiki/ecosystem/index.md`` in any environment with
+slices lives at ``pySEA/dev_ai_wiki/ecosystem/index.md`` in any environment with
 the ``sea-ecosystem`` dev tooling installed.

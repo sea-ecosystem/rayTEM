@@ -88,5 +88,5 @@ For a specific method, use the two-step lookup:
 
 ## Notes location
 
-- `src/pySEA/ai_wiki/raytem/notes/shared/` — settled design decisions
-- `src/pySEA/ai_wiki/raytem/notes/<contributor>/` — individual working notes
+- `src/pySEA/dev_ai_wiki/raytem/notes/shared/` — settled design decisions
+- `src/pySEA/dev_ai_wiki/raytem/notes/<contributor>/` — individual working notes

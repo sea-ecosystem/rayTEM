@@ -5,6 +5,8 @@ src/pySEA/sea_eco/*
 src/pySEA/sea_pearl/*
 src/pySEA/sea_sand/*
 src/pySEA/py.typed
+src/pySEA/dev_ai_wiki/sea_eco/*
+src/pySEA/dev_ai_wiki/sea_sand/*
 src/pySEA/ai_wiki/sea_eco/*
 src/pySEA/ai_wiki/sea_sand/*
 **/__marimo__/*

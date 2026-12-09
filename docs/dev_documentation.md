@@ -256,7 +256,7 @@ first.
 - **Executable examples**: `examples/01`–`08`, all headless-runnable; 05 and
   07 are cross-method verification scripts, 08 is the covariance resolution
   study.
-- **AI-tool artifacts**: the `ai_wiki/raytem` slice (index, layer map,
+- **AI-tool artifacts**: the `dev_ai_wiki/raytem` slice (index, layer map,
   method index), refreshed by `pysea-refresh-wiki`.
 - **API coverage**: generated from the NumPy-style docstrings that every
   callable in this repository is required to carry (see API Reference).

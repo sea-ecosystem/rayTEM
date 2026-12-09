@@ -10,8 +10,8 @@ From any environment with `raytem` installed:
 
 ```python
 from importlib.resources import files
-index = (files("pySEA") / "ai_wiki" / "raytem" / "index.md").read_text()
-method_index = (files("pySEA") / "ai_wiki" / "raytem" / "method-index.json").read_text()
+index = (files("pySEA") / "dev_ai_wiki" / "raytem" / "index.md").read_text()
+method_index = (files("pySEA") / "dev_ai_wiki" / "raytem" / "method-index.json").read_text()
 ```
 
 Working in the repository, agents start from `CLAUDE.md` / `AGENTS.md` at the
