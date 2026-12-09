@@ -31,15 +31,13 @@ def _golden_cases() -> list[dict[str, Any]]:
         ``fixtures/axes.json``'s cases.
     """
 
-    # sea-pearl's slice moves from ai_wiki to dev_ai_wiki; look under both names until it has.
     candidates = []
-    for wiki in ("dev_ai_wiki", "ai_wiki"):
-        relative = (wiki, "sea_pearl", "schema", "scope-map", "fixtures", "axes.json")
-        try:
-            candidates.append(files("pySEA").joinpath(*relative))
-        except (ModuleNotFoundError, TypeError):
-            pass
-        candidates.append(Path(__file__).resolve().parents[5] / "sea-pearl" / "src" / "pySEA" / Path(*relative))
+    relative = ("dev_ai_wiki", "sea_pearl", "schema", "scope-map", "fixtures", "axes.json")
+    try:
+        candidates.append(files("pySEA").joinpath(*relative))
+    except (ModuleNotFoundError, TypeError):
+        pass
+    candidates.append(Path(__file__).resolve().parents[5] / "sea-pearl" / "src" / "pySEA" / Path(*relative))
     for candidate in candidates:
         try:
             return json.loads(candidate.read_text(encoding="utf-8"))["cases"]
