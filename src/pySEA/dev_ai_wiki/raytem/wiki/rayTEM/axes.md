@@ -31,7 +31,7 @@
 A scope's axes: named 2x2 frames, and transforms between any two of them.
 
 **Contract:** sea-pearl's scope-map schema, SM-7
-(`sea-pearl/src/pySEA/ai_wiki/sea_pearl/schema/scope-map/intents.md`), golden
+(`sea-pearl/src/pySEA/dev_ai_wiki/sea_pearl/schema/scope-map/intents.md`), golden
 cases `fixtures/axes.json` (run here by `tests/test_axes.py` when sea-pearl is
 installed or checked out beside rayTEM). Change the schema first.
 

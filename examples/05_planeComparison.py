@@ -12,7 +12,7 @@ def _():
 		# Special planes: three independent methods, cross-checked
 
 		Validation for the proposal in
-		`ai_wiki/raytem/notes/eric/PLAN_2026-08-21_matrix-conjugate-planes.md`.
+		`dev_ai_wiki/raytem/notes/eric/PLAN_2026-08-21_matrix-conjugate-planes.md`.
 		Before replacing anything, confirm that the **analytic transfer-matrix**
 		criterion agrees with the two methods already in the repo.
 
