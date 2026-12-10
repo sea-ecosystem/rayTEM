@@ -1,5 +1,7 @@
 # Plan — an Aberrations class, and applying it generically
 
+**Closed 2026-12-10:** Eric flagged it done on the TODO board (2026-12-10).
+
 **For:** Eric + the other contributor
 **Status:** proposal. Written after Eric corrected the design in three ways;
 nothing below is implemented yet.

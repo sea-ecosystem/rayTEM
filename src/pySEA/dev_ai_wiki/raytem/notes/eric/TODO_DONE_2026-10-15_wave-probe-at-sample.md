@@ -1,5 +1,7 @@
 # TODO — The wave probe at the sample plane (findings from the emulator's B0)
 
+**Closed 2026-12-10:** Eric flagged it done on the TODO board (2026-12-10).
+
 **Branch/worktree:** `column-first-emulator` (rayTEM), cut from `dev` when the work
 starts; nothing is changed in rayTEM yet -- this note records what the sea-pearl
 emulator's de-risk found, so the engine's owner can decide.

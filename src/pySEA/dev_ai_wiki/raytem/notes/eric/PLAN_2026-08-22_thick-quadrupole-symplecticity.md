@@ -1,5 +1,7 @@
 # Plan — thick quadrupole: symplecticity, axis convention, and the wave-side follow-on
 
+**Closed 2026-12-10:** Eric flagged it done on the TODO board (2026-12-10).
+
 **Issue:** [sea-ecosystem/rayTEM#3](https://github.com/sea-ecosystem/rayTEM/issues/3)
 **TODO:** [TODO_ACTIVE_thick-quadrupole-symplecticity.md](TODO_ACTIVE_thick-quadrupole-symplecticity.md)
 **For:** Eric + the other contributor (quadrupole ray physics is not ours to change silently)

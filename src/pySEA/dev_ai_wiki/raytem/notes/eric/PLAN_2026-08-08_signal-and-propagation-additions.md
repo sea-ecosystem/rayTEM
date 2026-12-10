@@ -1,5 +1,7 @@
 # PLAN — Signal-backed results and new propagation modes
 
+**Closed 2026-12-10:** Eric flagged it done on the TODO board (2026-12-10).
+
 **TODO:** [TODO_ACTIVE_signal-and-propagation-additions.md](TODO_ACTIVE_signal-and-propagation-additions.md)
 **Branch (rayTEM):** `Signal_and_propagation_additions`
 
