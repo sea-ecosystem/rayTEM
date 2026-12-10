@@ -1,5 +1,7 @@
 # Derived-signal properties: store, recompute, or identity
 
+**Closed 2026-12-10:** closed by Eric from the org-wide TODO board.
+
 **TODO:** [TODO_ACTIVE_aberration-class.md](TODO_ACTIVE_aberration-class.md)
 **Branch:** `Signal_and_propagation_additions` (rayTEM)
 

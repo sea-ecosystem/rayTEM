@@ -1,5 +1,7 @@
 # Plan — covariance propagation and aberration resolution example
 
+**Closed 2026-12-10:** implemented (moments.py, examples/08_covariancePropagation.py) and written up in the paper draft [Scaled-frame wave optics for full electron columns](https://claude.ai/artifact/MEVErV1qYrArqBTkYFLrhV), section "Covariance propagation and the aberration resolution budget".
+
 Adapted from Eric's handoff plan of 2026-08-30. Two adaptations were directed
 explicitly and are marked **[adapted]** and **[added]** below:
 
