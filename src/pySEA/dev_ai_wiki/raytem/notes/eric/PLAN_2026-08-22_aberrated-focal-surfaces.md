@@ -1,5 +1,7 @@
 # Plan — when planes become surfaces (aberrations and multipoles)
 
+**Closed 2026-12-10:** Eric flagged it done on the TODO board (2026-12-10).
+
 **For:** Eric + the other contributor
 **Status:** steps 1, 2 and the first half of 3 are implemented on
 `Signal_and_propagation_additions` (2026-08-23). Remaining: the wave-side

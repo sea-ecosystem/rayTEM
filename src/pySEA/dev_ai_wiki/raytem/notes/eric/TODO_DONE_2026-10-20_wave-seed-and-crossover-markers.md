@@ -4,7 +4,7 @@
 together with sea-pearl `emulator-condenser-balance`.
 **Plan:** none. Context: sea-pearl's re-laid-out emulator column (half-lens
 objective, sample on OL1's exit face; 4f corrector relays), and
-[TODO_ACTIVE_2026-10-15_wave-probe-at-sample.md](TODO_ACTIVE_2026-10-15_wave-probe-at-sample.md).
+[TODO_DONE_2026-10-15_wave-probe-at-sample.md](TODO_DONE_2026-10-15_wave-probe-at-sample.md).
 
 Method unchanged: the thick lens stays a quadratic-index segment in the scaled
 frame, crossed with the hybrid flatten -> cross -> rediverge policy. No ABCD /
