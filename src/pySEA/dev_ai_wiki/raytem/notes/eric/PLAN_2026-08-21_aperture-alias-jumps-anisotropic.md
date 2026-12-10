@@ -1,5 +1,7 @@
 # rayTEM — aperture edge taper, beam-support frame policy, direct frame jumps, anisotropic frames
 
+**Closed 2026-12-10:** implemented, and written up with the other wave-optics plans and rayTEM issue #1 as a paper draft, [Scaled-frame wave optics for full electron columns](https://claude.ai/artifact/MEVErV1qYrArqBTkYFLrhV) (Claude Doc). Kept as the working record.
+
 ## Context
 
 Three work items following the full-column hybrid landing:

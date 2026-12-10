@@ -1,6 +1,8 @@
 # PLAN — Scaled Fresnel propagation (`propagate_wave_scaled`)
 
-**Status:** approved, in progress
+**Closed 2026-12-10:** implemented, and written up with the other wave-optics plans and rayTEM issue #1 as a paper draft, [Scaled-frame wave optics for full electron columns](https://claude.ai/artifact/MEVErV1qYrArqBTkYFLrhV) (Claude Doc). Kept as the working record.
+
+**Status:** done (closed 2026-12-10)
 **TODO:** [TODO_ACTIVE_scaled-fresnel-wave.md](TODO_ACTIVE_scaled-fresnel-wave.md)
 **Branch:** `Signal_and_propagation_additions`
 **Supersedes:** an earlier pilot-Gaussian/ABCD draft of this file — rejected;
