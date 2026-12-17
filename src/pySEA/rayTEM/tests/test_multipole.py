@@ -251,3 +251,22 @@ def test_a_body_survives_a_sea_round_trip(tmp_path):
 	assert np.allclose(again.propagate_ray(r), body.propagate_ray(r), atol=1e-15)
 	again.set_part("EQ", [10.0, 0.0])
 	assert again.coefficients()[2] == pytest.approx(10.0)
+
+
+# --- schema letter ----------------------------------------------------------------------------
+
+@pytest.mark.parametrize("windings,letter", [([2, 2], "D"), ([4, 4], "Q"), ([6], "S"), ([8], "M"),
+											 ([4, 4, 2, 2], "M")])
+def test_a_body_of_one_kind_keeps_its_own_letter(windings, letter):
+	from pySEA.rayTEM.schema import element_type_codes_for
+	body = Multipole(parts={"p": {"windings": windings, "angles": [0.0] * len(windings)}})
+	assert element_type_codes_for(body) == (letter,)
+	assert element_type_codes_for(Multipole) == ("M",)
+
+
+@pytest.mark.parametrize("name,windings,ok", [("CD1", [2, 2], True), ("CQ1", [2, 2], False),
+											  ("EM4", [4, 4, 2, 2], True), ("EQ4", [4, 4, 2, 2], False)])
+def test_a_body_name_is_checked_against_its_windings(name, windings, ok):
+	from pySEA.rayTEM.schema import validate_element_name
+	body = Multipole(name=name, parts={"p": {"windings": windings, "angles": [0.0] * len(windings)}})
+	assert (validate_element_name(name, element=body) == []) is ok

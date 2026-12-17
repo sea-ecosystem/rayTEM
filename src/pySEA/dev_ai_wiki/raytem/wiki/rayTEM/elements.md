@@ -39,15 +39,15 @@
 |   `Dipole.transfer_matrix(self)` | 541 |
 |   `Dipole.propagate_ray(self, r0, z, z0)` | 545 |
 | Multipole | 551 |
-| Lens | 582 |
-|   `Lens.__init__(self, name, length, strength, calibration, position)` | 605 |
-|   `Lens.transfer_matrix(self)` | 613 |
-|   `Lens.calibration_from_f_and_I(self, f, I, rotationPerAmp)` | 620 |
-| Prism | 626 |
-|   `Prism.__init__(self, name, position, length, radius, angle, w, g, k1, strength, calibration)` | 630 |
-|   `Prism.focus_matrix(self)` | 634 |
-|   `Prism.bending_matrix(self, s)` | 638 |
-|   `Prism.transfer_matrix(self)` | 642 |
+| Lens | 584 |
+|   `Lens.__init__(self, name, length, strength, calibration, position)` | 607 |
+|   `Lens.transfer_matrix(self)` | 615 |
+|   `Lens.calibration_from_f_and_I(self, f, I, rotationPerAmp)` | 622 |
+| Prism | 628 |
+|   `Prism.__init__(self, name, position, length, radius, angle, w, g, k1, strength, calibration)` | 632 |
+|   `Prism.focus_matrix(self)` | 636 |
+|   `Prism.bending_matrix(self, s)` | 640 |
+|   `Prism.transfer_matrix(self)` | 644 |
 <!-- END AUTO-GENERATED TOC -->
 
 # elements.py
@@ -576,6 +576,8 @@ One physical multipole body carrying several windings, transported as one elemen
 - **Reload.** `effective_length` is a constructor keyword so a stored body reinstantiates; `parts`
   read back as `Metadata` are checked into plain dicts on first access. `safeReinstantiate` knows
   kinds `Multipole` and `Thin multipole`.
+- **Schema letter** (`schema_type_codes`): a body of one kind keeps its letter (`CD1` a [2,2] pair, `EQ4`,
+  `S`); mixed or octupole-and-up bodies are `M` (`EM4`). Eric, 2026-12-17.
 - **Tests**: `tests/test_multipole.py`, including agreement with sea-prism's `Multipole` to about 1e-5
   (skipped without sea-prism).
 

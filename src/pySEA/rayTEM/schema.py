@@ -69,10 +69,12 @@ any element, never relative to the lens it sits by (Eric, 2026-10-21):
 windings. ``CL1_D1a`` is refused, with ``CD1a`` named in the message.
 
 A :class:`~pySEA.rayTEM.elements.Multipole` is one physical body with several
-windings (Eric, 2026-12-17), typed ``M``: ``EM4`` is a ``[4, 4, 2, 2]``
-body whose parts ED4 and EQ4 are named by sea-pearl, not here. Whether a
-body of one kind (a ``[2, 2]`` dipole pair) should keep its own letter is
-open; for now ``D``/``Q``/``S`` still name only the single-winding classes.
+windings (Eric, 2026-12-17). A body of one kind keeps that kind's letter
+(Eric: "keep its own letter"): a ``[2, 2]`` dipole pair is ``CD1``, a
+``[4, 4]`` stigmator ``EQ4``, a sextupole body ``S``. A body of several kinds,
+or of an order with no letter here (octupole and up), is ``M``: ``EM4`` is a
+``[4, 4, 2, 2]`` body whose parts ED4 and EQ4 are named by sea-pearl, not
+here. The body decides through ``Multipole.schema_type_codes``.
 
 Numbers count each type within its section, in column order. They are the
 schema's, not a vendor's: they need not match any controller's slot numbers,
@@ -619,6 +621,14 @@ def element_type_codes_for(element: object) -> tuple[str, ...]:
 		Permitted type codes, empty when the class is not schema-typed (for
 		example ``Drift``, ``Source`` or a plain ``Element``).
 
+	Notes
+	-----
+	An element instance may say for itself which codes fit it, through a
+	``schema_type_codes()`` method: a
+	:class:`~pySEA.rayTEM.elements.Multipole` body of one kind keeps that
+	kind's letter (``D``/``Q``/``S``) and a mixed body is ``M`` (Eric,
+	2026-12-17). Schema stays free of element imports either way.
+
 	Examples
 	--------
 	>>> from pySEA.rayTEM.elements import Lens, Source
@@ -626,6 +636,9 @@ def element_type_codes_for(element: object) -> tuple[str, ...]:
 	(('L',), ())
 	"""
 
+	own = getattr(element, "schema_type_codes", None)
+	if callable(own) and not isinstance(element, type):
+		return tuple(own())
 	names = set(_mro_names(element))
 	return tuple(
 		code
@@ -661,6 +674,7 @@ ELEMENT_TYPE_VIEW_LEVELS: dict[str, int] = {
 	"D": 7,
 	"Q": 7,
 	"S": 7,
+	"M": 7,
 	"P": 3,
 	"V": 10,
 }

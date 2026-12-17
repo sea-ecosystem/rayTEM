@@ -5761,8 +5761,9 @@ class Multipole(Element):
 	Parameters
 	----------
 	name : str, optional
-		Element name (rayTEM schema: ``EM4``, or ``D``/``Q``/``S`` when the
-		body is one kind), by default ''.
+		Element name (rayTEM schema: ``D``/``Q``/``S`` when the body is one
+		kind, ``CD1``; ``M`` otherwise, ``EM4``; see
+		:meth:`schema_type_codes`), by default ''.
 	position : float, optional
 		Position along z, by default None (stacked).
 	length : float, optional
@@ -5979,6 +5980,32 @@ class Multipole(Element):
 		None
 		"""
 		return float(self.length) - 2.0 * float(self.fringe)
+
+	def schema_type_codes(self) -> tuple:
+		"""The schema type letter this body's name may carry (rayTEM ``schema``).
+
+		A body of one kind keeps that kind's letter (Eric, 2026-12-17: "keep
+		its own letter"): dipole windings only ``D``, quadrupole only ``Q``,
+		sextupole only ``S``. A body of several kinds, of octupole windings or
+		higher, or of none yet, is ``M``.
+
+		Returns
+		-------
+		tuple of str
+			One code.
+
+		Raises
+		------
+		None
+
+		Examples
+		--------
+		>>> Multipole(parts={'a': {'windings': [2, 2], 'angles': [0, 90]}}).schema_type_codes()
+		('D',)
+		"""
+		orders = {p // 2 for spec in self.parts.values() for p in spec['windings']}
+		letter = {frozenset({1}): 'D', frozenset({2}): 'Q', frozenset({3}): 'S'}.get(frozenset(orders), 'M')
+		return (letter,)
 
 	def set_part(self, name:str, strength:Sequence[float]) -> None:
 		"""Set one part's winding strengths, by the part's name.

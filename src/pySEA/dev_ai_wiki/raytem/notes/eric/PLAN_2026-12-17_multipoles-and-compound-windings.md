@@ -44,8 +44,9 @@ proposal as first written; where they differ from section 0, section 0 wins.
   wave phase; thick tends to thin; all propagation kinds run; rays agree with sea-prism's Multipole to
   4e-6 to 1.2e-5 of the change (paraxial against direction-cosine kinematics), hard and soft ends,
   energy spread, all six orders; a body survives a `.sea` round trip.
-- Schema: `M` = multipole body (`EM4`). D/Q/S still name only the single-winding classes (an existing
-  test pins `S` to `Sextupole`); whether a one-kind body keeps its own letter is open.
+- Schema: a body of one kind keeps its own letter (Eric, 2026-12-17: "keep its own letter"): `CD1` for a
+  [2, 2] pair, `EQ4`, `S`; a mixed body, or octupole and up, is `M` (`EM4`). The body says which through
+  `Multipole.schema_type_codes`, so `ELEMENT_TYPE_CLASSES` (and its test) are unchanged.
 - Not done: a rolled quad still has no per-axis `transfer_block` and no scaled-frame curvature
   (`Multipole` refuses them exactly as `Quadrapole` does); the fixed wave, hybrid ray and Collins
   paths carry it.

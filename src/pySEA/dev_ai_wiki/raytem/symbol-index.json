@@ -247,7 +247,7 @@
     "name": "canonical_element_name",
     "qualname": "canonical_element_name",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 530,
+    "source_lineno": 532,
     "signature": "canonical_element_name(section, type, index, axis)",
     "doc": "Build a schema-conforming element name."
   },
@@ -283,7 +283,7 @@
     "name": "check_view_level",
     "qualname": "check_view_level",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 688,
+    "source_lineno": 702,
     "signature": "check_view_level(value, name)",
     "doc": "Return a view level as an int, or ``None`` for \"the default\"."
   },
@@ -427,7 +427,7 @@
     "name": "default_view_level",
     "qualname": "default_view_level",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 725,
+    "source_lineno": 739,
     "signature": "default_view_level(obj)",
     "doc": "Return the view level the schema gives an object that sets none."
   },
@@ -436,7 +436,7 @@
     "name": "describe_schema",
     "qualname": "describe_schema",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 1237,
+    "source_lineno": 1251,
     "signature": "describe_schema()",
     "doc": "Return a printable summary of the current vocabulary."
   },
@@ -571,7 +571,7 @@
     "name": "element_type_codes_for",
     "qualname": "element_type_codes_for",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 608,
+    "source_lineno": 610,
     "signature": "element_type_codes_for(element)",
     "doc": "Return the type codes an element's class may legitimately carry."
   },
@@ -580,7 +580,7 @@
     "name": "ElementName",
     "qualname": "ElementName",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 295,
+    "source_lineno": 297,
     "signature": "class ElementName",
     "doc": "A parsed schema-conforming element name."
   },
@@ -769,7 +769,7 @@
     "name": "get_schema_vocabulary",
     "qualname": "get_schema_vocabulary",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 1275,
+    "source_lineno": 1289,
     "signature": "get_schema_vocabulary()",
     "doc": "Return the current vocabulary as plain JSON-serialisable data."
   },
@@ -832,7 +832,7 @@
     "name": "is_schema_typed",
     "qualname": "is_schema_typed",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 637,
+    "source_lineno": 650,
     "signature": "is_schema_typed(element)",
     "doc": "Whether an element's class is subject to the name pattern."
   },
@@ -1183,7 +1183,7 @@
     "name": "migrate_legacy_section",
     "qualname": "migrate_legacy_section",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 1119,
+    "source_lineno": 1133,
     "signature": "migrate_legacy_section(section)",
     "doc": "Rename a section saved under a retired code, as it is read."
   },
@@ -1291,7 +1291,7 @@
     "name": "parse_element_name",
     "qualname": "parse_element_name",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 494,
+    "source_lineno": 496,
     "signature": "parse_element_name(name)",
     "doc": "Parse an element name into its schema parts."
   },
@@ -1561,7 +1561,7 @@
     "name": "register_element_type",
     "qualname": "register_element_type",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 1197,
+    "source_lineno": 1211,
     "signature": "register_element_type(code, description, classes, required)",
     "doc": "Add an element type code to the vocabulary."
   },
@@ -1570,7 +1570,7 @@
     "name": "register_section",
     "qualname": "register_section",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 1156,
+    "source_lineno": 1170,
     "signature": "register_section(code, name, aliases)",
     "doc": "Add a section code to the vocabulary."
   },
@@ -1714,7 +1714,7 @@
     "name": "SchemaError",
     "qualname": "SchemaError",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 341,
+    "source_lineno": 343,
     "signature": "class SchemaError",
     "doc": "Raised by a strict validation that found at least one error."
   },
@@ -1723,7 +1723,7 @@
     "name": "SchemaIssue",
     "qualname": "SchemaIssue",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 317,
+    "source_lineno": 319,
     "signature": "class SchemaIssue",
     "doc": "A single schema finding."
   },
@@ -1732,7 +1732,7 @@
     "name": "SchemaReport",
     "qualname": "SchemaReport",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 345,
+    "source_lineno": 347,
     "signature": "class SchemaReport",
     "doc": "Result of validating a section or microscope against the schema."
   },
@@ -1768,7 +1768,7 @@
     "name": "section_code",
     "qualname": "section_code",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 465,
+    "source_lineno": 467,
     "signature": "section_code(name)",
     "doc": "Resolve a section name to its schema code."
   },
@@ -1896,6 +1896,24 @@
     "path": "src/pySEA/rayTEM/microscopes/MACSTEM/PLs.py",
     "source_lineno": 117,
     "signature": "sweep_fitting_1D_simultaneous(microscope_name)",
+    "doc": ""
+  },
+  {
+    "kind": "function",
+    "name": "test_a_body_name_is_checked_against_its_windings",
+    "qualname": "test_a_body_name_is_checked_against_its_windings",
+    "path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 269,
+    "signature": "test_a_body_name_is_checked_against_its_windings(name, windings, ok)",
+    "doc": ""
+  },
+  {
+    "kind": "function",
+    "name": "test_a_body_of_one_kind_keeps_its_own_letter",
+    "qualname": "test_a_body_of_one_kind_keeps_its_own_letter",
+    "path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 260,
+    "signature": "test_a_body_of_one_kind_keeps_its_own_letter(windings, letter)",
     "doc": ""
   },
   {
@@ -5071,7 +5089,7 @@
     "name": "validate_element_name",
     "qualname": "validate_element_name",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 801,
+    "source_lineno": 815,
     "signature": "validate_element_name(name, section, element, path)",
     "doc": "Check one element name against the schema."
   },
@@ -5080,7 +5098,7 @@
     "name": "validate_microscope",
     "qualname": "validate_microscope",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 1074,
+    "source_lineno": 1088,
     "signature": "validate_microscope(scope, strict)",
     "doc": "Validate a whole microscope against the column naming schema."
   },
@@ -5089,7 +5107,7 @@
     "name": "validate_section",
     "qualname": "validate_section",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 978,
+    "source_lineno": 992,
     "signature": "validate_section(section, code, strict, prefix)",
     "doc": "Validate one microscope section against the schema."
   },
@@ -5098,7 +5116,7 @@
     "name": "view_level_of",
     "qualname": "view_level_of",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 766,
+    "source_lineno": 780,
     "signature": "view_level_of(obj)",
     "doc": "Return the view level an object shows at: its own, or the default."
   },
