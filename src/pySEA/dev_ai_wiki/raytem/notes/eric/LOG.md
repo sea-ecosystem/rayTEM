@@ -2,13 +2,6 @@
 
 Newest entries at top.
 
-## 2026-12-17 — [Under Construction] Wave frame dimensions owned by rayTEM
-**Goal:** rayTEM owns switching a scaled/hybrid wave between its scaled and physical frames, and Poseidon chooses displayed axes by dimension name.
-**Why:** the Instrument window cropped xi to a section's z span (axis picked by position), and the frame switch lives only in Poseidon's Instrument window.
-TODO: [TODO_ACTIVE_2026-12-17_wave-frame-dimensions.md](TODO_ACTIVE_2026-12-17_wave-frame-dimensions.md) · Plan: [PLAN_2026-12-17_wave-frame-dimensions.md](PLAN_2026-12-17_wave-frame-dimensions.md)
-- [x] investigation and plan
-- [ ] open questions answered, then A (Poseidon fix), B (rayTEM machinery), C (Poseidon uses it)
-
 ## 2026-12-05 — [Done] Aberration components read as `.ax`/`.ay`
 **Goal:** `Aberrations.from_metadata` reads `C12.ax`/`C12.ay` and refuses other suffixes.
 **Why:** sea-eco now writes our names (INST-6, Eric: "I should be using our convention"), and any suffix but `b` was read as the cosine part.
