@@ -52,41 +52,6 @@ stretched over the full width. The stripe is about one bright column.
 - Nothing marks a Signal with *which frame its dimensions are in* except the
   units (`a.u.` vs `m`) and the presence of companions.
 
-**Further findings (2026-12-17, second pass):**
-- **sea-eco has axis frames, but not this one.** nd-plotting PLOT-12 defines
-  `axis_frame` with `calibrated` and `pixels` only. Poseidon's conformance file
-  (`docs/conformance/nd-plotting.md`, "Axis frames") records `physical` as
-  outside the schema: Poseidon asks the sidecar for rayTEM's one-plane
-  reconstruction and draws it like any calibrated image (UI-VW-014). So a frame
-  switch available to every viewer starts as a schema change in sea-eco
-  (a new PLOT intent and fixtures), with rayTEM as the producer of the
-  physical coordinates.
-- **A Dimension's values are 1-D.** sea-eco `Dimension.values` must be one
-  value per sample along its own axis (`base_structure.py`,
-  `_infer_unstructured`, the `values.ndim != 1` checks). A physical x that
-  varies with plane_z (`x = s(z)·ξ`) cannot be expressed. The conformance file
-  says the same. A whole-stack physical view therefore needs either
-  resampling onto one grid, or a sea-eco extension for a coordinate that
-  depends on another axis.
-- **A rerun builds a new result.** `propagate_wave_scaled` and the hybrid path
-  assign a fresh SignalSet to `Microscope.wave_scaled`
-  (`_stack_scaled_wavefields`, `assemblies.py` around lines 1175 and 3479); they
-  never fill an existing one. So Eric's "wrong dimensions after a rerun" risk
-  only appears if a frame switch edits the stored SignalSet in place, or if a
-  consumer (the live model publication in sea-pearl and Poseidon, not yet
-  checked) appends new planes to a previous result. A switch that returns a
-  new Signal avoids it by construction; the guard is still cheap.
-- **"Hybrid" is not a separate output.** The hybrid flatten, cross, rediverge
-  policy is the scaled walker's frame switching. It writes the same SignalSet,
-  plus the `frame` companion and `plane_tags`. One frame mechanism covers both.
-- **Inconsistency to fix:** the single-plane `make_scaled_wavefield_signal`
-  still writes xi and eta in `m`, unnormalised, while the stack
-  (`make_scaled_wave_signalset`) writes them in `a.u.` normalised by `L`
-  (2026-10-13). Units alone therefore cannot say which frame a Signal is in,
-  which is another reason for an explicit frame key.
-- **Sliders:** the plane slider already shows the calibrated value beside the
-  index (`1/109 · 0 m`); the eta/xi sliders were not checked.
-
 **Poseidon** (display only):
 - The Instrument window's docked plots reuse the main window's viewer
   (`SeaSignalViewer`), header selectors (`SeaNavigationControls`), view state
@@ -150,10 +115,6 @@ main workspace offers the same frame switch for a scaled wave opened from Live
 Data or a `.sea` file.
 
 ## 5. Open questions for Eric
-
-0. **Where does the frame switch live?** Proposed: the vocabulary (`axis_frame`
-   values, what a viewer must do) in sea-eco's nd-plotting schema; the physical
-   coordinates and field (`psi`) computed by rayTEM; Poseidon only draws.
 
 1. **Whole stack or one plane?** The physical extent changes from plane to
    plane, so a `(plane_z, y, x)` stack cannot carry one uniform x axis. Options:
