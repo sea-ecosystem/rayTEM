@@ -2,6 +2,13 @@
 
 Newest entries at top.
 
+## 2026-12-17 — [Under Construction] Multipoles (6, 8, 12 pole) and compound windings
+**Goal:** a `Multipole` element for one physical body carrying several winding sets, on every propagation mode, with sea-pearl parts and controls to match.
+**Why:** sea-prism's spectrometer lenses (and our a/b dipoles and quads) are several windings on one 12-pole; today each winding is its own element and there is no element above order 2.
+TODO: [TODO_ACTIVE_2026-12-17_multipoles-and-compound-windings.md](TODO_ACTIVE_2026-12-17_multipoles-and-compound-windings.md)
+- [ ] plan written and put to Eric
+- [ ] build, after his decision
+
 ## 2026-12-05 — [Done] Aberration components read as `.ax`/`.ay`
 **Goal:** `Aberrations.from_metadata` reads `C12.ax`/`C12.ay` and refuses other suffixes.
 **Why:** sea-eco now writes our names (INST-6, Eric: "I should be using our convention"), and any suffix but `b` was read as the cosine part.

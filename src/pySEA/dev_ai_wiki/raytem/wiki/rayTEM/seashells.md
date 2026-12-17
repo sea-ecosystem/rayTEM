@@ -212,6 +212,8 @@ because `as_ndarray` treats anything with `dimensions` as a Signal.
 
 ### `safeReinstantiate(source, cls)`
 
+Knows element kinds `Multipole` and `Thin multipole` (2026-12-17), with the others; a kind missing from its table saves but never loads.
+
 Re-casts a deserialized `SEASerializable` instance to the correct rayTEM typed class.
 
 **Why this is needed:** sea_eco's `from_sea` reconstructs the object graph as bare `SEASerializable` instances. These carry all serialized attributes (`strength`, `length`, `position`, etc.) but are missing `propagate_ray`, `transfer_matrix`, and other rayTEM-specific methods. `safeReinstantiate` re-instantiates each object as the proper class.

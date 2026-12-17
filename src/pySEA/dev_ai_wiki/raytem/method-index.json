@@ -1616,7 +1616,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 33,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 86,
+    "wiki_lineno": 87,
     "wiki_method_lineno": null
   },
   {
@@ -1628,7 +1628,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 36,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 90,
+    "wiki_lineno": 91,
     "wiki_method_lineno": null
   },
   {
@@ -1640,7 +1640,19 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 43,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 94,
+    "wiki_lineno": 95,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": null,
+    "method": "multipole_field",
+    "kind": "method",
+    "signature": "multipole_field(x, y, coefficients, profile)",
+    "doc": "Normalized field (b_x, b_y, b_s) of a straight multipole, with soft-end fringe fields.",
+    "source_path": "src/pySEA/rayTEM/elements.py",
+    "source_lineno": 5655,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
+    "wiki_lineno": null,
     "wiki_method_lineno": null
   },
   {
@@ -1652,7 +1664,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 3973,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 512,
+    "wiki_lineno": 513,
     "wiki_method_lineno": null
   },
   {
@@ -1664,7 +1676,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 3998,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 512,
+    "wiki_lineno": 513,
     "wiki_method_lineno": null
   },
   {
@@ -1676,7 +1688,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 4036,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 512,
+    "wiki_lineno": 513,
     "wiki_method_lineno": null
   },
   {
@@ -1688,8 +1700,8 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 3556,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 404,
-    "wiki_method_lineno": 419
+    "wiki_lineno": 405,
+    "wiki_method_lineno": 420
   },
   {
     "class": "Aperture",
@@ -1700,7 +1712,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 3647,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 404,
+    "wiki_lineno": 405,
     "wiki_method_lineno": null
   },
   {
@@ -1712,7 +1724,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 3688,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 404,
+    "wiki_lineno": 405,
     "wiki_method_lineno": null
   },
   {
@@ -1724,7 +1736,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 3730,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 404,
+    "wiki_lineno": 405,
     "wiki_method_lineno": null
   },
   {
@@ -1736,7 +1748,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 3758,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 404,
+    "wiki_lineno": 405,
     "wiki_method_lineno": null
   },
   {
@@ -1748,8 +1760,8 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 4562,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 532,
-    "wiki_method_lineno": 536
+    "wiki_lineno": 533,
+    "wiki_method_lineno": 537
   },
   {
     "class": "Dipole",
@@ -1760,7 +1772,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 4616,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 532,
+    "wiki_lineno": 533,
     "wiki_method_lineno": null
   },
   {
@@ -1772,8 +1784,8 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 4647,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 532,
-    "wiki_method_lineno": 540
+    "wiki_lineno": 533,
+    "wiki_method_lineno": 541
   },
   {
     "class": "Dipole",
@@ -1784,7 +1796,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 4687,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 532,
+    "wiki_lineno": 533,
     "wiki_method_lineno": null
   },
   {
@@ -1796,8 +1808,8 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 3853,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 443,
-    "wiki_method_lineno": 447
+    "wiki_lineno": 444,
+    "wiki_method_lineno": 448
   },
   {
     "class": "Drift",
@@ -1808,8 +1820,8 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 3860,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 443,
-    "wiki_method_lineno": 451
+    "wiki_lineno": 444,
+    "wiki_method_lineno": 452
   },
   {
     "class": "Drift",
@@ -1820,7 +1832,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 3877,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 443,
+    "wiki_lineno": 444,
     "wiki_method_lineno": null
   },
   {
@@ -1832,8 +1844,8 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 936,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
-    "wiki_method_lineno": 104
+    "wiki_lineno": 101,
+    "wiki_method_lineno": 105
   },
   {
     "class": "Element",
@@ -1844,7 +1856,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 978,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
+    "wiki_lineno": 101,
     "wiki_method_lineno": null
   },
   {
@@ -1856,7 +1868,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 997,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
+    "wiki_lineno": 101,
     "wiki_method_lineno": null
   },
   {
@@ -1868,7 +1880,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 1004,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
+    "wiki_lineno": 101,
     "wiki_method_lineno": null
   },
   {
@@ -1880,7 +1892,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 1034,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
+    "wiki_lineno": 101,
     "wiki_method_lineno": null
   },
   {
@@ -1892,7 +1904,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 1062,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
+    "wiki_lineno": 101,
     "wiki_method_lineno": null
   },
   {
@@ -1904,7 +1916,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 1087,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
+    "wiki_lineno": 101,
     "wiki_method_lineno": null
   },
   {
@@ -1916,8 +1928,8 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 1096,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
-    "wiki_method_lineno": 108
+    "wiki_lineno": 101,
+    "wiki_method_lineno": 109
   },
   {
     "class": "Element",
@@ -1928,7 +1940,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 1118,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
+    "wiki_lineno": 101,
     "wiki_method_lineno": null
   },
   {
@@ -1940,7 +1952,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 1175,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
+    "wiki_lineno": 101,
     "wiki_method_lineno": null
   },
   {
@@ -1952,8 +1964,8 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 1233,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
-    "wiki_method_lineno": 243
+    "wiki_lineno": 101,
+    "wiki_method_lineno": 244
   },
   {
     "class": "Element",
@@ -1964,7 +1976,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 1297,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
+    "wiki_lineno": 101,
     "wiki_method_lineno": null
   },
   {
@@ -1976,7 +1988,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 1371,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
+    "wiki_lineno": 101,
     "wiki_method_lineno": null
   },
   {
@@ -1988,7 +2000,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 1418,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
+    "wiki_lineno": 101,
     "wiki_method_lineno": null
   },
   {
@@ -2000,7 +2012,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 1736,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
+    "wiki_lineno": 101,
     "wiki_method_lineno": null
   },
   {
@@ -2012,7 +2024,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 1785,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
+    "wiki_lineno": 101,
     "wiki_method_lineno": null
   },
   {
@@ -2024,8 +2036,8 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 2039,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
-    "wiki_method_lineno": 201
+    "wiki_lineno": 101,
+    "wiki_method_lineno": 202
   },
   {
     "class": "Element",
@@ -2036,7 +2048,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 2102,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
+    "wiki_lineno": 101,
     "wiki_method_lineno": null
   },
   {
@@ -2048,7 +2060,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 2129,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
+    "wiki_lineno": 101,
     "wiki_method_lineno": null
   },
   {
@@ -2060,7 +2072,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 2155,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
+    "wiki_lineno": 101,
     "wiki_method_lineno": null
   },
   {
@@ -2072,7 +2084,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 2247,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
+    "wiki_lineno": 101,
     "wiki_method_lineno": null
   },
   {
@@ -2084,7 +2096,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 2331,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
+    "wiki_lineno": 101,
     "wiki_method_lineno": null
   },
   {
@@ -2096,7 +2108,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 2410,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
+    "wiki_lineno": 101,
     "wiki_method_lineno": null
   },
   {
@@ -2108,7 +2120,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 2553,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
+    "wiki_lineno": 101,
     "wiki_method_lineno": null
   },
   {
@@ -2120,8 +2132,8 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 2596,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
-    "wiki_method_lineno": 326
+    "wiki_lineno": 101,
+    "wiki_method_lineno": 327
   },
   {
     "class": "Element",
@@ -2132,8 +2144,8 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 2924,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
-    "wiki_method_lineno": 318
+    "wiki_lineno": 101,
+    "wiki_method_lineno": 319
   },
   {
     "class": "Element",
@@ -2144,8 +2156,8 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 2970,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 100,
-    "wiki_method_lineno": 362
+    "wiki_lineno": 101,
+    "wiki_method_lineno": 363
   },
   {
     "class": "Gun",
@@ -2168,8 +2180,8 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 4817,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 550,
-    "wiki_method_lineno": 573
+    "wiki_lineno": 584,
+    "wiki_method_lineno": 607
   },
   {
     "class": "Lens",
@@ -2180,7 +2192,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 4844,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 550,
+    "wiki_lineno": 584,
     "wiki_method_lineno": null
   },
   {
@@ -2192,7 +2204,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 4847,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 550,
+    "wiki_lineno": 584,
     "wiki_method_lineno": null
   },
   {
@@ -2204,7 +2216,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 4851,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 550,
+    "wiki_lineno": 584,
     "wiki_method_lineno": null
   },
   {
@@ -2216,8 +2228,8 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 4859,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 550,
-    "wiki_method_lineno": 581
+    "wiki_lineno": 584,
+    "wiki_method_lineno": 615
   },
   {
     "class": "Lens",
@@ -2228,7 +2240,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 4916,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 550,
+    "wiki_lineno": 584,
     "wiki_method_lineno": null
   },
   {
@@ -2240,7 +2252,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 4931,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 550,
+    "wiki_lineno": 584,
     "wiki_method_lineno": null
   },
   {
@@ -2252,7 +2264,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 4936,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 550,
+    "wiki_lineno": 584,
     "wiki_method_lineno": null
   },
   {
@@ -2264,7 +2276,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 4987,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 550,
+    "wiki_lineno": 584,
     "wiki_method_lineno": null
   },
   {
@@ -2276,7 +2288,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 5047,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 550,
+    "wiki_lineno": 584,
     "wiki_method_lineno": null
   },
   {
@@ -2288,7 +2300,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 5091,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 550,
+    "wiki_lineno": 584,
     "wiki_method_lineno": null
   },
   {
@@ -2300,7 +2312,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 5116,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 550,
+    "wiki_lineno": 584,
     "wiki_method_lineno": null
   },
   {
@@ -2312,7 +2324,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 5188,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 550,
+    "wiki_lineno": 584,
     "wiki_method_lineno": null
   },
   {
@@ -2324,7 +2336,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 5330,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 550,
+    "wiki_lineno": 584,
     "wiki_method_lineno": null
   },
   {
@@ -2336,8 +2348,140 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 5380,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 550,
-    "wiki_method_lineno": 588
+    "wiki_lineno": 584,
+    "wiki_method_lineno": 622
+  },
+  {
+    "class": "Multipole",
+    "method": "__init__",
+    "kind": "method",
+    "signature": "__init__(self, name, position, length, poles, parts, fringe, effective_length)",
+    "doc": "Build the body and derive its higher orders from its windings.",
+    "source_path": "src/pySEA/rayTEM/elements.py",
+    "source_lineno": 5842,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
+    "wiki_lineno": 551,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": "Multipole",
+    "method": "parts",
+    "kind": "property",
+    "signature": "parts(self)",
+    "doc": "The body's named parts: ``{name: {'windings', 'angles', 'strength', 'calibration'}}``.",
+    "source_path": "src/pySEA/rayTEM/elements.py",
+    "source_lineno": 5918,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
+    "wiki_lineno": 551,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": "Multipole",
+    "method": "parts",
+    "kind": "property",
+    "signature": "parts(self, value)",
+    "doc": "Check and store the parts, then refresh the derived :attr:`aberrations`.",
+    "source_path": "src/pySEA/rayTEM/elements.py",
+    "source_lineno": 5939,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
+    "wiki_lineno": 551,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": "Multipole",
+    "method": "effective_length",
+    "kind": "property",
+    "signature": "effective_length(self)",
+    "doc": "The hard-edge equivalent length: :attr:`length` less the two soft ends.",
+    "source_path": "src/pySEA/rayTEM/elements.py",
+    "source_lineno": 5967,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
+    "wiki_lineno": 551,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": "Multipole",
+    "method": "schema_type_codes",
+    "kind": "method",
+    "signature": "schema_type_codes(self)",
+    "doc": "The schema type letter this body's name may carry (rayTEM ``schema``).",
+    "source_path": "src/pySEA/rayTEM/elements.py",
+    "source_lineno": 5984,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
+    "wiki_lineno": 551,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": "Multipole",
+    "method": "set_part",
+    "kind": "method",
+    "signature": "set_part(self, name, strength)",
+    "doc": "Set one part's winding strengths, by the part's name.",
+    "source_path": "src/pySEA/rayTEM/elements.py",
+    "source_lineno": 6010,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
+    "wiki_lineno": 551,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": "Multipole",
+    "method": "coefficients",
+    "kind": "method",
+    "signature": "coefficients(self, integrated)",
+    "doc": "The body's summed normalized strengths :math:`C_n = K_n + iJ_n`.",
+    "source_path": "src/pySEA/rayTEM/elements.py",
+    "source_lineno": 6043,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
+    "wiki_lineno": 551,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": "Multipole",
+    "method": "transfer_matrix",
+    "kind": "method",
+    "signature": "transfer_matrix(self)",
+    "doc": "The body's linear part: the summed quadrupole, and the summed dipole as an affine term.",
+    "source_path": "src/pySEA/rayTEM/elements.py",
+    "source_lineno": 6279,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
+    "wiki_lineno": 551,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": "Multipole",
+    "method": "transfer_block",
+    "kind": "method",
+    "signature": "transfer_block(self, dz, axis)",
+    "doc": "Per-axis 2x2 block to depth ``dz``, for a body whose quad is not rolled.",
+    "source_path": "src/pySEA/rayTEM/elements.py",
+    "source_lineno": 6301,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
+    "wiki_lineno": 551,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": "Multipole",
+    "method": "aberration_kick",
+    "kind": "method",
+    "signature": "aberration_kick(self, r0)",
+    "doc": "The part of the body's action that is not its linear map: tracked minus linear.",
+    "source_path": "src/pySEA/rayTEM/elements.py",
+    "source_lineno": 6431,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
+    "wiki_lineno": 551,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": "Multipole",
+    "method": "phase_shift",
+    "kind": "method",
+    "signature": "phase_shift(self, dimensions, wavelength, scaled, s)",
+    "doc": "The body's wave screen: :math:`\\chi = -k\\,\\mathrm{Re}\\sum_n C_n w^n/n!`, at its middle.",
+    "source_path": "src/pySEA/rayTEM/elements.py",
+    "source_lineno": 6494,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
+    "wiki_lineno": 551,
+    "wiki_method_lineno": null
   },
   {
     "class": "Prism",
@@ -2348,8 +2492,8 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 5421,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 594,
-    "wiki_method_lineno": 598
+    "wiki_lineno": 628,
+    "wiki_method_lineno": 632
   },
   {
     "class": "Prism",
@@ -2360,8 +2504,8 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 5474,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 594,
-    "wiki_method_lineno": 602
+    "wiki_lineno": 628,
+    "wiki_method_lineno": 636
   },
   {
     "class": "Prism",
@@ -2372,8 +2516,8 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 5493,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 594,
-    "wiki_method_lineno": 606
+    "wiki_lineno": 628,
+    "wiki_method_lineno": 640
   },
   {
     "class": "Prism",
@@ -2384,8 +2528,8 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 5512,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 594,
-    "wiki_method_lineno": 610
+    "wiki_lineno": 628,
+    "wiki_method_lineno": 644
   },
   {
     "class": "Prism",
@@ -2396,7 +2540,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 5524,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 594,
+    "wiki_lineno": 628,
     "wiki_method_lineno": null
   },
   {
@@ -2408,8 +2552,8 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 4098,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 457,
-    "wiki_method_lineno": 461
+    "wiki_lineno": 458,
+    "wiki_method_lineno": 462
   },
   {
     "class": "Quadrapole",
@@ -2420,7 +2564,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 4145,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 457,
+    "wiki_lineno": 458,
     "wiki_method_lineno": null
   },
   {
@@ -2432,7 +2576,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 4271,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 457,
+    "wiki_lineno": 458,
     "wiki_method_lineno": null
   },
   {
@@ -2444,7 +2588,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 4363,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 457,
+    "wiki_lineno": 458,
     "wiki_method_lineno": null
   },
   {
@@ -2456,8 +2600,8 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 4403,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 457,
-    "wiki_method_lineno": 465
+    "wiki_lineno": 458,
+    "wiki_method_lineno": 466
   },
   {
     "class": "Quadrapole",
@@ -2468,7 +2612,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 4493,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 457,
+    "wiki_lineno": 458,
     "wiki_method_lineno": null
   },
   {
@@ -2732,8 +2876,8 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 3072,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 371,
-    "wiki_method_lineno": 375
+    "wiki_lineno": 372,
+    "wiki_method_lineno": 376
   },
   {
     "class": "Source",
@@ -2744,7 +2888,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 3113,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 371,
+    "wiki_lineno": 372,
     "wiki_method_lineno": null
   },
   {
@@ -2756,7 +2900,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 3150,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 371,
+    "wiki_lineno": 372,
     "wiki_method_lineno": null
   },
   {
@@ -2768,8 +2912,8 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 3172,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 371,
-    "wiki_method_lineno": 382
+    "wiki_lineno": 372,
+    "wiki_method_lineno": 383
   },
   {
     "class": "Source",
@@ -2780,8 +2924,8 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 3199,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 371,
-    "wiki_method_lineno": 386
+    "wiki_lineno": 372,
+    "wiki_method_lineno": 387
   },
   {
     "class": "Source",
@@ -2792,7 +2936,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 3202,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 371,
+    "wiki_lineno": 372,
     "wiki_method_lineno": null
   },
   {
@@ -2804,7 +2948,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 3240,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 371,
+    "wiki_lineno": 372,
     "wiki_method_lineno": null
   },
   {
@@ -2816,8 +2960,8 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 3265,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 371,
-    "wiki_method_lineno": 390
+    "wiki_lineno": 372,
+    "wiki_method_lineno": 391
   },
   {
     "class": "Source",
@@ -2828,7 +2972,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 3407,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 371,
+    "wiki_lineno": 372,
     "wiki_method_lineno": null
   },
   {
@@ -2840,7 +2984,7 @@
     "source_path": "src/pySEA/rayTEM/elements.py",
     "source_lineno": 3434,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/elements.md",
-    "wiki_lineno": 371,
+    "wiki_lineno": 372,
     "wiki_method_lineno": null
   },
   {
@@ -4398,7 +4542,7 @@
     "signature": "section_code(name)",
     "doc": "Resolve a section name to its schema code.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 457,
+    "source_lineno": 467,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": 68,
     "wiki_method_lineno": null
@@ -4410,7 +4554,7 @@
     "signature": "parse_element_name(name)",
     "doc": "Parse an element name into its schema parts.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 486,
+    "source_lineno": 496,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": 77,
     "wiki_method_lineno": null
@@ -4422,7 +4566,7 @@
     "signature": "canonical_element_name(section, type, index, axis)",
     "doc": "Build a schema-conforming element name.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 522,
+    "source_lineno": 532,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": 99,
     "wiki_method_lineno": null
@@ -4434,7 +4578,7 @@
     "signature": "element_type_codes_for(element)",
     "doc": "Return the type codes an element's class may legitimately carry.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 600,
+    "source_lineno": 610,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": 104,
     "wiki_method_lineno": null
@@ -4446,7 +4590,7 @@
     "signature": "is_schema_typed(element)",
     "doc": "Whether an element's class is subject to the name pattern.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 629,
+    "source_lineno": 650,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": 112,
     "wiki_method_lineno": null
@@ -4458,7 +4602,7 @@
     "signature": "check_view_level(value, name)",
     "doc": "Return a view level as an int, or ``None`` for \"the default\".",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 680,
+    "source_lineno": 702,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4470,7 +4614,7 @@
     "signature": "default_view_level(obj)",
     "doc": "Return the view level the schema gives an object that sets none.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 717,
+    "source_lineno": 739,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4482,7 +4626,7 @@
     "signature": "view_level_of(obj)",
     "doc": "Return the view level an object shows at: its own, or the default.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 758,
+    "source_lineno": 780,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4494,7 +4638,7 @@
     "signature": "validate_element_name(name, section, element, path)",
     "doc": "Check one element name against the schema.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 793,
+    "source_lineno": 815,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": 135,
     "wiki_method_lineno": null
@@ -4506,7 +4650,7 @@
     "signature": "validate_section(section, code, strict, prefix)",
     "doc": "Validate one microscope section against the schema.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 970,
+    "source_lineno": 992,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": 140,
     "wiki_method_lineno": null
@@ -4518,7 +4662,7 @@
     "signature": "validate_microscope(scope, strict)",
     "doc": "Validate a whole microscope against the column naming schema.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 1066,
+    "source_lineno": 1088,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": 153,
     "wiki_method_lineno": null
@@ -4530,7 +4674,7 @@
     "signature": "migrate_legacy_section(section)",
     "doc": "Rename a section saved under a retired code, as it is read.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 1111,
+    "source_lineno": 1133,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": 93,
     "wiki_method_lineno": null
@@ -4542,7 +4686,7 @@
     "signature": "register_section(code, name, aliases)",
     "doc": "Add a section code to the vocabulary.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 1148,
+    "source_lineno": 1170,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": 162,
     "wiki_method_lineno": null
@@ -4554,7 +4698,7 @@
     "signature": "register_element_type(code, description, classes, required)",
     "doc": "Add an element type code to the vocabulary.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 1189,
+    "source_lineno": 1211,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": 172,
     "wiki_method_lineno": null
@@ -4566,7 +4710,7 @@
     "signature": "describe_schema()",
     "doc": "Return a printable summary of the current vocabulary.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 1229,
+    "source_lineno": 1251,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": 177,
     "wiki_method_lineno": null
@@ -4578,7 +4722,7 @@
     "signature": "get_schema_vocabulary()",
     "doc": "Return the current vocabulary as plain JSON-serialisable data.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 1267,
+    "source_lineno": 1289,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": 183,
     "wiki_method_lineno": null
@@ -4590,7 +4734,7 @@
     "signature": "__str__(self)",
     "doc": "Return ``severity: path -- message``.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 327,
+    "source_lineno": 337,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": 217,
     "wiki_method_lineno": null
@@ -4602,7 +4746,7 @@
     "signature": "__init__(self, issues)",
     "doc": "Initialize a report from an iterable of issues.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 351,
+    "source_lineno": 361,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": 234,
     "wiki_method_lineno": 247
@@ -4614,7 +4758,7 @@
     "signature": "errors(self)",
     "doc": "list[SchemaIssue]: Only the error-severity findings.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 357,
+    "source_lineno": 367,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": 234,
     "wiki_method_lineno": 252
@@ -4626,7 +4770,7 @@
     "signature": "infos(self)",
     "doc": "list[SchemaIssue]: Only the informational findings.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 363,
+    "source_lineno": 373,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": 234,
     "wiki_method_lineno": 257
@@ -4638,7 +4782,7 @@
     "signature": "ok(self)",
     "doc": "bool: ``True`` when no error-severity finding was recorded.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 369,
+    "source_lineno": 379,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": 234,
     "wiki_method_lineno": 262
@@ -4650,7 +4794,7 @@
     "signature": "__bool__(self)",
     "doc": "Return :attr:`ok`, so ``if report:`` reads as \"conforms\".",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 374,
+    "source_lineno": 384,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": 234,
     "wiki_method_lineno": null
@@ -4662,7 +4806,7 @@
     "signature": "__iter__(self)",
     "doc": "Iterate over every finding.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 379,
+    "source_lineno": 389,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": 234,
     "wiki_method_lineno": null
@@ -4674,7 +4818,7 @@
     "signature": "__len__(self)",
     "doc": "Return the number of findings.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 384,
+    "source_lineno": 394,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": 234,
     "wiki_method_lineno": null
@@ -4686,7 +4830,7 @@
     "signature": "__repr__(self)",
     "doc": "Return a one-line summary.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 389,
+    "source_lineno": 399,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": 234,
     "wiki_method_lineno": null
@@ -4698,7 +4842,7 @@
     "signature": "__str__(self)",
     "doc": "Return the findings one per line, errors first.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 394,
+    "source_lineno": 404,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": 234,
     "wiki_method_lineno": null
@@ -4710,7 +4854,7 @@
     "signature": "raise_for_errors(self)",
     "doc": "Raise :class:`SchemaError` when any error-severity finding exists.",
     "source_path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 403,
+    "source_lineno": 413,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/schema.md",
     "wiki_lineno": 234,
     "wiki_method_lineno": 267
@@ -4974,7 +5118,7 @@
     "signature": "make_collins_wavefield_signal(data, lattice, center, tilt, curvature, wavelength, z, name)",
     "doc": "Wrap a Collins-carried field as a wavefield ``Signal``.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1857,
+    "source_lineno": 1858,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4986,7 +5130,7 @@
     "signature": "read_collins_wavefield(signal)",
     "doc": "Read ``(data, lattice, center, tilt, curvature, wavelength, z)`` from a Collins wavefield.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1918,
+    "source_lineno": 1919,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4998,7 +5142,7 @@
     "signature": "as_collins_wavefield(signal)",
     "doc": "Return any rayTEM wavefield as a Collins wavefield, without resampling.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1951,
+    "source_lineno": 1952,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -5022,7 +5166,7 @@
     "signature": "__init__(self, data, lattice, center, tilt, curvature, wavelength, z)",
     "doc": "Store the state.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1840,
+    "source_lineno": 1841,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -5166,7 +5310,7 @@
     "signature": "test_golden_case(case)",
     "doc": "Every golden case of the scope-map schema's axes holds here.",
     "source_path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 91,
+    "source_lineno": 89,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_axes.md",
     "wiki_lineno": 24,
     "wiki_method_lineno": null
@@ -5178,7 +5322,7 @@
     "signature": "test_a_fresh_axes_holds_the_corrector_alone()",
     "doc": "Nothing is assumed: the primary is stated, every other axis has to be.",
     "source_path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 130,
+    "source_lineno": 128,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_axes.md",
     "wiki_lineno": 29,
     "wiki_method_lineno": null
@@ -5190,7 +5334,7 @@
     "signature": "test_a_primary_that_is_not_the_identity_is_refused()",
     "doc": "The primary is the reference; a turned primary would contradict every other statement.",
     "source_path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 139,
+    "source_lineno": 137,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_axes.md",
     "wiki_lineno": 34,
     "wiki_method_lineno": null
@@ -5202,7 +5346,7 @@
     "signature": "test_the_primary_is_never_removed()",
     "doc": "Withdrawing the reference would leave every matrix stated against nothing.",
     "source_path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 145,
+    "source_lineno": 143,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_axes.md",
     "wiki_lineno": 39,
     "wiki_method_lineno": null
@@ -5214,7 +5358,7 @@
     "signature": "test_a_stack_transforms_row_by_row()",
     "doc": "A stack of vectors is each vector transformed.",
     "source_path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 154,
+    "source_lineno": 152,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_axes.md",
     "wiki_lineno": 44,
     "wiki_method_lineno": null
@@ -5226,7 +5370,7 @@
     "signature": "test_the_twin_carries_axes()",
     "doc": "A column starts with the corrector alone; a slice and a copy keep what it states.",
     "source_path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 161,
+    "source_lineno": 159,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_axes.md",
     "wiki_lineno": 49,
     "wiki_method_lineno": null
@@ -5238,7 +5382,7 @@
     "signature": "test_the_twin_axes_survive_a_sea_round_trip(tmp_path)",
     "doc": "Matrices, components, descriptions and the primary come back as the classes that wrote them.",
     "source_path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 171,
+    "source_lineno": 169,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_axes.md",
     "wiki_lineno": 54,
     "wiki_method_lineno": null
@@ -5250,7 +5394,7 @@
     "signature": "test_the_twin_axes_survive_the_flat_json_layout(tmp_path)",
     "doc": "``Microscope.save`` writes the axes as plain data and ``load_microscope`` reads them.",
     "source_path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 190,
+    "source_lineno": 188,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_axes.md",
     "wiki_lineno": 59,
     "wiki_method_lineno": null
@@ -6801,6 +6945,222 @@
     "source_lineno": 108,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_microscope_identity.md",
     "wiki_lineno": 35,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": null,
+    "method": "test_one_quadrupole_winding_is_a_quadrapole",
+    "kind": "method",
+    "signature": "test_one_quadrupole_winding_is_a_quadrapole(length, angle)",
+    "doc": "",
+    "source_path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 45,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_multipole.md",
+    "wiki_lineno": 32,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": null,
+    "method": "test_a_negative_quadrupole_winding_focuses_y",
+    "kind": "method",
+    "signature": "test_a_negative_quadrupole_winding_focuses_y()",
+    "doc": "",
+    "source_path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 54,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_multipole.md",
+    "wiki_lineno": 37,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": null,
+    "method": "test_one_dipole_winding_is_a_dipole",
+    "kind": "method",
+    "signature": "test_one_dipole_winding_is_a_dipole(length, angle)",
+    "doc": "",
+    "source_path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 62,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_multipole.md",
+    "wiki_lineno": 42,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": null,
+    "method": "test_two_quadrupole_windings_are_one_rolled_quadrupole",
+    "kind": "method",
+    "signature": "test_two_quadrupole_windings_are_one_rolled_quadrupole()",
+    "doc": "",
+    "source_path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 72,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_multipole.md",
+    "wiki_lineno": 47,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": null,
+    "method": "test_parts_are_set_by_name_and_transport_as_one",
+    "kind": "method",
+    "signature": "test_parts_are_set_by_name_and_transport_as_one()",
+    "doc": "",
+    "source_path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 81,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_multipole.md",
+    "wiki_lineno": 52,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": null,
+    "method": "test_a_dipole_through_a_quadrupole_is_steered_inside_the_body",
+    "kind": "method",
+    "signature": "test_a_dipole_through_a_quadrupole_is_steered_inside_the_body()",
+    "doc": "",
+    "source_path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 93,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_multipole.md",
+    "wiki_lineno": 57,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": null,
+    "method": "test_a_winding_the_body_cannot_carry_is_refused",
+    "kind": "method",
+    "signature": "test_a_winding_the_body_cannot_carry_is_refused()",
+    "doc": "",
+    "source_path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 103,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_multipole.md",
+    "wiki_lineno": 62,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": null,
+    "method": "test_thin_higher_order_kick_is_the_gradient_of_the_wave_phase",
+    "kind": "method",
+    "signature": "test_thin_higher_order_kick_is_the_gradient_of_the_wave_phase(poles, angle)",
+    "doc": "",
+    "source_path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 113,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_multipole.md",
+    "wiki_lineno": 67,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": null,
+    "method": "test_suspended_aberrations_drop_the_higher_orders_from_the_rays",
+    "kind": "method",
+    "signature": "test_suspended_aberrations_drop_the_higher_orders_from_the_rays()",
+    "doc": "",
+    "source_path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 125,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_multipole.md",
+    "wiki_lineno": 72,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": null,
+    "method": "test_a_thick_body_tends_to_the_thin_one",
+    "kind": "method",
+    "signature": "test_a_thick_body_tends_to_the_thin_one()",
+    "doc": "",
+    "source_path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 136,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_multipole.md",
+    "wiki_lineno": 77,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": null,
+    "method": "test_every_propagation_kind_runs",
+    "kind": "method",
+    "signature": "test_every_propagation_kind_runs(kind)",
+    "doc": "",
+    "source_path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 158,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_multipole.md",
+    "wiki_lineno": 82,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": null,
+    "method": "test_the_collins_wave_carries_a_body",
+    "kind": "method",
+    "signature": "test_the_collins_wave_carries_a_body()",
+    "doc": "",
+    "source_path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 164,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_multipole.md",
+    "wiki_lineno": 87,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": null,
+    "method": "test_the_scaled_wave_carries_an_unrolled_body_and_refuses_a_rolled_one",
+    "kind": "method",
+    "signature": "test_the_scaled_wave_carries_an_unrolled_body_and_refuses_a_rolled_one()",
+    "doc": "",
+    "source_path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 173,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_multipole.md",
+    "wiki_lineno": 92,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": null,
+    "method": "test_fixed_wave_quadrupole_body_matches_a_quadrapole",
+    "kind": "method",
+    "signature": "test_fixed_wave_quadrupole_body_matches_a_quadrapole()",
+    "doc": "",
+    "source_path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 181,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_multipole.md",
+    "wiki_lineno": 97,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": null,
+    "method": "test_rays_agree_with_sea_prism",
+    "kind": "method",
+    "signature": "test_rays_agree_with_sea_prism(fringe)",
+    "doc": "",
+    "source_path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 208,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_multipole.md",
+    "wiki_lineno": 102,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": null,
+    "method": "test_a_body_survives_a_sea_round_trip",
+    "kind": "method",
+    "signature": "test_a_body_survives_a_sea_round_trip(tmp_path)",
+    "doc": "",
+    "source_path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 236,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_multipole.md",
+    "wiki_lineno": 107,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": null,
+    "method": "test_a_body_of_one_kind_keeps_its_own_letter",
+    "kind": "method",
+    "signature": "test_a_body_of_one_kind_keeps_its_own_letter(windings, letter)",
+    "doc": "",
+    "source_path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 260,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_multipole.md",
+    "wiki_lineno": null,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": null,
+    "method": "test_a_body_name_is_checked_against_its_windings",
+    "kind": "method",
+    "signature": "test_a_body_name_is_checked_against_its_windings(name, windings, ok)",
+    "doc": "",
+    "source_path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 269,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_multipole.md",
+    "wiki_lineno": null,
     "wiki_method_lineno": null
   },
   {

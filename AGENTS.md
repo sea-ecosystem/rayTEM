@@ -355,6 +355,7 @@ If `wiki_method_lineno` is non-null, use it instead for a tighter read.
 - `src/pySEA/rayTEM/tests/test_element_alignment.py` — An element's ``alignment``: where its own axis is, off the column's.
 - `src/pySEA/rayTEM/tests/test_elements_sections_microscopes.py`
 - `src/pySEA/rayTEM/tests/test_microscope_identity.py`
+- `src/pySEA/rayTEM/tests/test_multipole.py` — ``Multipole``: one physical body, several named windings, transported as one element.
 - `src/pySEA/rayTEM/tests/test_rotating_frame.py` — ``Rays.convert_to_rotating_reference_frame`` is a vectorized form of its old loop.
 - `src/pySEA/rayTEM/tests/test_scaled_fresnel.py`
 - `src/pySEA/rayTEM/tests/test_scaled_wave_physical_plane.py` — Tests for seashells.scaled_wave_physical_plane: ψ of one stored scaled plane.

@@ -130,7 +130,7 @@
     "name": "as_collins_wavefield",
     "qualname": "as_collins_wavefield",
     "path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1951,
+    "source_lineno": 1952,
     "signature": "as_collins_wavefield(signal)",
     "doc": "Return any rayTEM wavefield as a Collins wavefield, without resampling."
   },
@@ -247,7 +247,7 @@
     "name": "canonical_element_name",
     "qualname": "canonical_element_name",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 522,
+    "source_lineno": 532,
     "signature": "canonical_element_name(section, type, index, axis)",
     "doc": "Build a schema-conforming element name."
   },
@@ -283,7 +283,7 @@
     "name": "check_view_level",
     "qualname": "check_view_level",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 680,
+    "source_lineno": 702,
     "signature": "check_view_level(value, name)",
     "doc": "Return a view level as an int, or ``None`` for \"the default\"."
   },
@@ -427,7 +427,7 @@
     "name": "default_view_level",
     "qualname": "default_view_level",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 717,
+    "source_lineno": 739,
     "signature": "default_view_level(obj)",
     "doc": "Return the view level the schema gives an object that sets none."
   },
@@ -436,7 +436,7 @@
     "name": "describe_schema",
     "qualname": "describe_schema",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 1229,
+    "source_lineno": 1251,
     "signature": "describe_schema()",
     "doc": "Return a printable summary of the current vocabulary."
   },
@@ -571,7 +571,7 @@
     "name": "element_type_codes_for",
     "qualname": "element_type_codes_for",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 600,
+    "source_lineno": 610,
     "signature": "element_type_codes_for(element)",
     "doc": "Return the type codes an element's class may legitimately carry."
   },
@@ -580,7 +580,7 @@
     "name": "ElementName",
     "qualname": "ElementName",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 287,
+    "source_lineno": 297,
     "signature": "class ElementName",
     "doc": "A parsed schema-conforming element name."
   },
@@ -769,7 +769,7 @@
     "name": "get_schema_vocabulary",
     "qualname": "get_schema_vocabulary",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 1267,
+    "source_lineno": 1289,
     "signature": "get_schema_vocabulary()",
     "doc": "Return the current vocabulary as plain JSON-serialisable data."
   },
@@ -832,7 +832,7 @@
     "name": "is_schema_typed",
     "qualname": "is_schema_typed",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 629,
+    "source_lineno": 650,
     "signature": "is_schema_typed(element)",
     "doc": "Whether an element's class is subject to the name pattern."
   },
@@ -1039,7 +1039,7 @@
     "name": "make_collins_wavefield_signal",
     "qualname": "make_collins_wavefield_signal",
     "path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1857,
+    "source_lineno": 1858,
     "signature": "make_collins_wavefield_signal(data, lattice, center, tilt, curvature, wavelength, z, name)",
     "doc": "Wrap a Collins-carried field as a wavefield ``Signal``."
   },
@@ -1183,7 +1183,7 @@
     "name": "migrate_legacy_section",
     "qualname": "migrate_legacy_section",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 1111,
+    "source_lineno": 1133,
     "signature": "migrate_legacy_section(section)",
     "doc": "Rename a section saved under a retired code, as it is read."
   },
@@ -1216,12 +1216,30 @@
   },
   {
     "kind": "class",
+    "name": "Multipole",
+    "qualname": "Multipole",
+    "path": "src/pySEA/rayTEM/elements.py",
+    "source_lineno": 5719,
+    "signature": "class Multipole",
+    "doc": "One physical multipole body carrying several windings, transported as one element."
+  },
+  {
+    "kind": "class",
     "name": "multipole",
     "qualname": "multipole",
     "path": "src/pySEA/rayTEM/references/andys_functions.py",
     "source_lineno": 9,
     "signature": "class multipole",
     "doc": ""
+  },
+  {
+    "kind": "function",
+    "name": "multipole_field",
+    "qualname": "multipole_field",
+    "path": "src/pySEA/rayTEM/elements.py",
+    "source_lineno": 5655,
+    "signature": "multipole_field(x, y, coefficients, profile)",
+    "doc": "Normalized field (b_x, b_y, b_s) of a straight multipole, with soft-end fringe fields."
   },
   {
     "kind": "class",
@@ -1273,7 +1291,7 @@
     "name": "parse_element_name",
     "qualname": "parse_element_name",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 486,
+    "source_lineno": 496,
     "signature": "parse_element_name(name)",
     "doc": "Parse an element name into its schema parts."
   },
@@ -1489,7 +1507,7 @@
     "name": "read_collins_wavefield",
     "qualname": "read_collins_wavefield",
     "path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1918,
+    "source_lineno": 1919,
     "signature": "read_collins_wavefield(signal)",
     "doc": "Read ``(data, lattice, center, tilt, curvature, wavelength, z)`` from a Collins wavefield."
   },
@@ -1543,7 +1561,7 @@
     "name": "register_element_type",
     "qualname": "register_element_type",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 1189,
+    "source_lineno": 1211,
     "signature": "register_element_type(code, description, classes, required)",
     "doc": "Add an element type code to the vocabulary."
   },
@@ -1552,7 +1570,7 @@
     "name": "register_section",
     "qualname": "register_section",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 1148,
+    "source_lineno": 1170,
     "signature": "register_section(code, name, aliases)",
     "doc": "Add a section code to the vocabulary."
   },
@@ -1696,7 +1714,7 @@
     "name": "SchemaError",
     "qualname": "SchemaError",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 333,
+    "source_lineno": 343,
     "signature": "class SchemaError",
     "doc": "Raised by a strict validation that found at least one error."
   },
@@ -1705,7 +1723,7 @@
     "name": "SchemaIssue",
     "qualname": "SchemaIssue",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 309,
+    "source_lineno": 319,
     "signature": "class SchemaIssue",
     "doc": "A single schema finding."
   },
@@ -1714,7 +1732,7 @@
     "name": "SchemaReport",
     "qualname": "SchemaReport",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 337,
+    "source_lineno": 347,
     "signature": "class SchemaReport",
     "doc": "Result of validating a section or microscope against the schema."
   },
@@ -1750,7 +1768,7 @@
     "name": "section_code",
     "qualname": "section_code",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 457,
+    "source_lineno": 467,
     "signature": "section_code(name)",
     "doc": "Resolve a section name to its schema code."
   },
@@ -1882,6 +1900,33 @@
   },
   {
     "kind": "function",
+    "name": "test_a_body_name_is_checked_against_its_windings",
+    "qualname": "test_a_body_name_is_checked_against_its_windings",
+    "path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 269,
+    "signature": "test_a_body_name_is_checked_against_its_windings(name, windings, ok)",
+    "doc": ""
+  },
+  {
+    "kind": "function",
+    "name": "test_a_body_of_one_kind_keeps_its_own_letter",
+    "qualname": "test_a_body_of_one_kind_keeps_its_own_letter",
+    "path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 260,
+    "signature": "test_a_body_of_one_kind_keeps_its_own_letter(windings, letter)",
+    "doc": ""
+  },
+  {
+    "kind": "function",
+    "name": "test_a_body_survives_a_sea_round_trip",
+    "qualname": "test_a_body_survives_a_sea_round_trip",
+    "path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 236,
+    "signature": "test_a_body_survives_a_sea_round_trip(tmp_path)",
+    "doc": ""
+  },
+  {
+    "kind": "function",
     "name": "test_a_calibrated_screen_is_resampled_onto_the_propagation_grid",
     "qualname": "test_a_calibrated_screen_is_resampled_onto_the_propagation_grid",
     "path": "src/pySEA/rayTEM/tests/test_scaled_fresnel.py",
@@ -1905,6 +1950,15 @@
     "path": "src/pySEA/rayTEM/tests/test_collins_wave.py",
     "source_lineno": 170,
     "signature": "test_a_dipole_moves_the_central_ray_and_not_the_samples()",
+    "doc": ""
+  },
+  {
+    "kind": "function",
+    "name": "test_a_dipole_through_a_quadrupole_is_steered_inside_the_body",
+    "qualname": "test_a_dipole_through_a_quadrupole_is_steered_inside_the_body",
+    "path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 93,
+    "signature": "test_a_dipole_through_a_quadrupole_is_steered_inside_the_body()",
     "doc": ""
   },
   {
@@ -1939,7 +1993,7 @@
     "name": "test_a_fresh_axes_holds_the_corrector_alone",
     "qualname": "test_a_fresh_axes_holds_the_corrector_alone",
     "path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 130,
+    "source_lineno": 128,
     "signature": "test_a_fresh_axes_holds_the_corrector_alone()",
     "doc": "Nothing is assumed: the primary is stated, every other axis has to be."
   },
@@ -1981,6 +2035,15 @@
   },
   {
     "kind": "function",
+    "name": "test_a_negative_quadrupole_winding_focuses_y",
+    "qualname": "test_a_negative_quadrupole_winding_focuses_y",
+    "path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 54,
+    "signature": "test_a_negative_quadrupole_winding_focuses_y()",
+    "doc": ""
+  },
+  {
+    "kind": "function",
     "name": "test_a_parseable_name_on_an_exempt_class_is_still_checked",
     "qualname": "test_a_parseable_name_on_an_exempt_class_is_still_checked",
     "path": "src/pySEA/rayTEM/tests/test_schema.py",
@@ -1993,7 +2056,7 @@
     "name": "test_a_primary_that_is_not_the_identity_is_refused",
     "qualname": "test_a_primary_that_is_not_the_identity_is_refused",
     "path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 139,
+    "source_lineno": 137,
     "signature": "test_a_primary_that_is_not_the_identity_is_refused()",
     "doc": "The primary is the reference; a turned primary would contradict every other statement."
   },
@@ -2101,7 +2164,7 @@
     "name": "test_a_stack_transforms_row_by_row",
     "qualname": "test_a_stack_transforms_row_by_row",
     "path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 154,
+    "source_lineno": 152,
     "signature": "test_a_stack_transforms_row_by_row()",
     "doc": "A stack of vectors is each vector transformed."
   },
@@ -2139,6 +2202,15 @@
     "path": "src/pySEA/rayTEM/tests/test_collins_wave.py",
     "source_lineno": 279,
     "signature": "test_a_thick_aberrated_lens_agrees_with_the_hybrid_walker(d2)",
+    "doc": ""
+  },
+  {
+    "kind": "function",
+    "name": "test_a_thick_body_tends_to_the_thin_one",
+    "qualname": "test_a_thick_body_tends_to_the_thin_one",
+    "path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 136,
+    "signature": "test_a_thick_body_tends_to_the_thin_one()",
     "doc": ""
   },
   {
@@ -2202,6 +2274,15 @@
     "path": "src/pySEA/rayTEM/tests/test_schema.py",
     "source_lineno": 164,
     "signature": "test_a_winding_is_named_after_its_multipole()",
+    "doc": ""
+  },
+  {
+    "kind": "function",
+    "name": "test_a_winding_the_body_cannot_carry_is_refused",
+    "qualname": "test_a_winding_the_body_cannot_carry_is_refused",
+    "path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 103,
+    "signature": "test_a_winding_the_body_cannot_carry_is_refused()",
     "doc": ""
   },
   {
@@ -3187,6 +3268,15 @@
   },
   {
     "kind": "function",
+    "name": "test_every_propagation_kind_runs",
+    "qualname": "test_every_propagation_kind_runs",
+    "path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 158,
+    "signature": "test_every_propagation_kind_runs(kind)",
+    "doc": ""
+  },
+  {
+    "kind": "function",
     "name": "test_every_stored_plane_matches_wavefield_at",
     "qualname": "test_every_stored_plane_matches_wavefield_at",
     "path": "src/pySEA/rayTEM/tests/test_scaled_wave_physical_plane.py",
@@ -3264,6 +3354,15 @@
     "path": "src/pySEA/rayTEM/tests/test_scaled_fresnel.py",
     "source_lineno": 104,
     "signature": "test_fixed_path_refactor_regression()",
+    "doc": ""
+  },
+  {
+    "kind": "function",
+    "name": "test_fixed_wave_quadrupole_body_matches_a_quadrapole",
+    "qualname": "test_fixed_wave_quadrupole_body_matches_a_quadrapole",
+    "path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 181,
+    "signature": "test_fixed_wave_quadrupole_body_matches_a_quadrapole()",
     "doc": ""
   },
   {
@@ -3433,7 +3532,7 @@
     "name": "test_golden_case",
     "qualname": "test_golden_case",
     "path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 91,
+    "source_lineno": 89,
     "signature": "test_golden_case(case)",
     "doc": "Every golden case of the scope-map schema's axes holds here."
   },
@@ -3727,6 +3826,24 @@
   },
   {
     "kind": "function",
+    "name": "test_one_dipole_winding_is_a_dipole",
+    "qualname": "test_one_dipole_winding_is_a_dipole",
+    "path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 62,
+    "signature": "test_one_dipole_winding_is_a_dipole(length, angle)",
+    "doc": ""
+  },
+  {
+    "kind": "function",
+    "name": "test_one_quadrupole_winding_is_a_quadrapole",
+    "qualname": "test_one_quadrupole_winding_is_a_quadrapole",
+    "path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 45,
+    "signature": "test_one_quadrupole_winding_is_a_quadrapole(length, angle)",
+    "doc": ""
+  },
+  {
+    "kind": "function",
     "name": "test_padded_grid_hybrid_completes",
     "qualname": "test_padded_grid_hybrid_completes",
     "path": "src/pySEA/rayTEM/tests/test_scaled_fresnel.py",
@@ -3759,6 +3876,15 @@
     "path": "src/pySEA/rayTEM/tests/test_schema.py",
     "source_lineno": 132,
     "signature": "test_parse_element_name_rejects_non_conforming(name)",
+    "doc": ""
+  },
+  {
+    "kind": "function",
+    "name": "test_parts_are_set_by_name_and_transport_as_one",
+    "qualname": "test_parts_are_set_by_name_and_transport_as_one",
+    "path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 81,
+    "signature": "test_parts_are_set_by_name_and_transport_as_one()",
     "doc": ""
   },
   {
@@ -3930,6 +4056,15 @@
     "path": "src/pySEA/rayTEM/tests/test_scaled_fresnel.py",
     "source_lineno": 2103,
     "signature": "test_ray_kick_is_the_gradient_of_the_wave_screen()",
+    "doc": ""
+  },
+  {
+    "kind": "function",
+    "name": "test_rays_agree_with_sea_prism",
+    "qualname": "test_rays_agree_with_sea_prism",
+    "path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 208,
+    "signature": "test_rays_agree_with_sea_prism(fringe)",
     "doc": ""
   },
   {
@@ -4357,6 +4492,15 @@
   },
   {
     "kind": "function",
+    "name": "test_suspended_aberrations_drop_the_higher_orders_from_the_rays",
+    "qualname": "test_suspended_aberrations_drop_the_higher_orders_from_the_rays",
+    "path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 125,
+    "signature": "test_suspended_aberrations_drop_the_higher_orders_from_the_rays()",
+    "doc": ""
+  },
+  {
+    "kind": "function",
     "name": "test_the_affine_matrix_is_the_ray_path",
     "qualname": "test_the_affine_matrix_is_the_ray_path",
     "path": "src/pySEA/rayTEM/tests/test_element_alignment.py",
@@ -4371,6 +4515,15 @@
     "path": "src/pySEA/rayTEM/tests/test_collins_wave.py",
     "source_lineno": 148,
     "signature": "test_the_beam_lands_where_the_central_ray_does_through_rotating_lenses()",
+    "doc": ""
+  },
+  {
+    "kind": "function",
+    "name": "test_the_collins_wave_carries_a_body",
+    "qualname": "test_the_collins_wave_carries_a_body",
+    "path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 164,
+    "signature": "test_the_collins_wave_carries_a_body()",
     "doc": ""
   },
   {
@@ -4441,7 +4594,7 @@
     "name": "test_the_primary_is_never_removed",
     "qualname": "test_the_primary_is_never_removed",
     "path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 145,
+    "source_lineno": 143,
     "signature": "test_the_primary_is_never_removed()",
     "doc": "Withdrawing the reference would leave every matrix stated against nothing."
   },
@@ -4452,6 +4605,15 @@
     "path": "src/pySEA/rayTEM/tests/test_aperture_transmission.py",
     "source_lineno": 26,
     "signature": "test_the_ray_current_after_the_aperture_is_scaled_by_its_transmission()",
+    "doc": ""
+  },
+  {
+    "kind": "function",
+    "name": "test_the_scaled_wave_carries_an_unrolled_body_and_refuses_a_rolled_one",
+    "qualname": "test_the_scaled_wave_carries_an_unrolled_body_and_refuses_a_rolled_one",
+    "path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 173,
+    "signature": "test_the_scaled_wave_carries_an_unrolled_body_and_refuses_a_rolled_one()",
     "doc": ""
   },
   {
@@ -4477,7 +4639,7 @@
     "name": "test_the_twin_axes_survive_a_sea_round_trip",
     "qualname": "test_the_twin_axes_survive_a_sea_round_trip",
     "path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 171,
+    "source_lineno": 169,
     "signature": "test_the_twin_axes_survive_a_sea_round_trip(tmp_path)",
     "doc": "Matrices, components, descriptions and the primary come back as the classes that wrote them."
   },
@@ -4486,7 +4648,7 @@
     "name": "test_the_twin_axes_survive_the_flat_json_layout",
     "qualname": "test_the_twin_axes_survive_the_flat_json_layout",
     "path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 190,
+    "source_lineno": 188,
     "signature": "test_the_twin_axes_survive_the_flat_json_layout(tmp_path)",
     "doc": "``Microscope.save`` writes the axes as plain data and ``load_microscope`` reads them."
   },
@@ -4495,7 +4657,7 @@
     "name": "test_the_twin_carries_axes",
     "qualname": "test_the_twin_carries_axes",
     "path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 161,
+    "source_lineno": 159,
     "signature": "test_the_twin_carries_axes()",
     "doc": "A column starts with the corrector alone; a slice and a copy keep what it states."
   },
@@ -4600,6 +4762,15 @@
   },
   {
     "kind": "function",
+    "name": "test_thin_higher_order_kick_is_the_gradient_of_the_wave_phase",
+    "qualname": "test_thin_higher_order_kick_is_the_gradient_of_the_wave_phase",
+    "path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 113,
+    "signature": "test_thin_higher_order_kick_is_the_gradient_of_the_wave_phase(poles, angle)",
+    "doc": ""
+  },
+  {
+    "kind": "function",
     "name": "test_thin_lens_scaled_matches_focal_phase",
     "qualname": "test_thin_lens_scaled_matches_focal_phase",
     "path": "src/pySEA/rayTEM/tests/test_scaled_fresnel.py",
@@ -4632,6 +4803,15 @@
     "path": "src/pySEA/rayTEM/tests/test_collins_wave.py",
     "source_lineno": 60,
     "signature": "test_two_f_is_a_fourier_transform_with_the_gaussian_width()",
+    "doc": ""
+  },
+  {
+    "kind": "function",
+    "name": "test_two_quadrupole_windings_are_one_rolled_quadrupole",
+    "qualname": "test_two_quadrupole_windings_are_one_rolled_quadrupole",
+    "path": "src/pySEA/rayTEM/tests/test_multipole.py",
+    "source_lineno": 72,
+    "signature": "test_two_quadrupole_windings_are_one_rolled_quadrupole()",
     "doc": ""
   },
   {
@@ -4909,7 +5089,7 @@
     "name": "validate_element_name",
     "qualname": "validate_element_name",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 793,
+    "source_lineno": 815,
     "signature": "validate_element_name(name, section, element, path)",
     "doc": "Check one element name against the schema."
   },
@@ -4918,7 +5098,7 @@
     "name": "validate_microscope",
     "qualname": "validate_microscope",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 1066,
+    "source_lineno": 1088,
     "signature": "validate_microscope(scope, strict)",
     "doc": "Validate a whole microscope against the column naming schema."
   },
@@ -4927,7 +5107,7 @@
     "name": "validate_section",
     "qualname": "validate_section",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 970,
+    "source_lineno": 992,
     "signature": "validate_section(section, code, strict, prefix)",
     "doc": "Validate one microscope section against the schema."
   },
@@ -4936,7 +5116,7 @@
     "name": "view_level_of",
     "qualname": "view_level_of",
     "path": "src/pySEA/rayTEM/schema.py",
-    "source_lineno": 758,
+    "source_lineno": 780,
     "signature": "view_level_of(obj)",
     "doc": "Return the view level an object shows at: its own, or the default."
   },
