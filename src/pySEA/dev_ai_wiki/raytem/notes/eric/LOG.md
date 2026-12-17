@@ -2,13 +2,14 @@
 
 Newest entries at top.
 
-## 2026-12-17 — [Under Construction] Scaled, hybrid and physical wavefields
+## 2026-12-17 — [Done] Scaled, hybrid and physical wavefields
 **Goal:** the physical wave is a default analysis of the scaled wave (fixed virtual-detector grid), and Poseidon offers scaled, hybrid and physical waves.
 **Why:** the physical view existed only inside Poseidon's Instrument window, and its section scoping cropped xi to a z span.
-TODO: [TODO_ACTIVE_2026-12-17_physical-wave-analysis.md](TODO_ACTIVE_2026-12-17_physical-wave-analysis.md) · Plan: [PLAN_2026-12-17_physical-wave-analysis.md](PLAN_2026-12-17_physical-wave-analysis.md)
-- [ ] rayTEM machinery
-- [ ] sea-pearl kinds
-- [ ] Poseidon kinds and scoping fix
+TODO: [TODO_DONE_2026-12-17_physical-wave-analysis.md](TODO_DONE_2026-12-17_physical-wave-analysis.md) · Plan: [PLAN_2026-12-17_physical-wave-analysis.md](PLAN_2026-12-17_physical-wave-analysis.md)
+- [x] rayTEM machinery
+- [x] sea-pearl kinds
+- [x] Poseidon kinds and scoping fix
+**Outcome:** done in rayTEM, sea-pearl and Poseidon on `claude/funny-mccarthy-u7vzdv`. The physical wave is a recorded node in the scaled result's Analysis; sea-pearl ships it unrecorded because a recorded analysis is saved with the scaled set. Open items in the TODO.
 
 ## 2026-12-05 — [Done] Aberration components read as `.ax`/`.ay`
 **Goal:** `Aberrations.from_metadata` reads `C12.ax`/`C12.ay` and refuses other suffixes.

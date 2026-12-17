@@ -1,6 +1,6 @@
 # Plan: scaled, hybrid and physical wavefields, one Signal each
 
-**Date:** 2026-12-17 · **Owner:** Eric · **TODO:** [TODO_ACTIVE_2026-12-17_physical-wave-analysis.md](TODO_ACTIVE_2026-12-17_physical-wave-analysis.md)
+**Date:** 2026-12-17 · **Owner:** Eric · **TODO:** [TODO_DONE_2026-12-17_physical-wave-analysis.md](TODO_DONE_2026-12-17_physical-wave-analysis.md)
 **Repos and branch:** rayTEM, sea-pearl, Poseidon, all on `claude/funny-mccarthy-u7vzdv` (the session's required branch, cut from each repo's `dev`).
 
 ## Why
