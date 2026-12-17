@@ -5882,6 +5882,1038 @@
 
 
 
+
+<span class="c1">#: Electron rest energy (eV), for the momentum deviation of a ray of another energy.</span>
+<span class="n">_ELECTRON_REST_ENERGY_EV</span> <span class="o">=</span> <span class="mf">510998.95</span>
+
+<span class="c1">#: Highest multipole order a :class:`Multipole` carries: the dodecapole, the</span>
+<span class="c1">#: highest order the Krivanek terms (:data:`aberrations.KRIVANEK_TERMS`, to</span>
+<span class="c1">#: ``C56``) can express on the wave paths.</span>
+<span class="n">MULTIPOLE_MAX_ORDER</span> <span class="o">=</span> <span class="mi">6</span>
+
+<span class="c1">#: The position-to-angle scale a :class:`Multipole` writes its higher orders</span>
+<span class="c1">#: against (1/metres). It has no meaning beyond that scale, adds no focusing,</span>
+<span class="c1">#: and cancels: the coefficients are divided by its power (see</span>
+<span class="c1">#: :meth:`Multipole.coefficients`).</span>
+<span class="n">MULTIPOLE_PUPIL_POWER</span> <span class="o">=</span> <span class="mf">1.0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_calibrated</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">calibration</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">	</span><span class="sd">"""Apply a winding calibration to its strength, as Dipole and Quadrapole do.</span>
+
+<span class="sd">	Parameters</span>
+<span class="sd">	----------</span>
+<span class="sd">	value : float</span>
+<span class="sd">		Uncalibrated strength.</span>
+<span class="sd">	calibration : float or tuple or None</span>
+<span class="sd">		None leaves the value; a number scales it; ``(c, p)`` gives</span>
+<span class="sd">		``value**p * c``.</span>
+
+<span class="sd">	Returns</span>
+<span class="sd">	-------</span>
+<span class="sd">	float</span>
+<span class="sd">		The calibrated strength.</span>
+
+<span class="sd">	Raises</span>
+<span class="sd">	------</span>
+<span class="sd">	TypeError</span>
+<span class="sd">		If ``calibration`` is none of the above.</span>
+<span class="sd">	"""</span>
+	<span class="k">if</span> <span class="n">calibration</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+		<span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+	<span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">calibration</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">)):</span>
+		<span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">calibration</span><span class="p">)</span>
+	<span class="n">c</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">calibration</span>
+	<span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">**</span> <span class="nb">float</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_calibration_pair</span><span class="p">(</span><span class="n">calibration</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
+<span class="w">	</span><span class="sd">"""A winding calibration as the stored pair ``[c, p]`` (``value**p * c``).</span>
+
+<span class="sd">	Stored as numbers, never None, so a body's parts write to a ``.sea`` file</span>
+<span class="sd">	as plain numeric arrays.</span>
+
+<span class="sd">	Parameters</span>
+<span class="sd">	----------</span>
+<span class="sd">	calibration : float or tuple or None</span>
+<span class="sd">		None is ``[1, 1]``; a number ``c`` is ``[c, 1]``; ``(c, p)`` as given.</span>
+
+<span class="sd">	Returns</span>
+<span class="sd">	-------</span>
+<span class="sd">	list of float</span>
+<span class="sd">		``[c, p]``.</span>
+
+<span class="sd">	Raises</span>
+<span class="sd">	------</span>
+<span class="sd">	ValueError</span>
+<span class="sd">		If a sequence is not a pair.</span>
+<span class="sd">	"""</span>
+	<span class="k">if</span> <span class="n">calibration</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+		<span class="k">return</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]</span>
+	<span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">calibration</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">)):</span>
+		<span class="k">return</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">calibration</span><span class="p">),</span> <span class="mf">1.0</span><span class="p">]</span>
+	<span class="n">c</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">calibration</span>
+	<span class="k">return</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">c</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">p</span><span class="p">)]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_smoothstep_profile</span><span class="p">(</span><span class="n">t</span><span class="p">:</span> <span class="n">xp</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">	</span><span class="sa">r</span><span class="sd">"""sea-prism's C3 edge step and its first three t-derivatives.</span>
+
+<span class="sd">	:math:`S(t) = t^4 (35 - 84 t + 70 t^2 - 20 t^3)`, exactly 0 for t &lt;= 0</span>
+<span class="sd">	and 1 for t &gt;= 1, so the fringe profile has compact support (a cut-off</span>
+<span class="sd">	logistic leaves the f'' fringe kick unbalanced).</span>
+
+<span class="sd">	Parameters</span>
+<span class="sd">	----------</span>
+<span class="sd">	t : xp.ndarray</span>
+<span class="sd">		Position across the edge zone, already clipped to [0, 1].</span>
+
+<span class="sd">	Returns</span>
+<span class="sd">	-------</span>
+<span class="sd">	tuple of xp.ndarray</span>
+<span class="sd">		(S, dS/dt, d2S/dt2, d3S/dt3).</span>
+<span class="sd">	"""</span>
+	<span class="n">u</span> <span class="o">=</span> <span class="n">t</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">t</span><span class="p">)</span>
+	<span class="k">return</span> <span class="p">(</span><span class="n">t</span><span class="o">**</span><span class="mi">4</span> <span class="o">*</span> <span class="p">(</span><span class="mf">35.0</span> <span class="o">-</span> <span class="mf">84.0</span> <span class="o">*</span> <span class="n">t</span> <span class="o">+</span> <span class="mf">70.0</span> <span class="o">*</span> <span class="n">t</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mf">20.0</span> <span class="o">*</span> <span class="n">t</span><span class="o">**</span><span class="mi">3</span><span class="p">),</span>
+			<span class="mf">140.0</span> <span class="o">*</span> <span class="n">u</span><span class="o">**</span><span class="mi">3</span><span class="p">,</span>
+			<span class="mf">420.0</span> <span class="o">*</span> <span class="n">u</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">t</span><span class="p">),</span>
+			<span class="mf">840.0</span> <span class="o">*</span> <span class="n">u</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="mf">5.0</span> <span class="o">*</span> <span class="n">t</span> <span class="o">+</span> <span class="mf">5.0</span> <span class="o">*</span> <span class="n">t</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
+
+
+<div class="viewcode-block" id="multipole_field">
+<a class="viewcode-back" href="../../../api_reference.html#pySEA.rayTEM.elements.multipole_field">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">multipole_field</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">coefficients</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">profile</span><span class="p">:</span> <span class="n">Sequence</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">	</span><span class="sa">r</span><span class="sd">"""Normalized field (b_x, b_y, b_s) of a straight multipole, with soft-end fringe fields.</span>
+
+<span class="sd">	The same field as sea-prism's ``physics.fields.multipole_fringe`` (its</span>
+<span class="sd">	own derivation; rayTEM may not import sea-prism): with :math:`w = x+iy`</span>
+<span class="sd">	and strengths :math:`C_n(s) = C_n f(s)`,</span>
+
+<span class="sd">	.. math::</span>
+
+<span class="sd">		b_y + i b_x = \sum_n \frac{C_n w^{n-1}}{(n-1)!}</span>
+<span class="sd">		  + A_n\big((n+1)|w|^2 w^{n-1} \mp w^{n+1}\big),\qquad</span>
+<span class="sd">		A_n = -\frac{C_n f''}{4(n+1)\,n!}</span>
+
+<span class="sd">		b_s = \operatorname{Im}\sum_n \frac{C_n f' w^n}{n!} + A_n'|w|^2 w^n</span>
+
+<span class="sd">	(``-`` for :math:`b_y`, ``+`` for :math:`b_x`). With f = 1 and its</span>
+<span class="sd">	derivatives 0 this is the hard-edge multipole. The terms in f'' and f'''</span>
+<span class="sd">	are the Lee-Whiting/Forest fringe fields that Maxwell's equations require of a</span>
+<span class="sd">	field that varies along z; they are exact to the order sea-prism keeps.</span>
+
+<span class="sd">	Parameters</span>
+<span class="sd">	----------</span>
+<span class="sd">	x, y : xp.ndarray</span>
+<span class="sd">		Transverse positions (metres), any matching shape.</span>
+<span class="sd">	coefficients : dict</span>
+<span class="sd">		``{n: C_n}`` complex normalized strengths ``K_n + i J_n`` (1/m^n).</span>
+<span class="sd">	profile : Sequence of float</span>
+<span class="sd">		(f, f', f'', f''') at this z, by default the hard-edge body.</span>
+
+<span class="sd">	Returns</span>
+<span class="sd">	-------</span>
+<span class="sd">	tuple of xp.ndarray</span>
+<span class="sd">		(b_x, b_y, b_s) in 1/m.</span>
+
+<span class="sd">	Raises</span>
+<span class="sd">	------</span>
+<span class="sd">	None</span>
+
+<span class="sd">	Examples</span>
+<span class="sd">	--------</span>
+<span class="sd">	&gt;&gt;&gt; bx, by, bs = multipole_field(1e-3, 0.0, {2: 2.0})</span>
+<span class="sd">	&gt;&gt;&gt; round(float(by), 6), round(float(bx), 6)</span>
+<span class="sd">	(0.002, 0.0)</span>
+<span class="sd">	"""</span>
+	<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">factorial</span>
+	<span class="n">w</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">xp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+	<span class="n">f0</span><span class="p">,</span> <span class="n">f1</span><span class="p">,</span> <span class="n">f2</span><span class="p">,</span> <span class="n">f3</span> <span class="o">=</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">profile</span><span class="p">)</span>
+	<span class="n">r2</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+	<span class="n">field</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>			<span class="c1"># b_y + i b_x</span>
+	<span class="n">bs</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">xp</span><span class="o">.</span><span class="n">shape</span><span class="p">(</span><span class="n">w</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+	<span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">C</span> <span class="ow">in</span> <span class="n">coefficients</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+		<span class="k">if</span> <span class="n">C</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+			<span class="k">continue</span>
+		<span class="n">a</span> <span class="o">=</span> <span class="o">-</span><span class="n">C</span> <span class="o">*</span> <span class="n">f2</span> <span class="o">/</span> <span class="p">(</span><span class="mf">4.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">factorial</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+		<span class="n">da</span> <span class="o">=</span> <span class="o">-</span><span class="n">C</span> <span class="o">*</span> <span class="n">f3</span> <span class="o">/</span> <span class="p">(</span><span class="mf">4.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">factorial</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+		<span class="n">wn1</span> <span class="o">=</span> <span class="n">w</span> <span class="o">**</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+		<span class="n">field</span> <span class="o">=</span> <span class="n">field</span> <span class="o">+</span> <span class="n">C</span> <span class="o">*</span> <span class="n">f0</span> <span class="o">*</span> <span class="n">wn1</span> <span class="o">/</span> <span class="n">factorial</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">a</span> <span class="o">*</span> <span class="n">r2</span> <span class="o">*</span> <span class="n">wn1</span>
+		<span class="c1"># the w^(n+1) term enters b_y with - and b_x with +, i.e. -conj on the pair</span>
+		<span class="n">extra</span> <span class="o">=</span> <span class="n">a</span> <span class="o">*</span> <span class="n">w</span> <span class="o">**</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+		<span class="n">field</span> <span class="o">=</span> <span class="n">field</span> <span class="o">-</span> <span class="n">extra</span><span class="o">.</span><span class="n">real</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">extra</span><span class="o">.</span><span class="n">imag</span>
+		<span class="n">bs</span> <span class="o">=</span> <span class="n">bs</span> <span class="o">+</span> <span class="n">xp</span><span class="o">.</span><span class="n">imag</span><span class="p">(</span><span class="n">C</span> <span class="o">*</span> <span class="n">f1</span> <span class="o">*</span> <span class="n">w</span> <span class="o">**</span> <span class="n">n</span> <span class="o">/</span> <span class="n">factorial</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">+</span> <span class="n">da</span> <span class="o">*</span> <span class="n">r2</span> <span class="o">*</span> <span class="n">w</span> <span class="o">**</span> <span class="n">n</span><span class="p">)</span>
+	<span class="k">return</span> <span class="n">field</span><span class="o">.</span><span class="n">imag</span><span class="p">,</span> <span class="n">field</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="n">bs</span></div>
+
+
+
+<div class="viewcode-block" id="Multipole">
+<a class="viewcode-back" href="../../../api_reference.html#pySEA.rayTEM.elements.Multipole">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Multipole</span><span class="p">(</span><span class="n">Element</span><span class="p">):</span>
+<span class="w">	</span><span class="sa">r</span><span class="sd">"""One physical multipole body carrying several windings, transported as one element.</span>
+
+<span class="sd">	Windings that share a body share its field, so they are not separate</span>
+<span class="sd">	elements: every winding adds into one field and the body transports</span>
+<span class="sd">	that field once (Eric, 2026-12-17). A body is a set of named **parts**,</span>
+<span class="sd">	each a list of windings by pole count with their physical angles: a</span>
+<span class="sd">	stigmator ``'EQ4': {'windings': [4, 4], 'angles': [0, 45]}`` and a</span>
+<span class="sd">	deflector ``'ED4': {'windings': [2, 2], 'angles': [0, 90]}`` on one</span>
+<span class="sd">	12-pole make a ``[4, 4, 2, 2]`` body. A part is set by its name</span>
+<span class="sd">	(:meth:`set_part`), so EQ4 still stigmates on its own, but it never</span>
+<span class="sd">	propagates on its own.</span>
+
+<span class="sd">	Inside, a winding of order ``n`` (pole count / 2), calibrated strength</span>
+<span class="sd">	``s`` and angle ``theta`` adds :math:`s\,e^{-in\theta}` to the body's</span>
+<span class="sd">	normalized strength :math:`C_n = K_n + iJ_n` (``-s e^{-i\theta}`` for a</span>
+<span class="sd">	dipole, so a dipole deflects toward its angle as :class:`Dipole` does).</span>
+<span class="sd">	Two windings of one order therefore make one multipole of that order,</span>
+<span class="sd">	rolled: a quad pair is one rotated quadrupole, exactly, at any length.</span>
+
+<span class="sd">	The field is sea-prism's (:func:`multipole_field`):</span>
+<span class="sd">	:math:`b_y + i b_x = \sum_n C_n w^{n-1}/(n-1)!`, ``n`` from 1 (dipole) to</span>
+<span class="sd">	6 (dodecapole), with soft ends if ``fringe &gt; 0``. How each propagation</span>
+<span class="sd">	mode carries it:</span>
+
+<span class="sd">	- **linear part** (:meth:`transfer_matrix`): the summed quadrupole</span>
+<span class="sd">	  strength, a rotated quadrupole (hard edge: :class:`Quadrapole`'s own</span>
+<span class="sd">	  body law; soft ends: slices along the profile). The summed dipole is an</span>
+<span class="sd">	  affine term (``shift_*``/``tilt_*``), exact through the quad body.</span>
+<span class="sd">	- **rays** (:meth:`aberration_kick`): the full field is tracked through</span>
+<span class="sd">	  the body (Yoshida-4 drift-kick slices, or RK4 through soft ends, as</span>
+<span class="sd">	  sea-prism does), with each ray's own rigidity from its energy; the kick</span>
+<span class="sd">	  is the difference from the linear part, so the ray result is the</span>
+<span class="sd">	  tracked one.</span>
+<span class="sd">	- **sextupole to dodecapole** are also kept as :attr:`aberrations`</span>
+<span class="sd">	  (``C23`` to ``C56`` against :data:`MULTIPOLE_PUPIL_POWER`), which is how</span>
+<span class="sd">	  the moments closure and the Collins walker carry them, unchanged.</span>
+<span class="sd">	- **waves** (:meth:`phase_shift`): the thin phase</span>
+<span class="sd">	  :math:`\chi = -k\,\mathrm{Re}\sum_n C_n w^n/n!` at the body's middle,</span>
+<span class="sd">	  with the quadrupole as the same saddle (or scaled-frame curvature) a</span>
+<span class="sd">	  :class:`Quadrapole` of that roll gives.</span>
+
+<span class="sd">	Parameters</span>
+<span class="sd">	----------</span>
+<span class="sd">	name : str, optional</span>
+<span class="sd">		Element name (rayTEM schema: ``D``/``Q``/``S`` when the body is one</span>
+<span class="sd">		kind, ``CD1``; ``M`` otherwise, ``EM4``; see</span>
+<span class="sd">		:meth:`schema_type_codes`), by default ''.</span>
+<span class="sd">	position : float, optional</span>
+<span class="sd">		Position along z, by default None (stacked).</span>
+<span class="sd">	length : float, optional</span>
+<span class="sd">		Effective (hard-edge equivalent) length in metres, by default 0 (thin;</span>
+<span class="sd">		strengths are then integrated, ``K_n L``).</span>
+<span class="sd">	poles : int, optional</span>
+<span class="sd">		Pole count of the body (6, 8, 12, ...), by default 12. No winding may</span>
+<span class="sd">		have more poles than the body.</span>
+<span class="sd">	parts : dict, optional</span>
+<span class="sd">		``{part name: {'windings': [pole counts], 'angles': [degrees],</span>
+<span class="sd">		'strength': [values], 'calibration': [None, c or (c, p)]}}``; a calibration is stored as the pair [c, p].</span>
+<span class="sd">		``strength`` defaults to zeros and ``calibration`` to None. Strength</span>
+<span class="sd">		units: rad/m for a dipole winding (rad if thin), 1/m^n for order n</span>
+<span class="sd">		(``K_n``; ``K_2 &gt; 0`` focuses x at angle 0, as a :class:`Quadrapole`</span>
+<span class="sd">		of strength :math:`\sqrt{K_2}`).</span>
+<span class="sd">	fringe : float, optional</span>
+<span class="sd">		Soft-end half-width ``w`` in metres, by default 0 (hard edge). The</span>
+<span class="sd">		body then spans ``length + 2 w`` and every strength follows</span>
+<span class="sd">		sea-prism's compact profile with the hard edge's integral.</span>
+
+<span class="sd">	Attributes</span>
+<span class="sd">	----------</span>
+<span class="sd">	poles : int</span>
+<span class="sd">		Body pole count.</span>
+<span class="sd">	parts : dict</span>
+<span class="sd">		The parts, as given (see :meth:`set_part`).</span>
+<span class="sd">	fringe : float</span>
+<span class="sd">		Soft-end half-width.</span>
+<span class="sd">	pupil_power : float</span>
+<span class="sd">		:data:`MULTIPOLE_PUPIL_POWER`; the scale :attr:`aberrations` are</span>
+<span class="sd">		written against, never a focusing power.</span>
+<span class="sd">	aberrations : Aberrations or None</span>
+<span class="sd">		This body's sextupole to dodecapole as Krivanek terms, derived from</span>
+<span class="sd">		its windings (:meth:`set_part` refreshes them).</span>
+
+<span class="sd">	Methods</span>
+<span class="sd">	-------</span>
+<span class="sd">	set_part(name, strength)</span>
+<span class="sd">		Set one part's winding strengths.</span>
+<span class="sd">	coefficients(integrated)</span>
+<span class="sd">		The summed C_n.</span>
+<span class="sd">	transfer_matrix()</span>
+<span class="sd">		The linear part.</span>
+<span class="sd">	aberration_kick(r0)</span>
+<span class="sd">		The tracked remainder, per ray.</span>
+<span class="sd">	phase_shift(dimensions, wavelength, scaled, s)</span>
+<span class="sd">		The wave screen.</span>
+
+<span class="sd">	Raises</span>
+<span class="sd">	------</span>
+<span class="sd">	ValueError</span>
+<span class="sd">		From :meth:`set_part` and the constructor, for a winding the body</span>
+<span class="sd">		cannot carry.</span>
+
+<span class="sd">	See Also</span>
+<span class="sd">	--------</span>
+<span class="sd">	Dipole, Quadrapole : The single-winding elements this reduces to.</span>
+
+<span class="sd">	Notes</span>
+<span class="sd">	-----</span>
+<span class="sd">	The ray kinematics are paraxial (slopes), as everywhere in rayTEM;</span>
+<span class="sd">	sea-prism tracks direction cosines. The two agree to that order. Energy</span>
+<span class="sd">	enters only through each ray's rigidity, against the mean energy of the</span>
+<span class="sd">	rays entering, as :meth:`Element.chromatic_kick` measures it.</span>
+
+<span class="sd">	Examples</span>
+<span class="sd">	--------</span>
+<span class="sd">	&gt;&gt;&gt; body = Multipole('EM4', length=0.03, poles=12, parts={</span>
+<span class="sd">	...     'EQ4': {'windings': [4, 4], 'angles': [0, 45]},</span>
+<span class="sd">	...     'ED4': {'windings': [2, 2], 'angles': [0, 90]}})</span>
+<span class="sd">	&gt;&gt;&gt; body.set_part('EQ4', [20.0, 5.0])</span>
+<span class="sd">	&gt;&gt;&gt; sorted(body.coefficients())</span>
+<span class="sd">	[1, 2]</span>
+<span class="sd">	"""</span>
+
+	<span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span><span class="nb">str</span><span class="o">=</span><span class="s1">''</span><span class="p">,</span> <span class="n">position</span><span class="p">:</span><span class="nb">float</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">length</span><span class="p">:</span><span class="nb">float</span><span class="o">=</span><span class="mf">0.</span><span class="p">,</span>
+				 <span class="n">poles</span><span class="p">:</span><span class="nb">int</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">parts</span><span class="p">:</span><span class="nb">dict</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">fringe</span><span class="p">:</span><span class="nb">float</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+				 <span class="n">effective_length</span><span class="p">:</span><span class="nb">float</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SEASerializable</span><span class="p">:</span>
+<span class="w">		</span><span class="sd">"""Build the body and derive its higher orders from its windings.</span>
+
+<span class="sd">		Parameters</span>
+<span class="sd">		----------</span>
+<span class="sd">		name, position, length, poles, parts, fringe</span>
+<span class="sd">			See the class docstring.</span>
+<span class="sd">		effective_length : float, optional</span>
+<span class="sd">			The same as ``length``, and wins over it when given. It is the</span>
+<span class="sd">			name a stored body keeps it under, so a ``.sea`` file reloads</span>
+<span class="sd">			(:attr:`length` is the full extent, ends included).</span>
+
+<span class="sd">		Returns</span>
+<span class="sd">		-------</span>
+<span class="sd">		SEASerializable</span>
+<span class="sd">			The element.</span>
+
+<span class="sd">		Raises</span>
+<span class="sd">		------</span>
+<span class="sd">		ValueError</span>
+<span class="sd">			If a winding has an odd pole count, more poles than the body, an</span>
+<span class="sd">			order above :data:`MULTIPOLE_MAX_ORDER`, or lists that disagree in</span>
+<span class="sd">			length.</span>
+<span class="sd">		"""</span>
+		<span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s1">'Thin multipole'</span> <span class="k">if</span> <span class="n">length</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="s1">'Multipole'</span><span class="p">)</span>
+		<span class="bp">self</span><span class="o">.</span><span class="n">_position</span> <span class="o">=</span> <span class="n">position</span>
+		<span class="bp">self</span><span class="o">.</span><span class="n">fringe</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">fringe</span><span class="p">)</span>
+		<span class="bp">self</span><span class="o">.</span><span class="n">_effective_length</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">length</span> <span class="k">if</span> <span class="n">effective_length</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">effective_length</span><span class="p">)</span>
+		<span class="bp">self</span><span class="o">.</span><span class="n">length</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_effective_length</span> <span class="o">+</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">fringe</span>
+		<span class="bp">self</span><span class="o">.</span><span class="n">poles</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">poles</span><span class="p">)</span>
+		<span class="bp">self</span><span class="o">.</span><span class="n">pupil_power</span> <span class="o">=</span> <span class="n">MULTIPOLE_PUPIL_POWER</span>
+		<span class="bp">self</span><span class="o">.</span><span class="n">parts</span> <span class="o">=</span> <span class="n">parts</span> <span class="ow">or</span> <span class="p">{}</span>
+
+	<span class="k">def</span><span class="w"> </span><span class="nf">_checked_part</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">part</span><span class="p">:</span><span class="nb">str</span><span class="p">,</span> <span class="n">spec</span><span class="p">:</span><span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">		</span><span class="sd">"""Validate one part and fill its defaults.</span>
+
+<span class="sd">		Parameters</span>
+<span class="sd">		----------</span>
+<span class="sd">		part : str</span>
+<span class="sd">			Part name, for messages.</span>
+<span class="sd">		spec : dict</span>
+<span class="sd">			``windings``, ``angles`` and optionally ``strength`` and</span>
+<span class="sd">			``calibration``.</span>
+
+<span class="sd">		Returns</span>
+<span class="sd">		-------</span>
+<span class="sd">		dict</span>
+<span class="sd">			A new dict with all four keys as lists.</span>
+
+<span class="sd">		Raises</span>
+<span class="sd">		------</span>
+<span class="sd">		ValueError</span>
+<span class="sd">			See :meth:`__init__`.</span>
+<span class="sd">		"""</span>
+		<span class="n">windings</span> <span class="o">=</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">spec</span><span class="p">[</span><span class="s1">'windings'</span><span class="p">]]</span>
+		<span class="n">angles</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'angles'</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">windings</span><span class="p">))]</span>
+		<span class="n">strength</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'strength'</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">windings</span><span class="p">))]</span>
+		<span class="n">calibration</span> <span class="o">=</span> <span class="p">[</span><span class="n">_calibration_pair</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">spec</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'calibration'</span><span class="p">,</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">windings</span><span class="p">))]</span>
+		<span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">windings</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">angles</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">strength</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">calibration</span><span class="p">)):</span>
+			<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Multipole </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> part </span><span class="si">{</span><span class="n">part</span><span class="si">!r}</span><span class="s2">: windings, angles, strength and "</span>
+							 <span class="s2">"calibration must have one entry per winding."</span><span class="p">)</span>
+		<span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">windings</span><span class="p">:</span>
+			<span class="k">if</span> <span class="n">p</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">p</span> <span class="o">%</span> <span class="mi">2</span><span class="p">:</span>
+				<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Multipole </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> part </span><span class="si">{</span><span class="n">part</span><span class="si">!r}</span><span class="s2">: a winding has </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2"> poles; "</span>
+								 <span class="s2">"pole counts are even (2 dipole, 4 quad, 6 sextupole, ... 12 dodecapole)."</span><span class="p">)</span>
+			<span class="k">if</span> <span class="n">p</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">poles</span><span class="p">:</span>
+				<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Multipole </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> part </span><span class="si">{</span><span class="n">part</span><span class="si">!r}</span><span class="s2">: a </span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s2">-pole winding does not fit "</span>
+								 <span class="sa">f</span><span class="s2">"a </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">poles</span><span class="si">}</span><span class="s2">-pole body."</span><span class="p">)</span>
+			<span class="k">if</span> <span class="n">p</span> <span class="o">//</span> <span class="mi">2</span> <span class="o">&gt;</span> <span class="n">MULTIPOLE_MAX_ORDER</span><span class="p">:</span>
+				<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Multipole </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> part </span><span class="si">{</span><span class="n">part</span><span class="si">!r}</span><span class="s2">: order </span><span class="si">{</span><span class="n">p</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="mi">2</span><span class="si">}</span><span class="s2"> is above the "</span>
+								 <span class="sa">f</span><span class="s2">"dodecapole (</span><span class="si">{</span><span class="n">MULTIPOLE_MAX_ORDER</span><span class="si">}</span><span class="s2">)."</span><span class="p">)</span>
+		<span class="k">return</span> <span class="p">{</span><span class="s1">'windings'</span><span class="p">:</span> <span class="n">windings</span><span class="p">,</span> <span class="s1">'angles'</span><span class="p">:</span> <span class="n">angles</span><span class="p">,</span> <span class="s1">'strength'</span><span class="p">:</span> <span class="n">strength</span><span class="p">,</span> <span class="s1">'calibration'</span><span class="p">:</span> <span class="n">calibration</span><span class="p">}</span>
+
+	<span class="nd">@property</span>
+	<span class="k">def</span><span class="w"> </span><span class="nf">parts</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">		</span><span class="sd">"""The body's named parts: ``{name: {'windings', 'angles', 'strength', 'calibration'}}``.</span>
+
+<span class="sd">		A ``.sea`` file writes the stored parts straight back as ``Metadata``;</span>
+<span class="sd">		they are checked into plain dicts the first time they are read.</span>
+
+<span class="sd">		Returns</span>
+<span class="sd">		-------</span>
+<span class="sd">		dict</span>
+<span class="sd">			Plain dicts of lists, checked (see :meth:`_checked_part`).</span>
+
+<span class="sd">		Raises</span>
+<span class="sd">		------</span>
+<span class="sd">		None</span>
+<span class="sd">		"""</span>
+		<span class="n">parts</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'_parts'</span><span class="p">,</span> <span class="p">{})</span>
+		<span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">dict</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">dict</span> <span class="k">for</span> <span class="n">spec</span> <span class="ow">in</span> <span class="n">parts</span><span class="o">.</span><span class="n">values</span><span class="p">()):</span>
+			<span class="bp">self</span><span class="o">.</span><span class="n">parts</span> <span class="o">=</span> <span class="n">parts</span>
+		<span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parts</span>
+
+	<span class="nd">@parts</span><span class="o">.</span><span class="n">setter</span>
+	<span class="k">def</span><span class="w"> </span><span class="nf">parts</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">		</span><span class="sd">"""Check and store the parts, then refresh the derived :attr:`aberrations`.</span>
+
+<span class="sd">		Accepts any mapping, including the ``Metadata`` a ``.sea`` file reads</span>
+<span class="sd">		a stored dict back as.</span>
+
+<span class="sd">		Parameters</span>
+<span class="sd">		----------</span>
+<span class="sd">		value : Mapping</span>
+<span class="sd">			Part name to part spec.</span>
+
+<span class="sd">		Returns</span>
+<span class="sd">		-------</span>
+<span class="sd">		None</span>
+
+<span class="sd">		Raises</span>
+<span class="sd">		------</span>
+<span class="sd">		ValueError</span>
+<span class="sd">			From :meth:`_checked_part`.</span>
+<span class="sd">		"""</span>
+		<span class="n">checked</span> <span class="o">=</span> <span class="p">{}</span>
+		<span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">keys</span><span class="p">()):</span>
+			<span class="n">spec</span> <span class="o">=</span> <span class="n">value</span><span class="p">[</span><span class="n">part</span><span class="p">]</span>
+			<span class="n">checked</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">part</span><span class="p">)]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_checked_part</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">part</span><span class="p">),</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">spec</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">spec</span><span class="o">.</span><span class="n">keys</span><span class="p">()})</span>
+		<span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s1">'_parts'</span><span class="p">,</span> <span class="n">checked</span><span class="p">)</span>
+		<span class="bp">self</span><span class="o">.</span><span class="n">_refresh_aberrations</span><span class="p">()</span>
+
+	<span class="nd">@property</span>
+	<span class="k">def</span><span class="w"> </span><span class="nf">effective_length</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">		</span><span class="sd">"""The hard-edge equivalent length: :attr:`length` less the two soft ends.</span>
+
+<span class="sd">		A Collins slab of the body (a copy with a shorter :attr:`length`) has</span>
+<span class="sd">		its effective length cut in proportion.</span>
+
+<span class="sd">		Returns</span>
+<span class="sd">		-------</span>
+<span class="sd">		float</span>
+<span class="sd">			Metres.</span>
+
+<span class="sd">		Raises</span>
+<span class="sd">		------</span>
+<span class="sd">		None</span>
+<span class="sd">		"""</span>
+		<span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">length</span><span class="p">)</span> <span class="o">-</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fringe</span><span class="p">)</span>
+
+<div class="viewcode-block" id="Multipole.schema_type_codes">
+<a class="viewcode-back" href="../../../api_reference.html#pySEA.rayTEM.elements.Multipole.schema_type_codes">[docs]</a>
+	<span class="k">def</span><span class="w"> </span><span class="nf">schema_type_codes</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="w">		</span><span class="sd">"""The schema type letter this body's name may carry (rayTEM ``schema``).</span>
+
+<span class="sd">		A body of one kind keeps that kind's letter (Eric, 2026-12-17: "keep</span>
+<span class="sd">		its own letter"): dipole windings only ``D``, quadrupole only ``Q``,</span>
+<span class="sd">		sextupole only ``S``. A body of several kinds, of octupole windings or</span>
+<span class="sd">		higher, or of none yet, is ``M``.</span>
+
+<span class="sd">		Returns</span>
+<span class="sd">		-------</span>
+<span class="sd">		tuple of str</span>
+<span class="sd">			One code.</span>
+
+<span class="sd">		Raises</span>
+<span class="sd">		------</span>
+<span class="sd">		None</span>
+
+<span class="sd">		Examples</span>
+<span class="sd">		--------</span>
+<span class="sd">		&gt;&gt;&gt; Multipole(parts={'a': {'windings': [2, 2], 'angles': [0, 90]}}).schema_type_codes()</span>
+<span class="sd">		('D',)</span>
+<span class="sd">		"""</span>
+		<span class="n">orders</span> <span class="o">=</span> <span class="p">{</span><span class="n">p</span> <span class="o">//</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">spec</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">spec</span><span class="p">[</span><span class="s1">'windings'</span><span class="p">]}</span>
+		<span class="n">letter</span> <span class="o">=</span> <span class="p">{</span><span class="nb">frozenset</span><span class="p">({</span><span class="mi">1</span><span class="p">}):</span> <span class="s1">'D'</span><span class="p">,</span> <span class="nb">frozenset</span><span class="p">({</span><span class="mi">2</span><span class="p">}):</span> <span class="s1">'Q'</span><span class="p">,</span> <span class="nb">frozenset</span><span class="p">({</span><span class="mi">3</span><span class="p">}):</span> <span class="s1">'S'</span><span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">frozenset</span><span class="p">(</span><span class="n">orders</span><span class="p">),</span> <span class="s1">'M'</span><span class="p">)</span>
+		<span class="k">return</span> <span class="p">(</span><span class="n">letter</span><span class="p">,)</span></div>
+
+
+<div class="viewcode-block" id="Multipole.set_part">
+<a class="viewcode-back" href="../../../api_reference.html#pySEA.rayTEM.elements.Multipole.set_part">[docs]</a>
+	<span class="k">def</span><span class="w"> </span><span class="nf">set_part</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span><span class="nb">str</span><span class="p">,</span> <span class="n">strength</span><span class="p">:</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">		</span><span class="sd">"""Set one part's winding strengths, by the part's name.</span>
+
+<span class="sd">		This is how a part is driven on its own (EQ4 to stigmate) while the</span>
+<span class="sd">		body still propagates as one: the strengths go into the shared field</span>
+<span class="sd">		and the derived :attr:`aberrations` are refreshed.</span>
+
+<span class="sd">		Parameters</span>
+<span class="sd">		----------</span>
+<span class="sd">		name : str</span>
+<span class="sd">			A key of :attr:`parts`.</span>
+<span class="sd">		strength : Sequence of float</span>
+<span class="sd">			One value per winding of that part, uncalibrated.</span>
+
+<span class="sd">		Returns</span>
+<span class="sd">		-------</span>
+<span class="sd">		None</span>
+
+<span class="sd">		Raises</span>
+<span class="sd">		------</span>
+<span class="sd">		KeyError</span>
+<span class="sd">			If the part does not exist.</span>
+<span class="sd">		ValueError</span>
+<span class="sd">			If the count does not match the part's windings.</span>
+<span class="sd">		"""</span>
+		<span class="n">spec</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">parts</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+		<span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">strength</span><span class="p">]</span>
+		<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">spec</span><span class="p">[</span><span class="s1">'windings'</span><span class="p">]):</span>
+			<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Multipole </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> part </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">spec</span><span class="p">[</span><span class="s1">'windings'</span><span class="p">])</span><span class="si">}</span><span class="s2"> windings, "</span>
+							 <span class="sa">f</span><span class="s2">"got </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span><span class="si">}</span><span class="s2"> strengths."</span><span class="p">)</span>
+		<span class="n">spec</span><span class="p">[</span><span class="s1">'strength'</span><span class="p">]</span> <span class="o">=</span> <span class="n">values</span>
+		<span class="bp">self</span><span class="o">.</span><span class="n">_refresh_aberrations</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="Multipole.coefficients">
+<a class="viewcode-back" href="../../../api_reference.html#pySEA.rayTEM.elements.Multipole.coefficients">[docs]</a>
+	<span class="k">def</span><span class="w"> </span><span class="nf">coefficients</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">integrated</span><span class="p">:</span><span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">		</span><span class="sa">r</span><span class="sd">"""The body's summed normalized strengths :math:`C_n = K_n + iJ_n`.</span>
+
+<span class="sd">		Parameters</span>
+<span class="sd">		----------</span>
+<span class="sd">		integrated : bool, optional</span>
+<span class="sd">			Multiply by the effective length (a thin body's strengths are</span>
+<span class="sd">			already integrated), by default False.</span>
+
+<span class="sd">		Returns</span>
+<span class="sd">		-------</span>
+<span class="sd">		dict</span>
+<span class="sd">			``{n: complex}`` for every order any winding drives.</span>
+
+<span class="sd">		Raises</span>
+<span class="sd">		------</span>
+<span class="sd">		None</span>
+<span class="sd">		"""</span>
+		<span class="n">out</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{}</span>
+		<span class="k">for</span> <span class="n">spec</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+			<span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">angle</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">cal</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">spec</span><span class="p">[</span><span class="s1">'windings'</span><span class="p">],</span> <span class="n">spec</span><span class="p">[</span><span class="s1">'angles'</span><span class="p">],</span> <span class="n">spec</span><span class="p">[</span><span class="s1">'strength'</span><span class="p">],</span> <span class="n">spec</span><span class="p">[</span><span class="s1">'calibration'</span><span class="p">]):</span>
+				<span class="n">n</span> <span class="o">=</span> <span class="n">p</span> <span class="o">//</span> <span class="mi">2</span>
+				<span class="n">s</span> <span class="o">=</span> <span class="n">_calibrated</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">cal</span><span class="p">)</span>
+				<span class="n">c</span> <span class="o">=</span> <span class="n">s</span> <span class="o">*</span> <span class="n">xp</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">n</span> <span class="o">*</span> <span class="n">xp</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">angle</span><span class="p">))</span>
+				<span class="n">out</span><span class="p">[</span><span class="n">n</span><span class="p">]</span> <span class="o">=</span> <span class="n">out</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="mi">0</span><span class="n">j</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="o">-</span><span class="n">c</span> <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">c</span><span class="p">)</span>
+		<span class="k">if</span> <span class="n">integrated</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">effective_length</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+			<span class="n">out</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">c</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">effective_length</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">out</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+		<span class="k">return</span> <span class="n">out</span></div>
+
+
+	<span class="k">def</span><span class="w"> </span><span class="nf">_refresh_aberrations</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">		</span><span class="sa">r</span><span class="sd">"""Write the sextupole to dodecapole as Krivanek terms on :attr:`aberrations`.</span>
+
+<span class="sd">		A thin order-N multipole has the phase</span>
+<span class="sd">		:math:`\chi = -k\,\mathrm{Re}(C_N w^N)/N!`, the form of</span>
+<span class="sd">		:math:`C_{N-1,N}` written in position instead of pupil angle. Against</span>
+<span class="sd">		:data:`MULTIPOLE_PUPIL_POWER` P that is</span>
+<span class="sd">		:math:`C_{N-1,N} = (K_N - iJ_N)/((N-1)!\,P^N)`, from the integrated</span>
+<span class="sd">		strengths. Lower orders are linear and live in the matrix.</span>
+
+<span class="sd">		Returns</span>
+<span class="sd">		-------</span>
+<span class="sd">		None</span>
+
+<span class="sd">		Raises</span>
+<span class="sd">		------</span>
+<span class="sd">		None</span>
+<span class="sd">		"""</span>
+		<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">factorial</span>
+		<span class="n">terms</span> <span class="o">=</span> <span class="p">{}</span>
+		<span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">coefficients</span><span class="p">(</span><span class="n">integrated</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+			<span class="k">if</span> <span class="n">n</span> <span class="o">&gt;=</span> <span class="mi">3</span> <span class="ow">and</span> <span class="n">c</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+				<span class="n">terms</span><span class="p">[</span><span class="sa">f</span><span class="s1">'C</span><span class="si">{</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">}{</span><span class="n">n</span><span class="si">}</span><span class="s1">'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">complex</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="o">-</span><span class="n">c</span><span class="o">.</span><span class="n">imag</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">factorial</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">pupil_power</span><span class="o">**</span><span class="n">n</span><span class="p">)</span>
+		<span class="bp">self</span><span class="o">.</span><span class="n">aberrations</span> <span class="o">=</span> <span class="n">_as_aberrations</span><span class="p">(</span><span class="n">terms</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">)</span>
+
+	<span class="k">def</span><span class="w"> </span><span class="nf">_profile</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">s</span><span class="p">:</span><span class="n">xp</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xp</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">		</span><span class="sd">"""The strength profile (f, f', f'', f''') at body depths ``s``.</span>
+
+<span class="sd">		Parameters</span>
+<span class="sd">		----------</span>
+<span class="sd">		s : xp.ndarray</span>
+<span class="sd">			Depths from the body's entrance (metres).</span>
+
+<span class="sd">		Returns</span>
+<span class="sd">		-------</span>
+<span class="sd">		xp.ndarray</span>
+<span class="sd">			Shape (4, len(s)); f = 1 and derivatives 0 for a hard edge.</span>
+
+<span class="sd">		Raises</span>
+<span class="sd">		------</span>
+<span class="sd">		None</span>
+<span class="sd">		"""</span>
+		<span class="n">s</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">atleast_1d</span><span class="p">(</span><span class="n">xp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+		<span class="n">w</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fringe</span><span class="p">)</span>
+		<span class="k">if</span> <span class="n">w</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+			<span class="k">return</span> <span class="n">xp</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">xp</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">xp</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">xp</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">xp</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">s</span><span class="p">)])</span>
+		<span class="n">total</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">length</span><span class="p">)</span>
+		<span class="n">ta</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">s</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">w</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+		<span class="n">tb</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">clip</span><span class="p">((</span><span class="n">total</span> <span class="o">-</span> <span class="n">s</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">w</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+		<span class="n">fa</span><span class="p">,</span> <span class="n">a1</span><span class="p">,</span> <span class="n">a2</span><span class="p">,</span> <span class="n">a3</span> <span class="o">=</span> <span class="n">_smoothstep_profile</span><span class="p">(</span><span class="n">ta</span><span class="p">)</span>
+		<span class="n">fb</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">b3</span> <span class="o">=</span> <span class="n">_smoothstep_profile</span><span class="p">(</span><span class="n">tb</span><span class="p">)</span>
+		<span class="n">h</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">w</span>
+		<span class="n">a1</span><span class="p">,</span> <span class="n">a2</span><span class="p">,</span> <span class="n">a3</span> <span class="o">=</span> <span class="n">a1</span> <span class="o">/</span> <span class="n">h</span><span class="p">,</span> <span class="n">a2</span> <span class="o">/</span> <span class="n">h</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">a3</span> <span class="o">/</span> <span class="n">h</span><span class="o">**</span><span class="mi">3</span>
+		<span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">b3</span> <span class="o">=</span> <span class="n">b1</span> <span class="o">/</span> <span class="n">h</span><span class="p">,</span> <span class="n">b2</span> <span class="o">/</span> <span class="n">h</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">b3</span> <span class="o">/</span> <span class="n">h</span><span class="o">**</span><span class="mi">3</span>
+		<span class="k">return</span> <span class="n">xp</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">fa</span> <span class="o">*</span> <span class="n">fb</span><span class="p">,</span> <span class="n">a1</span> <span class="o">*</span> <span class="n">fb</span> <span class="o">-</span> <span class="n">fa</span> <span class="o">*</span> <span class="n">b1</span><span class="p">,</span> <span class="n">a2</span> <span class="o">*</span> <span class="n">fb</span> <span class="o">-</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">a1</span> <span class="o">*</span> <span class="n">b1</span> <span class="o">+</span> <span class="n">fa</span> <span class="o">*</span> <span class="n">b2</span><span class="p">,</span>
+						  <span class="n">a3</span> <span class="o">*</span> <span class="n">fb</span> <span class="o">-</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="n">a2</span> <span class="o">*</span> <span class="n">b1</span> <span class="o">+</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="n">a1</span> <span class="o">*</span> <span class="n">b2</span> <span class="o">-</span> <span class="n">fa</span> <span class="o">*</span> <span class="n">b3</span><span class="p">])</span>
+
+	<span class="k">def</span><span class="w"> </span><span class="nf">_equivalent_quadrapole</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">length</span><span class="p">:</span><span class="nb">float</span><span class="p">,</span> <span class="n">scale</span><span class="p">:</span><span class="nb">float</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">'Quadrapole'</span><span class="p">:</span>
+<span class="w">		</span><span class="sd">"""The single rotated quadrupole the summed quad windings make.</span>
+
+<span class="sd">		Parameters</span>
+<span class="sd">		----------</span>
+<span class="sd">		length : float</span>
+<span class="sd">			Its length (metres); 0 for the thin kick.</span>
+<span class="sd">		scale : float, optional</span>
+<span class="sd">			Profile factor on the strength, by default 1.</span>
+
+<span class="sd">		Returns</span>
+<span class="sd">		-------</span>
+<span class="sd">		Quadrapole</span>
+<span class="sd">			Strength :math:`\\sqrt{|C_2|}` (focusing x in its own frame),</span>
+<span class="sd">			rotation :math:`-\\arg(C_2)/2`.</span>
+
+<span class="sd">		Raises</span>
+<span class="sd">		------</span>
+<span class="sd">		None</span>
+<span class="sd">		"""</span>
+		<span class="n">c2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coefficients</span><span class="p">(</span><span class="n">integrated</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">effective_length</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="n">j</span><span class="p">)</span> <span class="o">*</span> <span class="n">scale</span>
+		<span class="k">return</span> <span class="n">Quadrapole</span><span class="p">(</span><span class="n">length</span><span class="o">=</span><span class="n">length</span><span class="p">,</span> <span class="n">strength</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">xp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">c2</span><span class="p">))),</span>
+						  <span class="n">rotation</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="o">-</span><span class="n">xp</span><span class="o">.</span><span class="n">angle</span><span class="p">(</span><span class="n">c2</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span> <span class="k">if</span> <span class="n">c2</span> <span class="o">!=</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">)</span>
+
+	<span class="k">def</span><span class="w"> </span><span class="nf">_slices</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">depth</span><span class="p">:</span><span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
+<span class="w">		</span><span class="sd">"""Slices (length, mid-depth) that cover the body to ``depth``.</span>
+
+<span class="sd">		Parameters</span>
+<span class="sd">		----------</span>
+<span class="sd">		depth : float</span>
+<span class="sd">			Metres into the body.</span>
+
+<span class="sd">		Returns</span>
+<span class="sd">		-------</span>
+<span class="sd">		list of tuple</span>
+<span class="sd">			Fine steps (w/16) through the soft-end zones, coarser in the</span>
+<span class="sd">			body; one slice for a hard edge.</span>
+
+<span class="sd">		Raises</span>
+<span class="sd">		------</span>
+<span class="sd">		None</span>
+<span class="sd">		"""</span>
+		<span class="k">if</span> <span class="n">depth</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+			<span class="k">return</span> <span class="p">[]</span>
+		<span class="n">w</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fringe</span><span class="p">)</span>
+		<span class="k">if</span> <span class="n">w</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+			<span class="k">return</span> <span class="p">[(</span><span class="n">depth</span><span class="p">,</span> <span class="n">depth</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)]</span>
+		<span class="n">total</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">length</span><span class="p">)</span>
+		<span class="n">zone</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">w</span><span class="p">,</span> <span class="n">total</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span>
+		<span class="n">nodes</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">xp</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">xp</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">zone</span><span class="p">,</span> <span class="mi">33</span><span class="p">),</span> <span class="n">xp</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">zone</span><span class="p">,</span> <span class="n">total</span> <span class="o">-</span> <span class="n">zone</span><span class="p">,</span> <span class="mi">65</span><span class="p">),</span>
+										  <span class="n">xp</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">total</span> <span class="o">-</span> <span class="n">zone</span><span class="p">,</span> <span class="n">total</span><span class="p">,</span> <span class="mi">33</span><span class="p">)]))</span>
+		<span class="n">nodes</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">nodes</span><span class="p">[</span><span class="n">nodes</span> <span class="o">&lt;</span> <span class="n">depth</span><span class="p">],</span> <span class="p">[</span><span class="n">depth</span><span class="p">]])</span>
+		<span class="k">return</span> <span class="p">[(</span><span class="nb">float</span><span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">),</span> <span class="nb">float</span><span class="p">((</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">))</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">nodes</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">nodes</span><span class="p">[</span><span class="mi">1</span><span class="p">:])]</span>
+
+	<span class="k">def</span><span class="w"> </span><span class="nf">_linear_coefficients</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">integrated</span><span class="p">:</span><span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">		</span><span class="sd">"""The body's dipole and quadrupole strengths alone: what its linear map is made of.</span>
+
+<span class="sd">		Parameters</span>
+<span class="sd">		----------</span>
+<span class="sd">		integrated : bool, optional</span>
+<span class="sd">			As :meth:`coefficients`, by default False.</span>
+
+<span class="sd">		Returns</span>
+<span class="sd">		-------</span>
+<span class="sd">		dict</span>
+<span class="sd">			``{n: complex}`` for n = 1, 2.</span>
+
+<span class="sd">		Raises</span>
+<span class="sd">		------</span>
+<span class="sd">		None</span>
+<span class="sd">		"""</span>
+		<span class="k">return</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">c</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">coefficients</span><span class="p">(</span><span class="n">integrated</span><span class="o">=</span><span class="n">integrated</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="p">}</span>
+
+	<span class="k">def</span><span class="w"> </span><span class="nf">_linear_matrix</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">depth</span><span class="p">:</span><span class="nb">float</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xp</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">		</span><span class="sd">"""The 4x4 lab-frame linear matrix on (x, xt, y, yt) to ``depth``.</span>
+
+<span class="sd">		Hard edge: the summed quadrupole is a rotated :class:`Quadrapole`, so</span>
+<span class="sd">		its own exact body law. Soft ends: the linear field (strength profile,</span>
+<span class="sd">		no fringe terms) tracked by RK4 on four unit rays; RK4 on a linear</span>
+<span class="sd">		equation is itself a linear map, so this is exactly the map the</span>
+<span class="sd">		tracked rays see.</span>
+
+<span class="sd">		Parameters</span>
+<span class="sd">		----------</span>
+<span class="sd">		depth : float, optional</span>
+<span class="sd">			Metres into the body, by default the whole body.</span>
+
+<span class="sd">		Returns</span>
+<span class="sd">		-------</span>
+<span class="sd">		xp.ndarray</span>
+<span class="sd">			Shape (4, 4).</span>
+
+<span class="sd">		Raises</span>
+<span class="sd">		------</span>
+<span class="sd">		NotImplementedError</span>
+<span class="sd">			For a soft-ended body shorter than its two edge zones (a Collins</span>
+<span class="sd">			slab of it), which is not a uniform medium.</span>
+<span class="sd">		"""</span>
+		<span class="n">depth</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">length</span><span class="p">)</span> <span class="k">if</span> <span class="n">depth</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">depth</span><span class="p">)</span>
+		<span class="n">idx</span> <span class="o">=</span> <span class="p">[</span><span class="n">columnByName</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"xt"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"yt"</span><span class="p">)]</span>
+		<span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">effective_length</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+			<span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
+				<span class="sa">f</span><span class="s2">"Multipole </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: a soft-ended body is not a uniform medium and cannot be "</span>
+				<span class="s2">"sliced. Propagate it with mode='hybrid' or 'fixed'."</span><span class="p">)</span>
+		<span class="k">if</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">length</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+			<span class="k">return</span> <span class="n">xp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_equivalent_quadrapole</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span><span class="o">.</span><span class="n">transfer_matrix</span><span class="p">())[</span><span class="n">xp</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="n">idx</span><span class="p">)]</span>
+		<span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fringe</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+			<span class="k">if</span> <span class="n">depth</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+				<span class="k">return</span> <span class="n">xp</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+			<span class="k">return</span> <span class="n">xp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_equivalent_quadrapole</span><span class="p">(</span><span class="n">depth</span><span class="p">)</span><span class="o">.</span><span class="n">transfer_matrix</span><span class="p">())[</span><span class="n">xp</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="n">idx</span><span class="p">)]</span>
+		<span class="n">C</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">c</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_linear_coefficients</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">2</span><span class="p">}</span>
+		<span class="n">unit</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+		<span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_track</span><span class="p">(</span><span class="n">unit</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">xp</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">depth</span><span class="o">=</span><span class="n">depth</span><span class="p">,</span> <span class="n">linear</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+
+	<span class="k">def</span><span class="w"> </span><span class="nf">_dipole_offsets</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xp</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">		</span><span class="sd">"""Exit offsets (x, xt, y, yt) of the axial ray from the summed dipole, through the quad body.</span>
+
+<span class="sd">		Returns</span>
+<span class="sd">		-------</span>
+<span class="sd">		xp.ndarray</span>
+<span class="sd">			Shape (4,). Hard edge: the integral of the remaining linear map</span>
+<span class="sd">			applied to the dipole's kick per length (Simpson, 64 intervals);</span>
+<span class="sd">			soft ends: the axial ray tracked through the linear field.</span>
+
+<span class="sd">		Raises</span>
+<span class="sd">		------</span>
+<span class="sd">		None</span>
+<span class="sd">		"""</span>
+		<span class="n">C</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_linear_coefficients</span><span class="p">(</span><span class="n">integrated</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">length</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)</span>
+		<span class="n">c1</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="n">j</span><span class="p">)</span>
+		<span class="k">if</span> <span class="n">c1</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+			<span class="k">return</span> <span class="n">xp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+		<span class="n">kick</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">asarray</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="n">c1</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">c1</span><span class="o">.</span><span class="n">imag</span><span class="p">])</span>
+		<span class="n">L</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">length</span><span class="p">)</span>
+		<span class="k">if</span> <span class="n">L</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+			<span class="k">return</span> <span class="n">kick</span>
+		<span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fringe</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+			<span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_track</span><span class="p">(</span><span class="n">xp</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)),</span> <span class="n">C</span><span class="p">,</span> <span class="n">xp</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">linear</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+		<span class="n">n</span> <span class="o">=</span> <span class="mi">64</span>
+		<span class="n">zs</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+		<span class="n">wts</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+		<span class="n">wts</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">],</span> <span class="n">wts</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mf">2.0</span>
+		<span class="n">wts</span> <span class="o">=</span> <span class="n">wts</span> <span class="o">*</span> <span class="p">(</span><span class="n">L</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span> <span class="o">/</span> <span class="mf">3.0</span>
+		<span class="n">M_L</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_linear_matrix</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
+		<span class="n">out</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+		<span class="k">for</span> <span class="n">z</span><span class="p">,</span> <span class="n">wt</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">zs</span><span class="p">,</span> <span class="n">wts</span><span class="p">):</span>
+			<span class="n">rest</span> <span class="o">=</span> <span class="n">M_L</span> <span class="o">@</span> <span class="n">xp</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_linear_matrix</span><span class="p">(</span><span class="n">z</span><span class="p">))</span>		<span class="c1"># from z to the exit</span>
+			<span class="n">out</span> <span class="o">=</span> <span class="n">out</span> <span class="o">+</span> <span class="n">wt</span> <span class="o">*</span> <span class="p">(</span><span class="n">rest</span> <span class="o">@</span> <span class="n">kick</span><span class="p">)</span>
+		<span class="k">return</span> <span class="n">out</span>
+
+<div class="viewcode-block" id="Multipole.transfer_matrix">
+<a class="viewcode-back" href="../../../api_reference.html#pySEA.rayTEM.elements.Multipole.transfer_matrix">[docs]</a>
+	<span class="k">def</span><span class="w"> </span><span class="nf">transfer_matrix</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xp</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">		</span><span class="sd">"""The body's linear part: the summed quadrupole, and the summed dipole as an affine term.</span>
+
+<span class="sd">		Like :class:`Dipole`, the constant steering cannot ride in the matrix,</span>
+<span class="sd">		so it is stored on ``shift_*``/``tilt_*`` for</span>
+<span class="sd">		:meth:`Element.propagate_ray` and :meth:`Element.affine_matrix`.</span>
+
+<span class="sd">		Returns</span>
+<span class="sd">		-------</span>
+<span class="sd">		xp.ndarray</span>
+<span class="sd">			The len(convention) x len(convention) matrix.</span>
+
+<span class="sd">		Raises</span>
+<span class="sd">		------</span>
+<span class="sd">		NotImplementedError</span>
+<span class="sd">			From :meth:`_linear_matrix`, for a sliced soft-ended body.</span>
+<span class="sd">		"""</span>
+		<span class="n">M</span> <span class="o">=</span> <span class="n">fix_mat_dims</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_linear_matrix</span><span class="p">(),</span> <span class="p">[</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"xt"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"yt"</span><span class="p">])</span>
+		<span class="n">dx</span><span class="p">,</span> <span class="n">dxt</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">dyt</span> <span class="o">=</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dipole_offsets</span><span class="p">())</span>
+		<span class="bp">self</span><span class="o">.</span><span class="n">shift_x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tilt_x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">shift_y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tilt_y</span> <span class="o">=</span> <span class="n">dx</span><span class="p">,</span> <span class="n">dxt</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">dyt</span>
+		<span class="k">return</span> <span class="n">M</span></div>
+
+
+<div class="viewcode-block" id="Multipole.transfer_block">
+<a class="viewcode-back" href="../../../api_reference.html#pySEA.rayTEM.elements.Multipole.transfer_block">[docs]</a>
+	<span class="k">def</span><span class="w"> </span><span class="nf">transfer_block</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dz</span><span class="p">:</span><span class="nb">float</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">axis</span><span class="p">:</span><span class="n">Literal</span><span class="p">[</span><span class="s1">'x'</span><span class="p">,</span><span class="s1">'y'</span><span class="p">]</span><span class="o">=</span><span class="s1">'x'</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xp</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">		</span><span class="sd">"""Per-axis 2x2 block to depth ``dz``, for a body whose quad is not rolled.</span>
+
+<span class="sd">		Parameters</span>
+<span class="sd">		----------</span>
+<span class="sd">		dz : float, optional</span>
+<span class="sd">			Metres into the body; None is the whole body.</span>
+<span class="sd">		axis : {'x', 'y'}, optional</span>
+<span class="sd">			Transverse axis, by default 'x'.</span>
+
+<span class="sd">		Returns</span>
+<span class="sd">		-------</span>
+<span class="sd">		xp.ndarray</span>
+<span class="sd">			The 2x2 block.</span>
+
+<span class="sd">		Raises</span>
+<span class="sd">		------</span>
+<span class="sd">		NotImplementedError</span>
+<span class="sd">			If the summed quadrupole is rolled (it couples x and y), as for a</span>
+<span class="sd">			rotated :class:`Quadrapole`.</span>
+<span class="sd">		"""</span>
+		<span class="n">q</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_equivalent_quadrapole</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+		<span class="k">if</span> <span class="n">q</span><span class="o">.</span><span class="n">rotation</span> <span class="ow">and</span> <span class="n">q</span><span class="o">.</span><span class="n">strength</span><span class="p">:</span>
+			<span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
+				<span class="sa">f</span><span class="s2">"Multipole </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">''</span><span class="si">!r}</span><span class="s2">: its quadrupole windings sum to a rolled quadrupole "</span>
+				<span class="sa">f</span><span class="s2">"(rotation=</span><span class="si">{</span><span class="n">q</span><span class="o">.</span><span class="n">rotation</span><span class="si">:</span><span class="s2">.4g</span><span class="si">}</span><span class="s2"> rad), which couples x and y: no per-axis block exists."</span><span class="p">)</span>
+		<span class="n">M</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_linear_matrix</span><span class="p">(</span><span class="n">dz</span><span class="p">)</span>
+		<span class="n">i</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">axis</span> <span class="o">==</span> <span class="s1">'x'</span> <span class="k">else</span> <span class="mi">2</span>
+		<span class="k">return</span> <span class="n">M</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="mi">2</span><span class="p">,</span> <span class="n">i</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span></div>
+
+
+	<span class="k">def</span><span class="w"> </span><span class="nf">_rigidity_factor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rays</span><span class="p">:</span><span class="n">xp</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xp</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">		</span><span class="sd">"""Each ray's 1/(1 + dp/p) against the mean energy of the rays entering.</span>
+
+<span class="sd">		Parameters</span>
+<span class="sd">		----------</span>
+<span class="sd">		rays : xp.ndarray</span>
+<span class="sd">			Rays, shape (n_rays, len(convention)).</span>
+
+<span class="sd">		Returns</span>
+<span class="sd">		-------</span>
+<span class="sd">		xp.ndarray</span>
+<span class="sd">			Shape (n_rays,); ones when the rays carry no energy.</span>
+
+<span class="sd">		Raises</span>
+<span class="sd">		------</span>
+<span class="sd">		None</span>
+<span class="sd">		"""</span>
+		<span class="n">E</span> <span class="o">=</span> <span class="n">rays</span><span class="p">[:,</span> <span class="n">columnByName</span><span class="p">(</span><span class="s2">"E"</span><span class="p">)]</span>
+		<span class="n">E0</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">xp</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">E</span><span class="p">))</span>
+		<span class="k">if</span> <span class="n">E0</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+			<span class="k">return</span> <span class="n">xp</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">rays</span><span class="p">))</span>
+		<span class="n">dE</span> <span class="o">=</span> <span class="n">E</span> <span class="o">-</span> <span class="n">E0</span>
+		<span class="n">dp</span> <span class="o">=</span> <span class="n">dE</span> <span class="o">/</span> <span class="n">E0</span> <span class="o">*</span> <span class="p">(</span><span class="n">E0</span> <span class="o">+</span> <span class="n">_ELECTRON_REST_ENERGY_EV</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">E0</span> <span class="o">+</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">_ELECTRON_REST_ENERGY_EV</span><span class="p">)</span>
+		<span class="k">return</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">dp</span><span class="p">)</span>
+
+	<span class="k">def</span><span class="w"> </span><span class="nf">_track</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span><span class="n">xp</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">C</span><span class="p">:</span><span class="nb">dict</span><span class="p">,</span> <span class="n">inv_p</span><span class="p">:</span><span class="n">xp</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">depth</span><span class="p">:</span><span class="nb">float</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+			   <span class="n">linear</span><span class="p">:</span><span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xp</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">		</span><span class="sd">"""Track (x, xt, y, yt) states through the field of strengths ``C``.</span>
+
+<span class="sd">		Thin: one kick. Hard edge: Yoshida-4 drift-kick slices, as many as</span>
+<span class="sd">		sea-prism takes (:math:`\\sqrt{|K_2|}h \\le 0.05`, at least 8). Soft</span>
+<span class="sd">		ends: RK4 on the nodes of :meth:`_slices`, with the fringe fields</span>
+<span class="sd">		unless ``linear``.</span>
+
+<span class="sd">		Parameters</span>
+<span class="sd">		----------</span>
+<span class="sd">		state : xp.ndarray</span>
+<span class="sd">			Shape (n, 4): x, xt, y, yt in the element's frame.</span>
+<span class="sd">		C : dict</span>
+<span class="sd">			``{n: complex}`` strengths (integrated if the body is thin).</span>
+<span class="sd">		inv_p : xp.ndarray</span>
+<span class="sd">			Shape (n,): each ray's 1/(1 + dp/p).</span>
+<span class="sd">		depth : float, optional</span>
+<span class="sd">			Metres into the body, by default all of it.</span>
+<span class="sd">		linear : bool, optional</span>
+<span class="sd">			Use the strength profile alone, no fringe terms, by default False.</span>
+
+<span class="sd">		Returns</span>
+<span class="sd">		-------</span>
+<span class="sd">		xp.ndarray</span>
+<span class="sd">			Shape (n, 4).</span>
+
+<span class="sd">		Raises</span>
+<span class="sd">		------</span>
+<span class="sd">		None</span>
+<span class="sd">		"""</span>
+		<span class="n">depth</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">length</span><span class="p">)</span> <span class="k">if</span> <span class="n">depth</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">depth</span><span class="p">)</span>
+		<span class="n">x</span><span class="p">,</span> <span class="n">xt</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">yt</span> <span class="o">=</span> <span class="p">(</span><span class="n">xp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">state</span><span class="p">[:,</span> <span class="n">i</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+		<span class="k">if</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">length</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+			<span class="n">bx</span><span class="p">,</span> <span class="n">by</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">multipole_field</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">C</span><span class="p">)</span>
+			<span class="k">return</span> <span class="n">xp</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">x</span><span class="p">,</span> <span class="n">xt</span> <span class="o">-</span> <span class="n">by</span> <span class="o">*</span> <span class="n">inv_p</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">yt</span> <span class="o">+</span> <span class="n">bx</span> <span class="o">*</span> <span class="n">inv_p</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+		<span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fringe</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+			<span class="n">w1</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">**</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="mf">3.0</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">-</span> <span class="mf">2.0</span> <span class="o">**</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="mf">3.0</span><span class="p">))</span>
+			<span class="n">w0</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">-</span> <span class="mf">2.0</span> <span class="o">**</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="mf">3.0</span><span class="p">))</span>
+			<span class="n">drifts</span> <span class="o">=</span> <span class="p">(</span><span class="n">w0</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">,</span> <span class="p">(</span><span class="n">w0</span> <span class="o">+</span> <span class="n">w1</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">,</span> <span class="p">(</span><span class="n">w0</span> <span class="o">+</span> <span class="n">w1</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">,</span> <span class="n">w0</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span>
+			<span class="n">kicks</span> <span class="o">=</span> <span class="p">(</span><span class="n">w0</span><span class="p">,</span> <span class="n">w1</span><span class="p">,</span> <span class="n">w0</span><span class="p">)</span>
+			<span class="n">k2</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">coefficients</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="n">j</span><span class="p">))</span>
+			<span class="n">n</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">xp</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">depth</span> <span class="o">*</span> <span class="n">xp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">k2</span><span class="p">)</span> <span class="o">/</span> <span class="mf">0.05</span><span class="p">))</span> <span class="k">if</span> <span class="n">k2</span> <span class="k">else</span> <span class="mi">8</span><span class="p">)</span>
+			<span class="n">h</span> <span class="o">=</span> <span class="n">depth</span> <span class="o">/</span> <span class="n">n</span>
+			<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+				<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
+					<span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">drifts</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">h</span> <span class="o">*</span> <span class="n">xt</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">drifts</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">h</span> <span class="o">*</span> <span class="n">yt</span>
+					<span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+						<span class="n">bx</span><span class="p">,</span> <span class="n">by</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">multipole_field</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">C</span><span class="p">)</span>
+						<span class="n">xt</span><span class="p">,</span> <span class="n">yt</span> <span class="o">=</span> <span class="n">xt</span> <span class="o">-</span> <span class="n">kicks</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">h</span> <span class="o">*</span> <span class="n">by</span> <span class="o">*</span> <span class="n">inv_p</span><span class="p">,</span> <span class="n">yt</span> <span class="o">+</span> <span class="n">kicks</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">*</span> <span class="n">h</span> <span class="o">*</span> <span class="n">bx</span> <span class="o">*</span> <span class="n">inv_p</span>
+			<span class="k">return</span> <span class="n">xp</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">x</span><span class="p">,</span> <span class="n">xt</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">yt</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+		<span class="k">def</span><span class="w"> </span><span class="nf">rates</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">prof</span><span class="p">):</span>
+<span class="w">			</span><span class="sd">"""d/ds of (x, xt, y, yt), paraxial, in the soft-ended field."""</span>
+			<span class="n">sx</span><span class="p">,</span> <span class="n">sxt</span><span class="p">,</span> <span class="n">sy</span><span class="p">,</span> <span class="n">syt</span> <span class="o">=</span> <span class="n">s</span>
+			<span class="n">bx</span><span class="p">,</span> <span class="n">by</span><span class="p">,</span> <span class="n">bs</span> <span class="o">=</span> <span class="n">multipole_field</span><span class="p">(</span><span class="n">sx</span><span class="p">,</span> <span class="n">sy</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">prof</span><span class="p">)</span>
+			<span class="k">return</span> <span class="p">(</span><span class="n">sxt</span><span class="p">,</span> <span class="p">(</span><span class="n">syt</span> <span class="o">*</span> <span class="n">bs</span> <span class="o">-</span> <span class="n">by</span><span class="p">)</span> <span class="o">*</span> <span class="n">inv_p</span><span class="p">,</span> <span class="n">syt</span><span class="p">,</span> <span class="p">(</span><span class="n">bx</span> <span class="o">-</span> <span class="n">sxt</span> <span class="o">*</span> <span class="n">bs</span><span class="p">)</span> <span class="o">*</span> <span class="n">inv_p</span><span class="p">)</span>
+
+		<span class="k">def</span><span class="w"> </span><span class="nf">profile</span><span class="p">(</span><span class="n">z</span><span class="p">):</span>
+<span class="w">			</span><span class="sd">"""The profile at z, or f alone when linear."""</span>
+			<span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_profile</span><span class="p">(</span><span class="n">z</span><span class="p">)[:,</span> <span class="mi">0</span><span class="p">]</span>
+			<span class="k">return</span> <span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span> <span class="k">if</span> <span class="n">linear</span> <span class="k">else</span> <span class="n">p</span>
+
+		<span class="n">s</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">xt</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">yt</span><span class="p">)</span>
+		<span class="k">for</span> <span class="n">h</span><span class="p">,</span> <span class="n">mid</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_slices</span><span class="p">(</span><span class="n">depth</span><span class="p">):</span>
+			<span class="n">a</span> <span class="o">=</span> <span class="n">mid</span> <span class="o">-</span> <span class="n">h</span> <span class="o">/</span> <span class="mf">2.0</span>
+			<span class="n">p0</span><span class="p">,</span> <span class="n">pm</span><span class="p">,</span> <span class="n">p1</span> <span class="o">=</span> <span class="n">profile</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">profile</span><span class="p">(</span><span class="n">mid</span><span class="p">),</span> <span class="n">profile</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">h</span><span class="p">)</span>
+			<span class="n">k1</span> <span class="o">=</span> <span class="n">rates</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">p0</span><span class="p">)</span>
+			<span class="n">k2_</span> <span class="o">=</span> <span class="n">rates</span><span class="p">([</span><span class="n">u</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">h</span> <span class="o">*</span> <span class="n">v</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">k1</span><span class="p">)],</span> <span class="n">pm</span><span class="p">)</span>
+			<span class="n">k3</span> <span class="o">=</span> <span class="n">rates</span><span class="p">([</span><span class="n">u</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">h</span> <span class="o">*</span> <span class="n">v</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">k2_</span><span class="p">)],</span> <span class="n">pm</span><span class="p">)</span>
+			<span class="n">k4</span> <span class="o">=</span> <span class="n">rates</span><span class="p">([</span><span class="n">u</span> <span class="o">+</span> <span class="n">h</span> <span class="o">*</span> <span class="n">v</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">k3</span><span class="p">)],</span> <span class="n">p1</span><span class="p">)</span>
+			<span class="n">s</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">u</span> <span class="o">+</span> <span class="n">h</span> <span class="o">/</span> <span class="mf">6.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">b1</span> <span class="o">+</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">b2</span> <span class="o">+</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">b3</span> <span class="o">+</span> <span class="n">b4</span><span class="p">)</span>
+					  <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">b1</span><span class="p">,</span> <span class="n">b2</span><span class="p">,</span> <span class="n">b3</span><span class="p">,</span> <span class="n">b4</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">k1</span><span class="p">,</span> <span class="n">k2_</span><span class="p">,</span> <span class="n">k3</span><span class="p">,</span> <span class="n">k4</span><span class="p">))</span>
+		<span class="k">return</span> <span class="n">xp</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<div class="viewcode-block" id="Multipole.aberration_kick">
+<a class="viewcode-back" href="../../../api_reference.html#pySEA.rayTEM.elements.Multipole.aberration_kick">[docs]</a>
+	<span class="k">def</span><span class="w"> </span><span class="nf">aberration_kick</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">r0</span><span class="p">:</span><span class="n">xp</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+<span class="w">		</span><span class="sd">"""The part of the body's action that is not its linear map: tracked minus linear.</span>
+
+<span class="sd">		Overrides :meth:`Element.aberration_kick`. Both terms are tracked on</span>
+<span class="sd">		the same slices: the full field with each ray's own rigidity, less the</span>
+<span class="sd">		linear field at the reference rigidity. Integration error in the linear</span>
+<span class="sd">		part therefore cancels, and :meth:`Element.propagate_ray` adds the</span>
+<span class="sd">		exact linear map (:meth:`transfer_matrix`) back, so a ray's result is</span>
+<span class="sd">		the exact linear map plus the tracked remainder: orders 3 to 6, the</span>
+<span class="sd">		soft-end fringe fields, and the energy dependence of every order.</span>
+<span class="sd">		While :attr:`aberrations` is suspended, orders 3 and up are left out.</span>
+
+<span class="sd">		Parameters</span>
+<span class="sd">		----------</span>
+<span class="sd">		r0 : xp.ndarray</span>
+<span class="sd">			Rays entering, in the element's frame.</span>
+
+<span class="sd">		Returns</span>
+<span class="sd">		-------</span>
+<span class="sd">		tuple of xp.ndarray or None</span>
+<span class="sd">			(dx, dy, dxt, dyt), or None when the body adds nothing beyond its</span>
+<span class="sd">			linear map (no order above 2, a hard edge, one energy).</span>
+
+<span class="sd">		Raises</span>
+<span class="sd">		------</span>
+<span class="sd">		None</span>
+<span class="sd">		"""</span>
+		<span class="n">rays</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">r0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+		<span class="n">thin</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">length</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span>
+		<span class="n">C</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coefficients</span><span class="p">(</span><span class="n">integrated</span><span class="o">=</span><span class="n">thin</span><span class="p">)</span>
+		<span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">aberrations</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+			<span class="n">C</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">c</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">C</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="p">}</span>
+		<span class="n">C</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">c</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">C</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">c</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">}</span>
+		<span class="k">if</span> <span class="ow">not</span> <span class="n">C</span><span class="p">:</span>
+			<span class="k">return</span> <span class="kc">None</span>
+		<span class="n">inv_p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rigidity_factor</span><span class="p">(</span><span class="n">rays</span><span class="p">)</span>
+		<span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">fringe</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="nb">max</span><span class="p">(</span><span class="n">C</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">xp</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">inv_p</span> <span class="o">==</span> <span class="mf">1.0</span><span class="p">):</span>
+			<span class="k">return</span> <span class="kc">None</span>
+		<span class="n">state</span> <span class="o">=</span> <span class="n">rays</span><span class="p">[:,</span> <span class="p">[</span><span class="n">columnByName</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"xt"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"yt"</span><span class="p">)]]</span>
+		<span class="n">lin</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span><span class="p">:</span> <span class="n">c</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">C</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="p">}</span>
+		<span class="n">diff</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_track</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">inv_p</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">_track</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">lin</span><span class="p">,</span> <span class="n">xp</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">rays</span><span class="p">)),</span> <span class="n">linear</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+		<span class="k">return</span> <span class="n">diff</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">diff</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">diff</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">diff</span><span class="p">[:,</span> <span class="mi">3</span><span class="p">]</span></div>
+
+
+	<span class="k">def</span><span class="w"> </span><span class="nf">_scaled_segment</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">		</span><span class="sd">"""A body of quadrupole windings alone is a quadratic segment, as a thick quadrupole is.</span>
+
+<span class="sd">		Returns</span>
+<span class="sd">		-------</span>
+<span class="sd">		tuple or None</span>
+<span class="sd">			The equivalent :class:`Quadrapole`'s segment for a hard-edged,</span>
+<span class="sd">			thick body whose only order is 2; None otherwise, so the body acts</span>
+<span class="sd">			at its middle through :meth:`phase_shift`.</span>
+
+<span class="sd">		Raises</span>
+<span class="sd">		------</span>
+<span class="sd">		NotImplementedError</span>
+<span class="sd">			From :class:`Quadrapole` for a rolled quadrupole.</span>
+<span class="sd">		"""</span>
+		<span class="n">C</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">coefficients</span><span class="p">()</span>
+		<span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">effective_length</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">fringe</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="nb">set</span><span class="p">(</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">C</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">c</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span><span class="mi">2</span><span class="p">}:</span>
+			<span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_equivalent_quadrapole</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">length</span><span class="p">)</span><span class="o">.</span><span class="n">_scaled_segment</span><span class="p">()</span>
+		<span class="k">return</span> <span class="kc">None</span>
+
+<div class="viewcode-block" id="Multipole.phase_shift">
+<a class="viewcode-back" href="../../../api_reference.html#pySEA.rayTEM.elements.Multipole.phase_shift">[docs]</a>
+	<span class="k">def</span><span class="w"> </span><span class="nf">phase_shift</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dimensions</span><span class="p">,</span> <span class="n">wavelength</span><span class="p">:</span><span class="nb">float</span><span class="p">,</span> <span class="n">scaled</span><span class="p">:</span><span class="nb">bool</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">s</span><span class="p">:</span><span class="nb">float</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+<span class="w">		</span><span class="sa">r</span><span class="sd">"""The body's wave screen: :math:`\chi = -k\,\mathrm{Re}\sum_n C_n w^n/n!`, at its middle.</span>
+
+<span class="sd">		The dipole is the linear tilt, the quadrupole the saddle of the</span>
+<span class="sd">		equivalent rotated :class:`Quadrapole` (its thick focal powers), and</span>
+<span class="sd">		the sextupole and up are :attr:`aberrations`, through</span>
+<span class="sd">		:meth:`aberrations.Aberrations.phase_at`, the function the ray kick is</span>
+<span class="sd">		the gradient of.</span>
+
+<span class="sd">		Parameters</span>
+<span class="sd">		----------</span>
+<span class="sd">		dimensions : Dimensions or tuple</span>
+<span class="sd">			Transverse grid.</span>
+<span class="sd">		wavelength : float</span>
+<span class="sd">			Metres.</span>
+<span class="sd">		scaled : bool, optional</span>
+<span class="sd">			The scaled-frame contract, by default False.</span>
+<span class="sd">		s : float, optional</span>
+<span class="sd">			Scaled-frame scale, by default 1.</span>
+
+<span class="sd">		Returns</span>
+<span class="sd">		-------</span>
+<span class="sd">		list or tuple</span>
+<span class="sd">			As :meth:`Quadrapole.phase_shift`: the fixed program, or the</span>
+<span class="sd">			scaled ``(powers, screen)``.</span>
+
+<span class="sd">		Raises</span>
+<span class="sd">		------</span>
+<span class="sd">		NotImplementedError</span>
+<span class="sd">			On the scaled path for a rolled quadrupole, as for</span>
+<span class="sd">			:class:`Quadrapole`.</span>
+<span class="sd">		"""</span>
+		<span class="kn">from</span><span class="w"> </span><span class="nn">.waveoptics</span><span class="w"> </span><span class="kn">import</span> <span class="n">transverse_coordinates</span><span class="p">,</span> <span class="n">axis_components</span><span class="p">,</span> <span class="n">linear_phase</span>
+		<span class="kn">from</span><span class="w"> </span><span class="nn">.seashells</span><span class="w"> </span><span class="kn">import</span> <span class="n">grid_of</span>
+		<span class="n">ny</span><span class="p">,</span> <span class="n">nx</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">dx</span> <span class="o">=</span> <span class="n">grid_of</span><span class="p">(</span><span class="n">dimensions</span><span class="p">)</span>
+		<span class="n">q</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_equivalent_quadrapole</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">effective_length</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">effective_length</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">)</span>
+		<span class="n">P_x</span><span class="p">,</span> <span class="n">P_y</span> <span class="o">=</span> <span class="n">q</span><span class="o">.</span><span class="n">focal_powers</span> <span class="k">if</span> <span class="n">q</span><span class="o">.</span><span class="n">strength</span> <span class="k">else</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+		<span class="n">ox</span><span class="p">,</span> <span class="n">oxt</span><span class="p">,</span> <span class="n">oy</span><span class="p">,</span> <span class="n">oyt</span> <span class="o">=</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dipole_offsets</span><span class="p">())</span>
+		<span class="n">k</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">xp</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="n">wavelength</span>
+		<span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="ow">or</span> <span class="s2">"multipole"</span>
+		<span class="k">if</span> <span class="n">scaled</span><span class="p">:</span>
+			<span class="k">if</span> <span class="n">q</span><span class="o">.</span><span class="n">rotation</span> <span class="ow">and</span> <span class="p">(</span><span class="n">P_x</span> <span class="ow">or</span> <span class="n">P_y</span><span class="p">):</span>
+				<span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
+					<span class="sa">f</span><span class="s2">"Multipole </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">''</span><span class="si">!r}</span><span class="s2">: its quadrupole windings sum to a rolled quadrupole; "</span>
+					<span class="s2">"the scaled frame's per-axis curvature cannot represent it. Use mode='fixed'."</span><span class="p">)</span>
+			<span class="n">s_x</span><span class="p">,</span> <span class="n">s_y</span> <span class="o">=</span> <span class="n">axis_components</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
+			<span class="n">chi</span> <span class="o">=</span> <span class="kc">None</span>
+			<span class="k">if</span> <span class="n">oxt</span> <span class="ow">or</span> <span class="n">oyt</span><span class="p">:</span>
+				<span class="n">chi</span> <span class="o">=</span> <span class="n">linear_phase</span><span class="p">((</span><span class="n">ny</span><span class="p">,</span> <span class="n">nx</span><span class="p">),</span> <span class="n">s_x</span> <span class="o">*</span> <span class="n">dx</span><span class="p">,</span> <span class="n">s_y</span> <span class="o">*</span> <span class="n">dy</span><span class="p">,</span> <span class="n">wavelength</span><span class="p">,</span> <span class="n">oxt</span><span class="p">,</span> <span class="n">oyt</span><span class="p">)</span>
+			<span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">aberrations</span><span class="p">:</span>
+				<span class="n">X</span><span class="p">,</span> <span class="n">Y</span> <span class="o">=</span> <span class="n">transverse_coordinates</span><span class="p">((</span><span class="n">ny</span><span class="p">,</span> <span class="n">nx</span><span class="p">),</span> <span class="n">s_x</span> <span class="o">*</span> <span class="n">dx</span><span class="p">,</span> <span class="n">s_y</span> <span class="o">*</span> <span class="n">dy</span><span class="p">)</span>
+				<span class="n">ab</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">aberrations</span><span class="o">.</span><span class="n">phase_at</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">wavelength</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pupil_power</span><span class="p">)</span>
+				<span class="n">chi</span> <span class="o">=</span> <span class="n">ab</span> <span class="k">if</span> <span class="n">chi</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">chi</span> <span class="o">+</span> <span class="n">ab</span>
+			<span class="n">screen</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_scaled_screen</span><span class="p">(</span><span class="n">chi</span><span class="p">,</span> <span class="p">(</span><span class="n">ny</span><span class="p">,</span> <span class="n">nx</span><span class="p">),</span> <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+			<span class="k">return</span> <span class="p">((</span><span class="nb">float</span><span class="p">(</span><span class="n">P_x</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">P_y</span><span class="p">))</span> <span class="k">if</span> <span class="p">(</span><span class="n">P_x</span> <span class="ow">or</span> <span class="n">P_y</span><span class="p">)</span> <span class="k">else</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">screen</span>
+		<span class="n">X</span><span class="p">,</span> <span class="n">Y</span> <span class="o">=</span> <span class="n">transverse_coordinates</span><span class="p">((</span><span class="n">ny</span><span class="p">,</span> <span class="n">nx</span><span class="p">),</span> <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">)</span>
+		<span class="n">chi</span> <span class="o">=</span> <span class="n">xp</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">ny</span><span class="p">,</span> <span class="n">nx</span><span class="p">))</span>
+		<span class="k">if</span> <span class="n">P_x</span> <span class="ow">or</span> <span class="n">P_y</span><span class="p">:</span>
+			<span class="n">c</span><span class="p">,</span> <span class="n">sn</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">xp</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">q</span><span class="o">.</span><span class="n">rotation</span><span class="p">)),</span> <span class="nb">float</span><span class="p">(</span><span class="n">xp</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">q</span><span class="o">.</span><span class="n">rotation</span><span class="p">))</span>
+			<span class="n">Xe</span><span class="p">,</span> <span class="n">Ye</span> <span class="o">=</span> <span class="n">c</span> <span class="o">*</span> <span class="n">X</span> <span class="o">+</span> <span class="n">sn</span> <span class="o">*</span> <span class="n">Y</span><span class="p">,</span> <span class="o">-</span><span class="n">sn</span> <span class="o">*</span> <span class="n">X</span> <span class="o">+</span> <span class="n">c</span> <span class="o">*</span> <span class="n">Y</span>
+			<span class="n">chi</span> <span class="o">=</span> <span class="n">chi</span> <span class="o">-</span> <span class="n">k</span> <span class="o">*</span> <span class="p">(</span><span class="n">P_x</span> <span class="o">*</span> <span class="n">Xe</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">P_y</span> <span class="o">*</span> <span class="n">Ye</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+		<span class="k">if</span> <span class="n">oxt</span> <span class="ow">or</span> <span class="n">oyt</span><span class="p">:</span>
+			<span class="n">chi</span> <span class="o">=</span> <span class="n">chi</span> <span class="o">+</span> <span class="n">linear_phase</span><span class="p">((</span><span class="n">ny</span><span class="p">,</span> <span class="n">nx</span><span class="p">),</span> <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">wavelength</span><span class="p">,</span> <span class="n">oxt</span><span class="p">,</span> <span class="n">oyt</span><span class="p">)</span>
+		<span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">aberrations</span><span class="p">:</span>
+			<span class="n">chi</span> <span class="o">=</span> <span class="n">chi</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">aberrations</span><span class="o">.</span><span class="n">phase_at</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">wavelength</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pupil_power</span><span class="p">)</span>
+		<span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_phase_program</span><span class="p">(</span><span class="n">dimensions</span><span class="p">,</span> <span class="n">wavelength</span><span class="p">,</span> <span class="n">chi</span> <span class="k">if</span> <span class="n">xp</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">chi</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span></div>
+</div>
+
+
+
 <span class="n">element_list</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Element"</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="n">subclass</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">for</span> <span class="n">subclass</span> <span class="ow">in</span> <span class="n">Element</span><span class="o">.</span><span class="n">__subclasses__</span><span class="p">()]</span>
 </pre></div>
 

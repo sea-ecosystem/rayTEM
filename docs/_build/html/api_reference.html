@@ -149,6 +149,30 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.elements.MEDIUM_SLICES"><code class="docutils literal notranslate"><span class="pre">MEDIUM_SLICES</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.elements.MULTIPOLE_MAX_ORDER"><code class="docutils literal notranslate"><span class="pre">MULTIPOLE_MAX_ORDER</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.elements.MULTIPOLE_PUPIL_POWER"><code class="docutils literal notranslate"><span class="pre">MULTIPOLE_PUPIL_POWER</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.elements.Multipole"><code class="docutils literal notranslate"><span class="pre">Multipole</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.Multipole.poles"><code class="docutils literal notranslate"><span class="pre">Multipole.poles</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.Multipole.parts"><code class="docutils literal notranslate"><span class="pre">Multipole.parts</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.Multipole.fringe"><code class="docutils literal notranslate"><span class="pre">Multipole.fringe</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.Multipole.pupil_power"><code class="docutils literal notranslate"><span class="pre">Multipole.pupil_power</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.Multipole.aberrations"><code class="docutils literal notranslate"><span class="pre">Multipole.aberrations</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.Multipole.set_part"><code class="docutils literal notranslate"><span class="pre">Multipole.set_part()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.Multipole.coefficients"><code class="docutils literal notranslate"><span class="pre">Multipole.coefficients()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.Multipole.transfer_matrix"><code class="docutils literal notranslate"><span class="pre">Multipole.transfer_matrix()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.Multipole.aberration_kick"><code class="docutils literal notranslate"><span class="pre">Multipole.aberration_kick()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.Multipole.phase_shift"><code class="docutils literal notranslate"><span class="pre">Multipole.phase_shift()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2"><code class="docutils literal notranslate"><span class="pre">Multipole.aberration_kick()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3"><code class="docutils literal notranslate"><span class="pre">Multipole.coefficients()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.Multipole.effective_length"><code class="docutils literal notranslate"><span class="pre">Multipole.effective_length</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4"><code class="docutils literal notranslate"><span class="pre">Multipole.parts</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5"><code class="docutils literal notranslate"><span class="pre">Multipole.phase_shift()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.Multipole.schema_type_codes"><code class="docutils literal notranslate"><span class="pre">Multipole.schema_type_codes()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6"><code class="docutils literal notranslate"><span class="pre">Multipole.set_part()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.Multipole.transfer_block"><code class="docutils literal notranslate"><span class="pre">Multipole.transfer_block()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7"><code class="docutils literal notranslate"><span class="pre">Multipole.transfer_matrix()</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.elements.Prism"><code class="docutils literal notranslate"><span class="pre">Prism</span></code></a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.Prism.bending_matrix"><code class="docutils literal notranslate"><span class="pre">Prism.bending_matrix()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.Prism.focus_matrix"><code class="docutils literal notranslate"><span class="pre">Prism.focus_matrix()</span></code></a></li>
@@ -184,7 +208,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.__setattr__"><code class="docutils literal notranslate"><span class="pre">SealedAttributes.__setattr__()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.__init_subclass__"><code class="docutils literal notranslate"><span class="pre">SealedAttributes.__init_subclass__()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.from_hdf5_group"><code class="docutils literal notranslate"><span class="pre">SealedAttributes.from_hdf5_group()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id4"><code class="docutils literal notranslate"><span class="pre">SealedAttributes.from_hdf5_group()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10"><code class="docutils literal notranslate"><span class="pre">SealedAttributes.from_hdf5_group()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.elements.Source"><code class="docutils literal notranslate"><span class="pre">Source</span></code></a><ul>
@@ -203,6 +227,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.elements.columnByName"><code class="docutils literal notranslate"><span class="pre">columnByName()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.elements.fix_mat_dims"><code class="docutils literal notranslate"><span class="pre">fix_mat_dims()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.elements.fix_ray_dims"><code class="docutils literal notranslate"><span class="pre">fix_ray_dims()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.elements.multipole_field"><code class="docutils literal notranslate"><span class="pre">multipole_field()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.elements.suspended_aberrations"><code class="docutils literal notranslate"><span class="pre">suspended_aberrations</span></code></a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.suspended_aberrations.elements"><code class="docutils literal notranslate"><span class="pre">suspended_aberrations.elements</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.suspended_aberrations.suspend"><code class="docutils literal notranslate"><span class="pre">suspended_aberrations.suspend</span></code></a></li>
@@ -301,16 +326,16 @@
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.aberrations.Aberrations.from_letters"><code class="docutils literal notranslate"><span class="pre">Aberrations.from_letters()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.aberrations.Aberrations.to_letters"><code class="docutils literal notranslate"><span class="pre">Aberrations.to_letters()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.aberrations.Aberrations.as_dict"><code class="docutils literal notranslate"><span class="pre">Aberrations.as_dict()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id5"><code class="docutils literal notranslate"><span class="pre">Aberrations.deflection_at()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id6"><code class="docutils literal notranslate"><span class="pre">Aberrations.from_letters()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id7"><code class="docutils literal notranslate"><span class="pre">Aberrations.from_metadata()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id8"><code class="docutils literal notranslate"><span class="pre">Aberrations.gradient()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11"><code class="docutils literal notranslate"><span class="pre">Aberrations.deflection_at()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id12"><code class="docutils literal notranslate"><span class="pre">Aberrations.from_letters()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id13"><code class="docutils literal notranslate"><span class="pre">Aberrations.from_metadata()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id14"><code class="docutils literal notranslate"><span class="pre">Aberrations.gradient()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.aberrations.Aberrations.items"><code class="docutils literal notranslate"><span class="pre">Aberrations.items()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.aberrations.Aberrations.order_and_multiplicity"><code class="docutils literal notranslate"><span class="pre">Aberrations.order_and_multiplicity()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id9"><code class="docutils literal notranslate"><span class="pre">Aberrations.phase()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id10"><code class="docutils literal notranslate"><span class="pre">Aberrations.phase_at()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id11"><code class="docutils literal notranslate"><span class="pre">Aberrations.setdefault()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id12"><code class="docutils literal notranslate"><span class="pre">Aberrations.to_letters()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id15"><code class="docutils literal notranslate"><span class="pre">Aberrations.phase()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id16"><code class="docutils literal notranslate"><span class="pre">Aberrations.phase_at()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id17"><code class="docutils literal notranslate"><span class="pre">Aberrations.setdefault()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id18"><code class="docutils literal notranslate"><span class="pre">Aberrations.to_letters()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.aberrations.KRIVANEK_TERMS"><code class="docutils literal notranslate"><span class="pre">KRIVANEK_TERMS</span></code></a></li>
@@ -322,7 +347,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.waveoptics.CollinsPlan.curvature_out"><code class="docutils literal notranslate"><span class="pre">CollinsPlan.curvature_out</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.waveoptics.CollinsPlan.shape"><code class="docutils literal notranslate"><span class="pre">CollinsPlan.shape</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.waveoptics.CollinsPlan.apply"><code class="docutils literal notranslate"><span class="pre">CollinsPlan.apply()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id13"><code class="docutils literal notranslate"><span class="pre">CollinsPlan.apply()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id19"><code class="docutils literal notranslate"><span class="pre">CollinsPlan.apply()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.waveoptics.angular_spectrum_propagate"><code class="docutils literal notranslate"><span class="pre">angular_spectrum_propagate()</span></code></a></li>
@@ -379,18 +404,18 @@
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.axes.Axes.set_primary"><code class="docutils literal notranslate"><span class="pre">Axes.set_primary()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.axes.Axes.to_mapping"><code class="docutils literal notranslate"><span class="pre">Axes.to_mapping()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.axes.Axes.from_mapping"><code class="docutils literal notranslate"><span class="pre">Axes.from_mapping()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id15"><code class="docutils literal notranslate"><span class="pre">Axes.add()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id16"><code class="docutils literal notranslate"><span class="pre">Axes.axis_of()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id17"><code class="docutils literal notranslate"><span class="pre">Axes.from_mapping()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id18"><code class="docutils literal notranslate"><span class="pre">Axes.matrix()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id19"><code class="docutils literal notranslate"><span class="pre">Axes.names</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id20"><code class="docutils literal notranslate"><span class="pre">Axes.primary_axis</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id21"><code class="docutils literal notranslate"><span class="pre">Axes.remove()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id22"><code class="docutils literal notranslate"><span class="pre">Axes.rotation_between()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id21"><code class="docutils literal notranslate"><span class="pre">Axes.add()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id22"><code class="docutils literal notranslate"><span class="pre">Axes.axis_of()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id23"><code class="docutils literal notranslate"><span class="pre">Axes.from_mapping()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id24"><code class="docutils literal notranslate"><span class="pre">Axes.matrix()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id25"><code class="docutils literal notranslate"><span class="pre">Axes.names</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id26"><code class="docutils literal notranslate"><span class="pre">Axes.primary_axis</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id27"><code class="docutils literal notranslate"><span class="pre">Axes.remove()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id28"><code class="docutils literal notranslate"><span class="pre">Axes.rotation_between()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.axes.Axes.seaid_optional"><code class="docutils literal notranslate"><span class="pre">Axes.seaid_optional</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id23"><code class="docutils literal notranslate"><span class="pre">Axes.set_primary()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id24"><code class="docutils literal notranslate"><span class="pre">Axes.to_mapping()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id25"><code class="docutils literal notranslate"><span class="pre">Axes.transform()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id29"><code class="docutils literal notranslate"><span class="pre">Axes.set_primary()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id30"><code class="docutils literal notranslate"><span class="pre">Axes.to_mapping()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id31"><code class="docutils literal notranslate"><span class="pre">Axes.transform()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.axes.Axis"><code class="docutils literal notranslate"><span class="pre">Axis</span></code></a><ul>
@@ -402,13 +427,13 @@
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.axes.Axis.flipped"><code class="docutils literal notranslate"><span class="pre">Axis.flipped</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.axes.Axis.to_primary"><code class="docutils literal notranslate"><span class="pre">Axis.to_primary()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.axes.Axis.from_primary"><code class="docutils literal notranslate"><span class="pre">Axis.from_primary()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id27"><code class="docutils literal notranslate"><span class="pre">Axis.components</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id28"><code class="docutils literal notranslate"><span class="pre">Axis.flipped</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id29"><code class="docutils literal notranslate"><span class="pre">Axis.from_primary()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id30"><code class="docutils literal notranslate"><span class="pre">Axis.matrix</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id31"><code class="docutils literal notranslate"><span class="pre">Axis.rotation</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id33"><code class="docutils literal notranslate"><span class="pre">Axis.components</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id34"><code class="docutils literal notranslate"><span class="pre">Axis.flipped</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id35"><code class="docutils literal notranslate"><span class="pre">Axis.from_primary()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id36"><code class="docutils literal notranslate"><span class="pre">Axis.matrix</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id37"><code class="docutils literal notranslate"><span class="pre">Axis.rotation</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.axes.Axis.seaid_optional"><code class="docutils literal notranslate"><span class="pre">Axis.seaid_optional</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id32"><code class="docutils literal notranslate"><span class="pre">Axis.to_primary()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id38"><code class="docutils literal notranslate"><span class="pre">Axis.to_primary()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.axes.DEFAULT_PRIMARY"><code class="docutils literal notranslate"><span class="pre">DEFAULT_PRIMARY</span></code></a></li>
@@ -421,9 +446,9 @@
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.collins.CollinsTransfer.is_current"><code class="docutils literal notranslate"><span class="pre">CollinsTransfer.is_current()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.collins.CollinsTransfer.affine_map"><code class="docutils literal notranslate"><span class="pre">CollinsTransfer.affine_map()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.collins.CollinsTransfer.apply"><code class="docutils literal notranslate"><span class="pre">CollinsTransfer.apply()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id33"><code class="docutils literal notranslate"><span class="pre">CollinsTransfer.affine_map()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id34"><code class="docutils literal notranslate"><span class="pre">CollinsTransfer.apply()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id35"><code class="docutils literal notranslate"><span class="pre">CollinsTransfer.is_current()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id39"><code class="docutils literal notranslate"><span class="pre">CollinsTransfer.affine_map()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id40"><code class="docutils literal notranslate"><span class="pre">CollinsTransfer.apply()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id41"><code class="docutils literal notranslate"><span class="pre">CollinsTransfer.is_current()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.collins.contract_collins"><code class="docutils literal notranslate"><span class="pre">contract_collins()</span></code></a></li>
@@ -2586,6 +2611,428 @@ confusion, versus a paraxial fit coefficient – so a factor of about two
 between them is expected, not a residual to be tuned away.</p>
 </dd></dl>
 
+<dl class="py data">
+<dt class="sig sig-object py" id="pySEA.rayTEM.elements.MULTIPOLE_MAX_ORDER">
+<span class="sig-prename descclassname"><span class="pre">pySEA.rayTEM.elements.</span></span><span class="sig-name descname"><span class="pre">MULTIPOLE_MAX_ORDER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></span><a class="headerlink" href="#pySEA.rayTEM.elements.MULTIPOLE_MAX_ORDER" title="Link to this definition"></a></dt>
+<dd><p>the dodecapole, the
+highest order the Krivanek terms (<code class="xref py py-data docutils literal notranslate"><span class="pre">aberrations.KRIVANEK_TERMS</span></code>, to
+<code class="docutils literal notranslate"><span class="pre">C56</span></code>) can express on the wave paths.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Highest multipole order a <a class="reference internal" href="#pySEA.rayTEM.elements.Multipole" title="pySEA.rayTEM.elements.Multipole"><code class="xref py py-class docutils literal notranslate"><span class="pre">Multipole</span></code></a> carries</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="pySEA.rayTEM.elements.MULTIPOLE_PUPIL_POWER">
+<span class="sig-prename descclassname"><span class="pre">pySEA.rayTEM.elements.</span></span><span class="sig-name descname"><span class="pre">MULTIPOLE_PUPIL_POWER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.0</span></span><a class="headerlink" href="#pySEA.rayTEM.elements.MULTIPOLE_PUPIL_POWER" title="Link to this definition"></a></dt>
+<dd><p>The position-to-angle scale a <a class="reference internal" href="#pySEA.rayTEM.elements.Multipole" title="pySEA.rayTEM.elements.Multipole"><code class="xref py py-class docutils literal notranslate"><span class="pre">Multipole</span></code></a> writes its higher orders
+against (1/metres). It has no meaning beyond that scale, adds no focusing,
+and cancels: the coefficients are divided by its power (see
+<a class="reference internal" href="#id3" title="pySEA.rayTEM.elements.Multipole.coefficients"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Multipole.coefficients()</span></code></a>).</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pySEA.rayTEM.elements.Multipole">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pySEA.rayTEM.elements.</span></span><span class="sig-name descname"><span class="pre">Multipole</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">poles</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">12</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parts</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fringe</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">effective_length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pySEA/rayTEM/elements.html#Multipole"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.elements.Multipole" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#pySEA.rayTEM.elements.Element" title="pySEA.rayTEM.elements.Element"><code class="xref py py-class docutils literal notranslate"><span class="pre">Element</span></code></a></p>
+<p>One physical multipole body carrying several windings, transported as one element.</p>
+<p>Windings that share a body share its field, so they are not separate
+elements: every winding adds into one field and the body transports
+that field once (Eric, 2026-12-17). A body is a set of named <strong>parts</strong>,
+each a list of windings by pole count with their physical angles: a
+stigmator <code class="docutils literal notranslate"><span class="pre">'EQ4':</span> <span class="pre">{'windings':</span> <span class="pre">[4,</span> <span class="pre">4],</span> <span class="pre">'angles':</span> <span class="pre">[0,</span> <span class="pre">45]}</span></code> and a
+deflector <code class="docutils literal notranslate"><span class="pre">'ED4':</span> <span class="pre">{'windings':</span> <span class="pre">[2,</span> <span class="pre">2],</span> <span class="pre">'angles':</span> <span class="pre">[0,</span> <span class="pre">90]}</span></code> on one
+12-pole make a <code class="docutils literal notranslate"><span class="pre">[4,</span> <span class="pre">4,</span> <span class="pre">2,</span> <span class="pre">2]</span></code> body. A part is set by its name
+(<a class="reference internal" href="#id6" title="pySEA.rayTEM.elements.Multipole.set_part"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_part()</span></code></a>), so EQ4 still stigmates on its own, but it never
+propagates on its own.</p>
+<p>Inside, a winding of order <code class="docutils literal notranslate"><span class="pre">n</span></code> (pole count / 2), calibrated strength
+<code class="docutils literal notranslate"><span class="pre">s</span></code> and angle <code class="docutils literal notranslate"><span class="pre">theta</span></code> adds <span class="math notranslate nohighlight">\(s\,e^{-in\theta}\)</span> to the body’s
+normalized strength <span class="math notranslate nohighlight">\(C_n = K_n + iJ_n\)</span> (<code class="docutils literal notranslate"><span class="pre">-s</span> <span class="pre">e^{-i\theta}</span></code> for a
+dipole, so a dipole deflects toward its angle as <a class="reference internal" href="#pySEA.rayTEM.elements.Dipole" title="pySEA.rayTEM.elements.Dipole"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dipole</span></code></a> does).
+Two windings of one order therefore make one multipole of that order,
+rolled: a quad pair is one rotated quadrupole, exactly, at any length.</p>
+<p>The field is sea-prism’s (<a class="reference internal" href="#pySEA.rayTEM.elements.multipole_field" title="pySEA.rayTEM.elements.multipole_field"><code class="xref py py-func docutils literal notranslate"><span class="pre">multipole_field()</span></code></a>):
+<span class="math notranslate nohighlight">\(b_y + i b_x = \sum_n C_n w^{n-1}/(n-1)!\)</span>, <code class="docutils literal notranslate"><span class="pre">n</span></code> from 1 (dipole) to
+6 (dodecapole), with soft ends if <code class="docutils literal notranslate"><span class="pre">fringe</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>. How each propagation
+mode carries it:</p>
+<ul class="simple">
+<li><p><strong>linear part</strong> (<a class="reference internal" href="#id7" title="pySEA.rayTEM.elements.Multipole.transfer_matrix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">transfer_matrix()</span></code></a>): the summed quadrupole
+strength, a rotated quadrupole (hard edge: <a class="reference internal" href="#pySEA.rayTEM.elements.Quadrapole" title="pySEA.rayTEM.elements.Quadrapole"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quadrapole</span></code></a>’s own
+body law; soft ends: slices along the profile). The summed dipole is an
+affine term (<code class="docutils literal notranslate"><span class="pre">shift_*</span></code>/<code class="docutils literal notranslate"><span class="pre">tilt_*</span></code>), exact through the quad body.</p></li>
+<li><p><strong>rays</strong> (<a class="reference internal" href="#id2" title="pySEA.rayTEM.elements.Multipole.aberration_kick"><code class="xref py py-meth docutils literal notranslate"><span class="pre">aberration_kick()</span></code></a>): the full field is tracked through
+the body (Yoshida-4 drift-kick slices, or RK4 through soft ends, as
+sea-prism does), with each ray’s own rigidity from its energy; the kick
+is the difference from the linear part, so the ray result is the
+tracked one.</p></li>
+<li><p><strong>sextupole to dodecapole</strong> are also kept as <a class="reference internal" href="#pySEA.rayTEM.elements.Multipole.aberrations" title="pySEA.rayTEM.elements.Multipole.aberrations"><code class="xref py py-attr docutils literal notranslate"><span class="pre">aberrations</span></code></a>
+(<code class="docutils literal notranslate"><span class="pre">C23</span></code> to <code class="docutils literal notranslate"><span class="pre">C56</span></code> against <a class="reference internal" href="#pySEA.rayTEM.elements.MULTIPOLE_PUPIL_POWER" title="pySEA.rayTEM.elements.MULTIPOLE_PUPIL_POWER"><code class="xref py py-data docutils literal notranslate"><span class="pre">MULTIPOLE_PUPIL_POWER</span></code></a>), which is how
+the moments closure and the Collins walker carry them, unchanged.</p></li>
+<li><p><strong>waves</strong> (<a class="reference internal" href="#id5" title="pySEA.rayTEM.elements.Multipole.phase_shift"><code class="xref py py-meth docutils literal notranslate"><span class="pre">phase_shift()</span></code></a>): the thin phase
+<span class="math notranslate nohighlight">\(\chi = -k\,\mathrm{Re}\sum_n C_n w^n/n!\)</span> at the body’s middle,
+with the quadrupole as the same saddle (or scaled-frame curvature) a
+<a class="reference internal" href="#pySEA.rayTEM.elements.Quadrapole" title="pySEA.rayTEM.elements.Quadrapole"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quadrapole</span></code></a> of that roll gives.</p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em><em>, </em><em>optional</em>) – Element name (rayTEM schema: <code class="docutils literal notranslate"><span class="pre">D</span></code>/<code class="docutils literal notranslate"><span class="pre">Q</span></code>/<code class="docutils literal notranslate"><span class="pre">S</span></code> when the body is one
+kind, <code class="docutils literal notranslate"><span class="pre">CD1</span></code>; <code class="docutils literal notranslate"><span class="pre">M</span></code> otherwise, <code class="docutils literal notranslate"><span class="pre">EM4</span></code>; see
+<a class="reference internal" href="#pySEA.rayTEM.elements.Multipole.schema_type_codes" title="pySEA.rayTEM.elements.Multipole.schema_type_codes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">schema_type_codes()</span></code></a>), by default ‘’.</p></li>
+<li><p><strong>position</strong> (<em>float</em><em>, </em><em>optional</em>) – Position along z, by default None (stacked).</p></li>
+<li><p><strong>length</strong> (<em>float</em><em>, </em><em>optional</em>) – Effective (hard-edge equivalent) length in metres, by default 0 (thin;
+strengths are then integrated, <code class="docutils literal notranslate"><span class="pre">K_n</span> <span class="pre">L</span></code>).</p></li>
+<li><p><strong>poles</strong> (<em>int</em><em>, </em><em>optional</em>) – Pole count of the body (6, 8, 12, …), by default 12. No winding may
+have more poles than the body.</p></li>
+<li><p><strong>parts</strong> (<em>dict</em><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">{part</span> <span class="pre">name:</span> <span class="pre">{'windings':</span> <span class="pre">[pole</span> <span class="pre">counts],</span> <span class="pre">'angles':</span> <span class="pre">[degrees],</span>
+<span class="pre">'strength':</span> <span class="pre">[values],</span> <span class="pre">'calibration':</span> <span class="pre">[None,</span> <span class="pre">c</span> <span class="pre">or</span> <span class="pre">(c,</span> <span class="pre">p)]}}</span></code>; a calibration is stored as the pair [c, p].
+<code class="docutils literal notranslate"><span class="pre">strength</span></code> defaults to zeros and <code class="docutils literal notranslate"><span class="pre">calibration</span></code> to None. Strength
+units: rad/m for a dipole winding (rad if thin), 1/m^n for order n
+(<code class="docutils literal notranslate"><span class="pre">K_n</span></code>; <code class="docutils literal notranslate"><span class="pre">K_2</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> focuses x at angle 0, as a <a class="reference internal" href="#pySEA.rayTEM.elements.Quadrapole" title="pySEA.rayTEM.elements.Quadrapole"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quadrapole</span></code></a>
+of strength <span class="math notranslate nohighlight">\(\sqrt{K_2}\)</span>).</p></li>
+<li><p><strong>fringe</strong> (<em>float</em><em>, </em><em>optional</em>) – Soft-end half-width <code class="docutils literal notranslate"><span class="pre">w</span></code> in metres, by default 0 (hard edge). The
+body then spans <code class="docutils literal notranslate"><span class="pre">length</span> <span class="pre">+</span> <span class="pre">2</span> <span class="pre">w</span></code> and every strength follows
+sea-prism’s compact profile with the hard edge’s integral.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pySEA.rayTEM.elements.Multipole.poles">
+<span class="sig-name descname"><span class="pre">poles</span></span><a class="headerlink" href="#pySEA.rayTEM.elements.Multipole.poles" title="Link to this definition"></a></dt>
+<dd><p>Body pole count.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pySEA.rayTEM.elements.Multipole.parts">
+<span class="sig-name descname"><span class="pre">parts</span></span><a class="headerlink" href="#pySEA.rayTEM.elements.Multipole.parts" title="Link to this definition"></a></dt>
+<dd><p>The parts, as given (see <a class="reference internal" href="#id6" title="pySEA.rayTEM.elements.Multipole.set_part"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_part()</span></code></a>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pySEA.rayTEM.elements.Multipole.fringe">
+<span class="sig-name descname"><span class="pre">fringe</span></span><a class="headerlink" href="#pySEA.rayTEM.elements.Multipole.fringe" title="Link to this definition"></a></dt>
+<dd><p>Soft-end half-width.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pySEA.rayTEM.elements.Multipole.pupil_power">
+<span class="sig-name descname"><span class="pre">pupil_power</span></span><a class="headerlink" href="#pySEA.rayTEM.elements.Multipole.pupil_power" title="Link to this definition"></a></dt>
+<dd><p><a class="reference internal" href="#pySEA.rayTEM.elements.MULTIPOLE_PUPIL_POWER" title="pySEA.rayTEM.elements.MULTIPOLE_PUPIL_POWER"><code class="xref py py-data docutils literal notranslate"><span class="pre">MULTIPOLE_PUPIL_POWER</span></code></a>; the scale <a class="reference internal" href="#pySEA.rayTEM.elements.Multipole.aberrations" title="pySEA.rayTEM.elements.Multipole.aberrations"><code class="xref py py-attr docutils literal notranslate"><span class="pre">aberrations</span></code></a> are
+written against, never a focusing power.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pySEA.rayTEM.elements.Multipole.aberrations">
+<span class="sig-name descname"><span class="pre">aberrations</span></span><a class="headerlink" href="#pySEA.rayTEM.elements.Multipole.aberrations" title="Link to this definition"></a></dt>
+<dd><p>This body’s sextupole to dodecapole as Krivanek terms, derived from
+its windings (<a class="reference internal" href="#id6" title="pySEA.rayTEM.elements.Multipole.set_part"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_part()</span></code></a> refreshes them).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#pySEA.rayTEM.aberrations.Aberrations" title="pySEA.rayTEM.aberrations.Aberrations">Aberrations</a> or <a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None">None</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pySEA.rayTEM.elements.Multipole.set_part">
+<span class="sig-name descname"><span class="pre">set_part</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strength</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pySEA/rayTEM/elements.html#Multipole.set_part"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.elements.Multipole.set_part" title="Link to this definition"></a></dt>
+<dd><p>Set one part’s winding strengths.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pySEA.rayTEM.elements.Multipole.coefficients">
+<span class="sig-name descname"><span class="pre">coefficients</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">integrated</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pySEA/rayTEM/elements.html#Multipole.coefficients"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.elements.Multipole.coefficients" title="Link to this definition"></a></dt>
+<dd><p>The summed C_n.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pySEA.rayTEM.elements.Multipole.transfer_matrix">
+<span class="sig-name descname"><span class="pre">transfer_matrix</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/pySEA/rayTEM/elements.html#Multipole.transfer_matrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.elements.Multipole.transfer_matrix" title="Link to this definition"></a></dt>
+<dd><p>The linear part.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pySEA.rayTEM.elements.Multipole.aberration_kick">
+<span class="sig-name descname"><span class="pre">aberration_kick</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">r0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pySEA/rayTEM/elements.html#Multipole.aberration_kick"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.elements.Multipole.aberration_kick" title="Link to this definition"></a></dt>
+<dd><p>The tracked remainder, per ray.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pySEA.rayTEM.elements.Multipole.phase_shift">
+<span class="sig-name descname"><span class="pre">phase_shift</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dimensions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scaled</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pySEA/rayTEM/elements.html#Multipole.phase_shift"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.elements.Multipole.phase_shift" title="Link to this definition"></a></dt>
+<dd><p>The wave screen.</p>
+</dd></dl>
+
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – From <a class="reference internal" href="#id6" title="pySEA.rayTEM.elements.Multipole.set_part"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_part()</span></code></a> and the constructor, for a winding the body
+    cannot carry.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="#pySEA.rayTEM.elements.Dipole" title="pySEA.rayTEM.elements.Dipole"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Dipole</span></code></a>, <a class="reference internal" href="#pySEA.rayTEM.elements.Quadrapole" title="pySEA.rayTEM.elements.Quadrapole"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Quadrapole</span></code></a></p>
+</div>
+<p class="rubric">Notes</p>
+<p>The ray kinematics are paraxial (slopes), as everywhere in rayTEM;
+sea-prism tracks direction cosines. The two agree to that order. Energy
+enters only through each ray’s rigidity, against the mean energy of the
+rays entering, as <a class="reference internal" href="#pySEA.rayTEM.elements.Element.chromatic_kick" title="pySEA.rayTEM.elements.Element.chromatic_kick"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Element.chromatic_kick()</span></code></a> measures it.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">body</span> <span class="o">=</span> <span class="n">Multipole</span><span class="p">(</span><span class="s1">'EM4'</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mf">0.03</span><span class="p">,</span> <span class="n">poles</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">parts</span><span class="o">=</span><span class="p">{</span>
+<span class="gp">... </span>    <span class="s1">'EQ4'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'windings'</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="s1">'angles'</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">45</span><span class="p">]},</span>
+<span class="gp">... </span>    <span class="s1">'ED4'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'windings'</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="s1">'angles'</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">90</span><span class="p">]}})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">body</span><span class="o">.</span><span class="n">set_part</span><span class="p">(</span><span class="s1">'EQ4'</span><span class="p">,</span> <span class="p">[</span><span class="mf">20.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="n">body</span><span class="o">.</span><span class="n">coefficients</span><span class="p">())</span>
+<span class="go">[1, 2]</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="id2">
+<span class="sig-name descname"><span class="pre">aberration_kick</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">r0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pySEA/rayTEM/elements.html#Multipole.aberration_kick"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id2" title="Link to this definition"></a></dt>
+<dd><p>The part of the body’s action that is not its linear map: tracked minus linear.</p>
+<p>Overrides <a class="reference internal" href="#pySEA.rayTEM.elements.Element.aberration_kick" title="pySEA.rayTEM.elements.Element.aberration_kick"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Element.aberration_kick()</span></code></a>. Both terms are tracked on
+the same slices: the full field with each ray’s own rigidity, less the
+linear field at the reference rigidity. Integration error in the linear
+part therefore cancels, and <a class="reference internal" href="#pySEA.rayTEM.elements.Element.propagate_ray" title="pySEA.rayTEM.elements.Element.propagate_ray"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Element.propagate_ray()</span></code></a> adds the
+exact linear map (<a class="reference internal" href="#id7" title="pySEA.rayTEM.elements.Multipole.transfer_matrix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">transfer_matrix()</span></code></a>) back, so a ray’s result is
+the exact linear map plus the tracked remainder: orders 3 to 6, the
+soft-end fringe fields, and the energy dependence of every order.
+While <a class="reference internal" href="#pySEA.rayTEM.elements.Multipole.aberrations" title="pySEA.rayTEM.elements.Multipole.aberrations"><code class="xref py py-attr docutils literal notranslate"><span class="pre">aberrations</span></code></a> is suspended, orders 3 and up are left out.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>r0</strong> (<em>xp.ndarray</em>) – Rays entering, in the element’s frame.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>(dx, dy, dxt, dyt), or None when the body adds nothing beyond its
+linear map (no order above 2, a hard edge, one energy).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple of xp.ndarray or <a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None">None</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>None</strong> – </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="id3">
+<span class="sig-name descname"><span class="pre">coefficients</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">integrated</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/elements.html#Multipole.coefficients"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id3" title="Link to this definition"></a></dt>
+<dd><p>The body’s summed normalized strengths <span class="math notranslate nohighlight">\(C_n = K_n + iJ_n\)</span>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>integrated</strong> (<em>bool</em><em>, </em><em>optional</em>) – Multiply by the effective length (a thin body’s strengths are
+already integrated), by default False.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">{n:</span> <span class="pre">complex}</span></code> for every order any winding drives.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>None</strong> – </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pySEA.rayTEM.elements.Multipole.effective_length">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">effective_length</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#pySEA.rayTEM.elements.Multipole.effective_length" title="Link to this definition"></a></dt>
+<dd><p><code class="xref py py-attr docutils literal notranslate"><span class="pre">length</span></code> less the two soft ends.</p>
+<p>A Collins slab of the body (a copy with a shorter <code class="xref py py-attr docutils literal notranslate"><span class="pre">length</span></code>) has
+its effective length cut in proportion.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Metres.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>None</strong> – </p>
+</dd>
+<dt class="field-even">Type<span class="colon">:</span></dt>
+<dd class="field-even"><p>The hard-edge equivalent length</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="id4">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parts</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#id4" title="Link to this definition"></a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">{name:</span> <span class="pre">{'windings',</span> <span class="pre">'angles',</span> <span class="pre">'strength',</span> <span class="pre">'calibration'}}</span></code>.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">.sea</span></code> file writes the stored parts straight back as <code class="docutils literal notranslate"><span class="pre">Metadata</span></code>;
+they are checked into plain dicts the first time they are read.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Plain dicts of lists, checked (see <code class="xref py py-meth docutils literal notranslate"><span class="pre">_checked_part()</span></code>).</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>None</strong> – </p>
+</dd>
+<dt class="field-even">Type<span class="colon">:</span></dt>
+<dd class="field-even"><p>The body’s named parts</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="id5">
+<span class="sig-name descname"><span class="pre">phase_shift</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dimensions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scaled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pySEA/rayTEM/elements.html#Multipole.phase_shift"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id5" title="Link to this definition"></a></dt>
+<dd><p>The body’s wave screen: <span class="math notranslate nohighlight">\(\chi = -k\,\mathrm{Re}\sum_n C_n w^n/n!\)</span>, at its middle.</p>
+<p>The dipole is the linear tilt, the quadrupole the saddle of the
+equivalent rotated <a class="reference internal" href="#pySEA.rayTEM.elements.Quadrapole" title="pySEA.rayTEM.elements.Quadrapole"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quadrapole</span></code></a> (its thick focal powers), and
+the sextupole and up are <a class="reference internal" href="#pySEA.rayTEM.elements.Multipole.aberrations" title="pySEA.rayTEM.elements.Multipole.aberrations"><code class="xref py py-attr docutils literal notranslate"><span class="pre">aberrations</span></code></a>, through
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">aberrations.Aberrations.phase_at()</span></code>, the function the ray kick is
+the gradient of.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dimensions</strong> (<em>Dimensions</em><em> or </em><em>tuple</em>) – Transverse grid.</p></li>
+<li><p><strong>wavelength</strong> (<em>float</em>) – Metres.</p></li>
+<li><p><strong>scaled</strong> (<em>bool</em><em>, </em><em>optional</em>) – The scaled-frame contract, by default False.</p></li>
+<li><p><strong>s</strong> (<em>float</em><em>, </em><em>optional</em>) – Scaled-frame scale, by default 1.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>As <a class="reference internal" href="#pySEA.rayTEM.elements.Quadrapole.phase_shift" title="pySEA.rayTEM.elements.Quadrapole.phase_shift"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Quadrapole.phase_shift()</span></code></a>: the fixed program, or the
+scaled <code class="docutils literal notranslate"><span class="pre">(powers,</span> <span class="pre">screen)</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list or tuple</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>NotImplementedError</strong> – On the scaled path for a rolled quadrupole, as for
+    <a class="reference internal" href="#pySEA.rayTEM.elements.Quadrapole" title="pySEA.rayTEM.elements.Quadrapole"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quadrapole</span></code></a>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pySEA.rayTEM.elements.Multipole.schema_type_codes">
+<span class="sig-name descname"><span class="pre">schema_type_codes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/elements.html#Multipole.schema_type_codes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.elements.Multipole.schema_type_codes" title="Link to this definition"></a></dt>
+<dd><p>The schema type letter this body’s name may carry (rayTEM <code class="docutils literal notranslate"><span class="pre">schema</span></code>).</p>
+<p>A body of one kind keeps that kind’s letter (Eric, 2026-12-17: “keep
+its own letter”): dipole windings only <code class="docutils literal notranslate"><span class="pre">D</span></code>, quadrupole only <code class="docutils literal notranslate"><span class="pre">Q</span></code>,
+sextupole only <code class="docutils literal notranslate"><span class="pre">S</span></code>. A body of several kinds, of octupole windings or
+higher, or of none yet, is <code class="docutils literal notranslate"><span class="pre">M</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>One code.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple of str</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>None</strong> – </p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Multipole</span><span class="p">(</span><span class="n">parts</span><span class="o">=</span><span class="p">{</span><span class="s1">'a'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'windings'</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="s1">'angles'</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">90</span><span class="p">]}})</span><span class="o">.</span><span class="n">schema_type_codes</span><span class="p">()</span>
+<span class="go">('D',)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="id6">
+<span class="sig-name descname"><span class="pre">set_part</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strength</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><span class="pre">None</span></a></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/elements.html#Multipole.set_part"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id6" title="Link to this definition"></a></dt>
+<dd><p>Set one part’s winding strengths, by the part’s name.</p>
+<p>This is how a part is driven on its own (EQ4 to stigmate) while the
+body still propagates as one: the strengths go into the shared field
+and the derived <a class="reference internal" href="#pySEA.rayTEM.elements.Multipole.aberrations" title="pySEA.rayTEM.elements.Multipole.aberrations"><code class="xref py py-attr docutils literal notranslate"><span class="pre">aberrations</span></code></a> are refreshed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – A key of <a class="reference internal" href="#id4" title="pySEA.rayTEM.elements.Multipole.parts"><code class="xref py py-attr docutils literal notranslate"><span class="pre">parts</span></code></a>.</p></li>
+<li><p><strong>strength</strong> (<em>Sequence</em><em> of </em><em>float</em>) – One value per winding of that part, uncalibrated.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None">None</a></p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>KeyError</strong> – If the part does not exist.</p></li>
+<li><p><strong>ValueError</strong> – If the count does not match the part’s windings.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pySEA.rayTEM.elements.Multipole.transfer_block">
+<span class="sig-name descname"><span class="pre">transfer_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'x'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'y'</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'x'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/elements.html#Multipole.transfer_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.elements.Multipole.transfer_block" title="Link to this definition"></a></dt>
+<dd><p>Per-axis 2x2 block to depth <code class="docutils literal notranslate"><span class="pre">dz</span></code>, for a body whose quad is not rolled.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dz</strong> (<em>float</em><em>, </em><em>optional</em>) – Metres into the body; None is the whole body.</p></li>
+<li><p><strong>axis</strong> (<em>{'x'</em><em>, </em><em>'y'}</em><em>, </em><em>optional</em>) – Transverse axis, by default ‘x’.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The 2x2 block.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xp.ndarray</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>NotImplementedError</strong> – If the summed quadrupole is rolled (it couples x and y), as for a
+    rotated <a class="reference internal" href="#pySEA.rayTEM.elements.Quadrapole" title="pySEA.rayTEM.elements.Quadrapole"><code class="xref py py-class docutils literal notranslate"><span class="pre">Quadrapole</span></code></a>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="id7">
+<span class="sig-name descname"><span class="pre">transfer_matrix</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/elements.html#Multipole.transfer_matrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id7" title="Link to this definition"></a></dt>
+<dd><p>The body’s linear part: the summed quadrupole, and the summed dipole as an affine term.</p>
+<p>Like <a class="reference internal" href="#pySEA.rayTEM.elements.Dipole" title="pySEA.rayTEM.elements.Dipole"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dipole</span></code></a>, the constant steering cannot ride in the matrix,
+so it is stored on <code class="docutils literal notranslate"><span class="pre">shift_*</span></code>/<code class="docutils literal notranslate"><span class="pre">tilt_*</span></code> for
+<a class="reference internal" href="#pySEA.rayTEM.elements.Element.propagate_ray" title="pySEA.rayTEM.elements.Element.propagate_ray"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Element.propagate_ray()</span></code></a> and <a class="reference internal" href="#pySEA.rayTEM.elements.Element.affine_matrix" title="pySEA.rayTEM.elements.Element.affine_matrix"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Element.affine_matrix()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The len(convention) x len(convention) matrix.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>xp.ndarray</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>NotImplementedError</strong> – From <code class="xref py py-meth docutils literal notranslate"><span class="pre">_linear_matrix()</span></code>, for a sliced soft-ended body.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="pySEA.rayTEM.elements.Prism">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pySEA.rayTEM.elements.</span></span><span class="sig-name descname"><span class="pre">Prism</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">length</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">45.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">g</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strength</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calibration</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pySEA/rayTEM/elements.html#Prism"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.elements.Prism" title="Link to this definition"></a></dt>
@@ -2821,7 +3268,7 @@ quadrupole a length changed which axis converged.</p>
 </dl>
 </div>
 <p class="rubric">Notes</p>
-<p>Brown 1983 <a class="footnote-reference brackets" href="#id3" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>, p. 46. The defocusing axis previously reused cos/sin,
+<p>Brown 1983 <a class="footnote-reference brackets" href="#id9" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>, p. 46. The defocusing axis previously reused cos/sin,
 giving det = cos(2|KL|) - 0.75 over a 30 mm body, so a quarter of
 the phase-space area vanished and the block’s halves did not compose.</p>
 <p>A <strong>rotated</strong> quadrupole (the literature’s “skew quadrupole”) is
@@ -2834,8 +3281,8 @@ curvature) remain undefined for <code class="docutils literal notranslate"><span
 a coupled plane has no independent per-axis description.</p>
 <p class="rubric">References</p>
 <aside class="footnote-list brackets">
-<aside class="footnote brackets" id="id3" role="doc-footnote">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">1</a><span class="fn-bracket">]</span></span>
+<aside class="footnote brackets" id="id9" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">1</a><span class="fn-bracket">]</span></span>
 <p>K. L. Brown, “A First- and Second-Order Matrix Theory for the
 Design of Beam Transport Systems and Charged Particle Spectrometers”,
 SLAC-75 (1983), p. 46.</p>
@@ -2999,8 +3446,8 @@ writable, so correct code is unaffected.</p>
 </pre></div>
 </div>
 <dl class="py method">
-<dt class="sig sig-object py" id="id4">
-<span class="sig-name descname"><span class="pre">from_hdf5_group</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">group</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pySEA/rayTEM/elements.html#SealedAttributes.from_hdf5_group"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id4" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id10">
+<span class="sig-name descname"><span class="pre">from_hdf5_group</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">group</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pySEA/rayTEM/elements.html#SealedAttributes.from_hdf5_group"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id10" title="Link to this definition"></a></dt>
 <dd><p>Read this element from an HDF5 group, with the attribute guard lifted.</p>
 <p>Extends :meth:seashells.SEASerializable.from_hdf5_group only to
 suspend :meth:__setattr__’s check while the loader writes. A stored
@@ -3355,6 +3802,48 @@ representation.</p>
 <span class="sig-prename descclassname"><span class="pre">pySEA.rayTEM.elements.</span></span><span class="sig-name descname"><span class="pre">fix_ray_dims</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rays</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">columnNames</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pySEA/rayTEM/elements.html#fix_ray_dims"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.elements.fix_ray_dims" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="pySEA.rayTEM.elements.multipole_field">
+<span class="sig-prename descclassname"><span class="pre">pySEA.rayTEM.elements.</span></span><span class="sig-name descname"><span class="pre">multipole_field</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coefficients</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">profile</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">(1.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0)</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/elements.html#multipole_field"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.elements.multipole_field" title="Link to this definition"></a></dt>
+<dd><p>Normalized field (b_x, b_y, b_s) of a straight multipole, with soft-end fringe fields.</p>
+<p>The same field as sea-prism’s <code class="docutils literal notranslate"><span class="pre">physics.fields.multipole_fringe</span></code> (its
+own derivation; rayTEM may not import sea-prism): with <span class="math notranslate nohighlight">\(w = x+iy\)</span>
+and strengths <span class="math notranslate nohighlight">\(C_n(s) = C_n f(s)\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[ \begin{align}\begin{aligned}b_y + i b_x = \sum_n \frac{C_n w^{n-1}}{(n-1)!}
+  + A_n\big((n+1)|w|^2 w^{n-1} \mp w^{n+1}\big),\qquad
+A_n = -\frac{C_n f''}{4(n+1)\,n!}\\b_s = \operatorname{Im}\sum_n \frac{C_n f' w^n}{n!} + A_n'|w|^2 w^n\end{aligned}\end{align} \]</div>
+<p>(<code class="docutils literal notranslate"><span class="pre">-</span></code> for <span class="math notranslate nohighlight">\(b_y\)</span>, <code class="docutils literal notranslate"><span class="pre">+</span></code> for <span class="math notranslate nohighlight">\(b_x\)</span>). With f = 1 and its
+derivatives 0 this is the hard-edge multipole. The terms in f’’ and f’’’
+are the Lee-Whiting/Forest fringe fields that Maxwell’s equations require of a
+field that varies along z; they are exact to the order sea-prism keeps.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>xp.ndarray</em>) – Transverse positions (metres), any matching shape.</p></li>
+<li><p><strong>y</strong> (<em>xp.ndarray</em>) – Transverse positions (metres), any matching shape.</p></li>
+<li><p><strong>coefficients</strong> (<em>dict</em>) – <code class="docutils literal notranslate"><span class="pre">{n:</span> <span class="pre">C_n}</span></code> complex normalized strengths <code class="docutils literal notranslate"><span class="pre">K_n</span> <span class="pre">+</span> <span class="pre">i</span> <span class="pre">J_n</span></code> (1/m^n).</p></li>
+<li><p><strong>profile</strong> (<em>Sequence</em><em> of </em><em>float</em>) – (f, f’, f’’, f’’’) at this z, by default the hard-edge body.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>(b_x, b_y, b_s) in 1/m.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple of xp.ndarray</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>None</strong> – </p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bx</span><span class="p">,</span> <span class="n">by</span><span class="p">,</span> <span class="n">bs</span> <span class="o">=</span> <span class="n">multipole_field</span><span class="p">(</span><span class="mf">1e-3</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="p">{</span><span class="mi">2</span><span class="p">:</span> <span class="mf">2.0</span><span class="p">})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">by</span><span class="p">),</span> <span class="mi">6</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">bx</span><span class="p">),</span> <span class="mi">6</span><span class="p">)</span>
+<span class="go">(0.002, 0.0)</span>
+</pre></div>
+</div>
+</dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="pySEA.rayTEM.elements.suspended_aberrations">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pySEA.rayTEM.elements.</span></span><span class="sig-name descname"><span class="pre">suspended_aberrations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">elements</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#pySEA.rayTEM.elements.Element" title="pySEA.rayTEM.elements.Element"><span class="pre">Element</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">suspend</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pySEA/rayTEM/elements.html#suspended_aberrations"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.elements.suspended_aberrations" title="Link to this definition"></a></dt>
@@ -3610,7 +4099,7 @@ default at the last element.</p></li>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The contracted transfer; keep it and rebuild it when
-<a class="reference internal" href="#id35" title="pySEA.rayTEM.collins.CollinsTransfer.is_current"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_current()</span></code></a> is False.</p>
+<a class="reference internal" href="#id41" title="pySEA.rayTEM.collins.CollinsTransfer.is_current"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_current()</span></code></a> is False.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="#pySEA.rayTEM.collins.CollinsTransfer" title="pySEA.rayTEM.collins.CollinsTransfer">collins.CollinsTransfer</a></p>
@@ -5675,8 +6164,8 @@ field dependence.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id5">
-<span class="sig-name descname"><span class="pre">deflection_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">power</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/aberrations.html#Aberrations.deflection_at"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id5" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id11">
+<span class="sig-name descname"><span class="pre">deflection_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">power</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/aberrations.html#Aberrations.deflection_at"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id11" title="Link to this definition"></a></dt>
 <dd><p>The transverse ray aberration at given coordinates, for every term.</p>
 <p>This is what geometric optics needs, and it is the <em>same</em> function the
 wave side uses: the extra angle a ray picks up is</p>
@@ -5714,7 +6203,7 @@ ray table that carries none.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="#id10" title="pySEA.rayTEM.aberrations.Aberrations.phase_at"><code class="xref py py-obj docutils literal notranslate"><span class="pre">phase_at</span></code></a></dt><dd><p>The function differentiated here.</p>
+<dt><a class="reference internal" href="#id16" title="pySEA.rayTEM.aberrations.Aberrations.phase_at"><code class="xref py py-obj docutils literal notranslate"><span class="pre">phase_at</span></code></a></dt><dd><p>The function differentiated here.</p>
 </dd>
 <dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">elements.Element.aberration_kick</span></code></dt><dd><p>The consumer on the ray path.</p>
 </dd>
@@ -5727,8 +6216,8 @@ extra sampling. The expression is regular on axis: every term carries
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id6">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_letters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coefficients</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pySEA.rayTEM.aberrations.Aberrations" title="pySEA.rayTEM.aberrations.Aberrations"><span class="pre">Aberrations</span></a></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/aberrations.html#Aberrations.from_letters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id6" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id12">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_letters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coefficients</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pySEA.rayTEM.aberrations.Aberrations" title="pySEA.rayTEM.aberrations.Aberrations"><span class="pre">Aberrations</span></a></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/aberrations.html#Aberrations.from_letters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id12" title="Link to this definition"></a></dt>
 <dd><p>Build from the letter notation (<code class="docutils literal notranslate"><span class="pre">C1</span></code>, <code class="docutils literal notranslate"><span class="pre">A1</span></code>, <code class="docutils literal notranslate"><span class="pre">B2</span></code>, <code class="docutils literal notranslate"><span class="pre">S3</span></code>…).</p>
 <p>The letters are a different naming of the same quantities, common in
 corrector software. They are converted on the way in so there is only
@@ -5750,7 +6239,7 @@ ever one stored convention.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="#id12" title="pySEA.rayTEM.aberrations.Aberrations.to_letters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">to_letters</span></code></a></dt><dd><p>The inverse.</p>
+<dt><a class="reference internal" href="#id18" title="pySEA.rayTEM.aberrations.Aberrations.to_letters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">to_letters</span></code></a></dt><dd><p>The inverse.</p>
 </dd>
 <dt><a class="reference internal" href="#pySEA.rayTEM.aberrations.LETTER_TO_KRIVANEK" title="pySEA.rayTEM.aberrations.LETTER_TO_KRIVANEK"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LETTER_TO_KRIVANEK</span></code></a></dt><dd><p>The mapping used.</p>
 </dd>
@@ -5759,8 +6248,8 @@ ever one stored convention.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id7">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_metadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">metadata</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pySEA.rayTEM.aberrations.Aberrations" title="pySEA.rayTEM.aberrations.Aberrations"><span class="pre">Aberrations</span></a></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/aberrations.html#Aberrations.from_metadata"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id7" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id13">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_metadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">metadata</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pySEA.rayTEM.aberrations.Aberrations" title="pySEA.rayTEM.aberrations.Aberrations"><span class="pre">Aberrations</span></a></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/aberrations.html#Aberrations.from_metadata"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id13" title="Link to this definition"></a></dt>
 <dd><p>Read coefficients as sea-eco’s readers store them.</p>
 <p>Each term’s two components sit under separate keys, <code class="docutils literal notranslate"><span class="pre">C12.ax</span></code> and
 <code class="docutils literal notranslate"><span class="pre">C12.ay</span></code> (cosine and sine in the corrector’s axes, sea-eco
@@ -5803,12 +6292,12 @@ just the aberration sub-tree can be handed in.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id8">
-<span class="sig-name descname"><span class="pre">gradient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shape</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">power</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/aberrations.html#Aberrations.gradient"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id8" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id14">
+<span class="sig-name descname"><span class="pre">gradient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shape</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">power</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/aberrations.html#Aberrations.gradient"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id14" title="Link to this definition"></a></dt>
 <dd><p><code class="docutils literal notranslate"><span class="pre">(∂χ/∂x,</span> <span class="pre">∂χ/∂y)</span></code> on a sampled grid, in radians per metre.</p>
-<p>The spatial gradient of <a class="reference internal" href="#id9" title="pySEA.rayTEM.aberrations.Aberrations.phase"><code class="xref py py-meth docutils literal notranslate"><span class="pre">phase()</span></code></a>, i.e. <span class="math notranslate nohighlight">\(k\)</span> times
-<a class="reference internal" href="#id5" title="pySEA.rayTEM.aberrations.Aberrations.deflection_at"><code class="xref py py-meth docutils literal notranslate"><span class="pre">deflection_at()</span></code></a>. Provided for code that wants the phase slope
-itself; ray propagation should use <a class="reference internal" href="#id5" title="pySEA.rayTEM.aberrations.Aberrations.deflection_at"><code class="xref py py-meth docutils literal notranslate"><span class="pre">deflection_at()</span></code></a>, which needs no
+<p>The spatial gradient of <a class="reference internal" href="#id15" title="pySEA.rayTEM.aberrations.Aberrations.phase"><code class="xref py py-meth docutils literal notranslate"><span class="pre">phase()</span></code></a>, i.e. <span class="math notranslate nohighlight">\(k\)</span> times
+<a class="reference internal" href="#id11" title="pySEA.rayTEM.aberrations.Aberrations.deflection_at"><code class="xref py py-meth docutils literal notranslate"><span class="pre">deflection_at()</span></code></a>. Provided for code that wants the phase slope
+itself; ray propagation should use <a class="reference internal" href="#id11" title="pySEA.rayTEM.aberrations.Aberrations.deflection_at"><code class="xref py py-meth docutils literal notranslate"><span class="pre">deflection_at()</span></code></a>, which needs no
 wavelength.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -5833,7 +6322,7 @@ wavelength.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="#id5" title="pySEA.rayTEM.aberrations.Aberrations.deflection_at"><code class="xref py py-obj docutils literal notranslate"><span class="pre">deflection_at</span></code></a></dt><dd><p>The wavelength-free ray form.</p>
+<dt><a class="reference internal" href="#id11" title="pySEA.rayTEM.aberrations.Aberrations.deflection_at"><code class="xref py py-obj docutils literal notranslate"><span class="pre">deflection_at</span></code></a></dt><dd><p>The wavelength-free ray form.</p>
 </dd>
 </dl>
 </div>
@@ -5891,10 +6380,10 @@ wavelength.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id9">
-<span class="sig-name descname"><span class="pre">phase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shape</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">power</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/aberrations.html#Aberrations.phase"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id9" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id15">
+<span class="sig-name descname"><span class="pre">phase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shape</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">power</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/aberrations.html#Aberrations.phase"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id15" title="Link to this definition"></a></dt>
 <dd><p>The wave aberration function <span class="math notranslate nohighlight">\(\chi\)</span> on a sampled grid.</p>
-<p>A thin wrapper over <a class="reference internal" href="#id10" title="pySEA.rayTEM.aberrations.Aberrations.phase_at"><code class="xref py py-meth docutils literal notranslate"><span class="pre">phase_at()</span></code></a> for the wave path, which works with
+<p>A thin wrapper over <a class="reference internal" href="#id16" title="pySEA.rayTEM.aberrations.Aberrations.phase_at"><code class="xref py py-meth docutils literal notranslate"><span class="pre">phase_at()</span></code></a> for the wave path, which works with
 a shape and a sampling rather than explicit coordinates.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -5921,7 +6410,7 @@ grid).</p></li>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="#id10" title="pySEA.rayTEM.aberrations.Aberrations.phase_at"><code class="xref py py-obj docutils literal notranslate"><span class="pre">phase_at</span></code></a></dt><dd><p>The underlying evaluation.</p>
+<dt><a class="reference internal" href="#id16" title="pySEA.rayTEM.aberrations.Aberrations.phase_at"><code class="xref py py-obj docutils literal notranslate"><span class="pre">phase_at</span></code></a></dt><dd><p>The underlying evaluation.</p>
 </dd>
 </dl>
 </div>
@@ -5932,8 +6421,8 @@ grid).</p></li>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id10">
-<span class="sig-name descname"><span class="pre">phase_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">power</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/aberrations.html#Aberrations.phase_at"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id10" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id16">
+<span class="sig-name descname"><span class="pre">phase_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">power</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/aberrations.html#Aberrations.phase_at"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id16" title="Link to this definition"></a></dt>
 <dd><p>The wave aberration function <span class="math notranslate nohighlight">\(\chi\)</span> at given coordinates.</p>
 <div class="math notranslate nohighlight">
 \[\chi = -k \sum_{n,m} \frac{\theta^{n+1}}{n+1}
@@ -5968,17 +6457,17 @@ ideal set.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="#id9" title="pySEA.rayTEM.aberrations.Aberrations.phase"><code class="xref py py-obj docutils literal notranslate"><span class="pre">phase</span></code></a></dt><dd><p>The same thing on a sampled grid.</p>
+<dt><a class="reference internal" href="#id15" title="pySEA.rayTEM.aberrations.Aberrations.phase"><code class="xref py py-obj docutils literal notranslate"><span class="pre">phase</span></code></a></dt><dd><p>The same thing on a sampled grid.</p>
 </dd>
-<dt><a class="reference internal" href="#id5" title="pySEA.rayTEM.aberrations.Aberrations.deflection_at"><code class="xref py py-obj docutils literal notranslate"><span class="pre">deflection_at</span></code></a></dt><dd><p>The ray-side counterpart.</p>
+<dt><a class="reference internal" href="#id11" title="pySEA.rayTEM.aberrations.Aberrations.deflection_at"><code class="xref py py-obj docutils literal notranslate"><span class="pre">deflection_at</span></code></a></dt><dd><p>The ray-side counterpart.</p>
 </dd>
 </dl>
 </div>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id11">
-<span class="sig-name descname"><span class="pre">setdefault</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">complex</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/aberrations.html#Aberrations.setdefault"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id11" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id17">
+<span class="sig-name descname"><span class="pre">setdefault</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">complex</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/aberrations.html#Aberrations.setdefault"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id17" title="Link to this definition"></a></dt>
 <dd><p>Set a coefficient only if it is not already nonzero.</p>
 <p>Used where a default must not silently overwrite a term the caller
 named — an explicitly given coefficient wins, because naming the term
@@ -6013,8 +6502,8 @@ is the more specific statement.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id12">
-<span class="sig-name descname"><span class="pre">to_letters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/aberrations.html#Aberrations.to_letters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id12" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id18">
+<span class="sig-name descname"><span class="pre">to_letters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/aberrations.html#Aberrations.to_letters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id18" title="Link to this definition"></a></dt>
 <dd><p>Express the stored set in the letter notation.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -6030,7 +6519,7 @@ is the more specific statement.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="#id6" title="pySEA.rayTEM.aberrations.Aberrations.from_letters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">from_letters</span></code></a></dt><dd><p>The inverse.</p>
+<dt><a class="reference internal" href="#id12" title="pySEA.rayTEM.aberrations.Aberrations.from_letters"><code class="xref py py-obj docutils literal notranslate"><span class="pre">from_letters</span></code></a></dt><dd><p>The inverse.</p>
 </dd>
 </dl>
 </div>
@@ -6266,8 +6755,8 @@ transform, planned in the far form:</p>
 </pre></div>
 </div>
 <dl class="py method">
-<dt class="sig sig-object py" id="id13">
-<span class="sig-name descname"><span class="pre">apply</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/waveoptics.html#CollinsPlan.apply"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id13" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id19">
+<span class="sig-name descname"><span class="pre">apply</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/waveoptics.html#CollinsPlan.apply"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id19" title="Link to this definition"></a></dt>
 <dd><p>Carry one input field through the planned step.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -8111,8 +8600,8 @@ fails when they differ anywhere else.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pySEA.rayTEM.axes.</span></span><span class="sig-name descname"><span class="pre">Axes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#pySEA.rayTEM.axes.Axis" title="pySEA.rayTEM.axes.Axis"><span class="pre">Axis</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">primary</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'corrector'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pySEA/rayTEM/axes.html#Axes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.axes.Axes" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="#pySEA.rayTEM.seashells.SEASerializable" title="pySEA.rayTEM.seashells.SEASerializable"><code class="xref py py-class docutils literal notranslate"><span class="pre">SEASerializable</span></code></a></p>
 <p>The axes a scope has stated, and transforms between any two of them.</p>
-<section id="id14">
-<h2>Extended summary<a class="headerlink" href="#id14" title="Link to this heading"></a></h2>
+<section id="id20">
+<h2>Extended summary<a class="headerlink" href="#id20" title="Link to this heading"></a></h2>
 <p>Every axis is stated relative to the <strong>primary</strong> axis, whose own matrix is
 the identity. An axis the scope has not stated is not assumed to be aligned
 with anything: a transform through it raises. A fresh <code class="docutils literal notranslate"><span class="pre">Axes</span></code> holds only
@@ -8252,8 +8741,8 @@ primary to be stated.</p>
 </pre></div>
 </div>
 <dl class="py method">
-<dt class="sig sig-object py" id="id15">
-<span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#pySEA.rayTEM.axes.Axis" title="pySEA.rayTEM.axes.Axis"><span class="pre">Axis</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><span class="pre">None</span></a></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/axes.html#Axes.add"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id15" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id21">
+<span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#pySEA.rayTEM.axes.Axis" title="pySEA.rayTEM.axes.Axis"><span class="pre">Axis</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><span class="pre">None</span></a></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/axes.html#Axes.add"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id21" title="Link to this definition"></a></dt>
 <dd><p>State another axis, relative to the primary.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -8269,8 +8758,8 @@ primary to be stated.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id16">
-<span class="sig-name descname"><span class="pre">axis_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pySEA.rayTEM.axes.Axis" title="pySEA.rayTEM.axes.Axis"><span class="pre">Axis</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><span class="pre">None</span></a></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/axes.html#Axes.axis_of"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id16" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id22">
+<span class="sig-name descname"><span class="pre">axis_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pySEA.rayTEM.axes.Axis" title="pySEA.rayTEM.axes.Axis"><span class="pre">Axis</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><span class="pre">None</span></a></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/axes.html#Axes.axis_of"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id22" title="Link to this definition"></a></dt>
 <dd><p>Return the axis a name, a component, a pair or a control path names.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -8292,8 +8781,8 @@ then a component, then a path’s last segment.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id17">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_mapping</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mapping</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pySEA.rayTEM.axes.Axes" title="pySEA.rayTEM.axes.Axes"><span class="pre">Axes</span></a></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/axes.html#Axes.from_mapping"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id17" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id23">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_mapping</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mapping</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pySEA.rayTEM.axes.Axes" title="pySEA.rayTEM.axes.Axes"><span class="pre">Axes</span></a></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/axes.html#Axes.from_mapping"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id23" title="Link to this definition"></a></dt>
 <dd><p>Build axes from plain data.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -8321,14 +8810,14 @@ then a component, then a path’s last segment.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id18">
-<span class="sig-name descname"><span class="pre">matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">from_axis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_axis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/axes.html#Axes.matrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id18" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id24">
+<span class="sig-name descname"><span class="pre">matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">from_axis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_axis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/axes.html#Axes.matrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id24" title="Link to this definition"></a></dt>
 <dd><p>Return the 2x2 matrix taking a vector in one axis to another.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>from_axis</strong> (<em>str</em><em> or </em><em>Sequence</em><em>[</em><em>str</em><em>]</em>) – Axes, named any way <a class="reference internal" href="#id16" title="pySEA.rayTEM.axes.Axes.axis_of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">axis_of()</span></code></a> takes.</p></li>
-<li><p><strong>to_axis</strong> (<em>str</em><em> or </em><em>Sequence</em><em>[</em><em>str</em><em>]</em>) – Axes, named any way <a class="reference internal" href="#id16" title="pySEA.rayTEM.axes.Axes.axis_of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">axis_of()</span></code></a> takes.</p></li>
+<li><p><strong>from_axis</strong> (<em>str</em><em> or </em><em>Sequence</em><em>[</em><em>str</em><em>]</em>) – Axes, named any way <a class="reference internal" href="#id22" title="pySEA.rayTEM.axes.Axes.axis_of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">axis_of()</span></code></a> takes.</p></li>
+<li><p><strong>to_axis</strong> (<em>str</em><em> or </em><em>Sequence</em><em>[</em><em>str</em><em>]</em>) – Axes, named any way <a class="reference internal" href="#id22" title="pySEA.rayTEM.axes.Axes.axis_of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">axis_of()</span></code></a> takes.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -8344,8 +8833,8 @@ then a component, then a path’s last segment.</p>
 </dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="id19">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">names</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#id19" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id25">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">names</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#id25" title="Link to this definition"></a></dt>
 <dd><p>Return the axes’ names, in the order they were stated.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -8361,8 +8850,8 @@ then a component, then a path’s last segment.</p>
 </dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="id20">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">primary_axis</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#pySEA.rayTEM.axes.Axis" title="pySEA.rayTEM.axes.Axis"><span class="pre">Axis</span></a></span><a class="headerlink" href="#id20" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id26">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">primary_axis</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#pySEA.rayTEM.axes.Axis" title="pySEA.rayTEM.axes.Axis"><span class="pre">Axis</span></a></span><a class="headerlink" href="#id26" title="Link to this definition"></a></dt>
 <dd><p>Return the primary axis.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -8378,8 +8867,8 @@ then a component, then a path’s last segment.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id21">
-<span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><span class="pre">None</span></a></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/axes.html#Axes.remove"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id21" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id27">
+<span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><span class="pre">None</span></a></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/axes.html#Axes.remove"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id27" title="Link to this definition"></a></dt>
 <dd><p>Withdraw a stated axis.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -8398,8 +8887,8 @@ then a component, then a path’s last segment.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id22">
-<span class="sig-name descname"><span class="pre">rotation_between</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">from_axis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_axis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/axes.html#Axes.rotation_between"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id22" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id28">
+<span class="sig-name descname"><span class="pre">rotation_between</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">from_axis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_axis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/axes.html#Axes.rotation_between"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id28" title="Link to this definition"></a></dt>
 <dd><p>Return where one axis’s first component points, seen in another.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -8426,15 +8915,15 @@ then a component, then a path’s last segment.</p>
 <dd></dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id23">
-<span class="sig-name descname"><span class="pre">set_primary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><span class="pre">None</span></a></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/axes.html#Axes.set_primary"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id23" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id29">
+<span class="sig-name descname"><span class="pre">set_primary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><span class="pre">None</span></a></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/axes.html#Axes.set_primary"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id29" title="Link to this definition"></a></dt>
 <dd><p>Make another stated axis the primary, without moving any axis.</p>
 <p>Every matrix is re-expressed relative to the new primary
 (<code class="docutils literal notranslate"><span class="pre">M_i</span> <span class="pre">&lt;-</span> <span class="pre">M_new^-1</span> <span class="pre">&#64;</span> <span class="pre">M_i</span></code>), so every transform between two axes is
 unchanged.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>name</strong> (<em>str</em>) – The new primary axis, named any way <a class="reference internal" href="#id16" title="pySEA.rayTEM.axes.Axes.axis_of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">axis_of()</span></code></a> takes.</p>
+<dd class="field-odd"><p><strong>name</strong> (<em>str</em>) – The new primary axis, named any way <a class="reference internal" href="#id22" title="pySEA.rayTEM.axes.Axes.axis_of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">axis_of()</span></code></a> takes.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None">None</a></p>
@@ -8446,13 +8935,13 @@ unchanged.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id24">
-<span class="sig-name descname"><span class="pre">to_mapping</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/axes.html#Axes.to_mapping"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id24" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id30">
+<span class="sig-name descname"><span class="pre">to_mapping</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/axes.html#Axes.to_mapping"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id30" title="Link to this definition"></a></dt>
 <dd><p>Return the axes as plain, JSON-safe data.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">{&quot;primary&quot;:</span> <span class="pre">name,</span> <span class="pre">&quot;axes&quot;:</span> <span class="pre">[{&quot;name&quot;,</span> <span class="pre">&quot;components&quot;,</span> <span class="pre">&quot;matrix&quot;,</span>
-<span class="pre">&quot;description&quot;},</span> <span class="pre">...]}</span></code>, the form <a class="reference internal" href="#id17" title="pySEA.rayTEM.axes.Axes.from_mapping"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_mapping()</span></code></a> reads.</p>
+<span class="pre">&quot;description&quot;},</span> <span class="pre">...]}</span></code>, the form <a class="reference internal" href="#id23" title="pySEA.rayTEM.axes.Axes.from_mapping"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_mapping()</span></code></a> reads.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>dict</p>
@@ -8464,7 +8953,7 @@ unchanged.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="#id17" title="pySEA.rayTEM.axes.Axes.from_mapping"><code class="xref py py-obj docutils literal notranslate"><span class="pre">from_mapping</span></code></a></dt><dd><p>The reverse.</p>
+<dt><a class="reference internal" href="#id23" title="pySEA.rayTEM.axes.Axes.from_mapping"><code class="xref py py-obj docutils literal notranslate"><span class="pre">from_mapping</span></code></a></dt><dd><p>The reverse.</p>
 </dd>
 </dl>
 </div>
@@ -8474,15 +8963,15 @@ A <code class="docutils literal notranslate"><span class="pre">.sea</span></code
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id25">
-<span class="sig-name descname"><span class="pre">transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">from_axis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_axis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/axes.html#Axes.transform"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id25" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id31">
+<span class="sig-name descname"><span class="pre">transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">from_axis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to_axis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/axes.html#Axes.transform"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id31" title="Link to this definition"></a></dt>
 <dd><p>Return a vector given in one axis, in another.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>vector</strong> (<em>ArrayLike</em>) – Two components, or a stack of shape <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">2)</span></code>.</p></li>
-<li><p><strong>from_axis</strong> (<em>str</em><em> or </em><em>Sequence</em><em>[</em><em>str</em><em>]</em>) – Axes, named any way <a class="reference internal" href="#id16" title="pySEA.rayTEM.axes.Axes.axis_of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">axis_of()</span></code></a> takes.</p></li>
-<li><p><strong>to_axis</strong> (<em>str</em><em> or </em><em>Sequence</em><em>[</em><em>str</em><em>]</em>) – Axes, named any way <a class="reference internal" href="#id16" title="pySEA.rayTEM.axes.Axes.axis_of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">axis_of()</span></code></a> takes.</p></li>
+<li><p><strong>from_axis</strong> (<em>str</em><em> or </em><em>Sequence</em><em>[</em><em>str</em><em>]</em>) – Axes, named any way <a class="reference internal" href="#id22" title="pySEA.rayTEM.axes.Axes.axis_of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">axis_of()</span></code></a> takes.</p></li>
+<li><p><strong>to_axis</strong> (<em>str</em><em> or </em><em>Sequence</em><em>[</em><em>str</em><em>]</em>) – Axes, named any way <a class="reference internal" href="#id22" title="pySEA.rayTEM.axes.Axes.axis_of"><code class="xref py py-meth docutils literal notranslate"><span class="pre">axis_of()</span></code></a> takes.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -8508,11 +8997,11 @@ A <code class="docutils literal notranslate"><span class="pre">.sea</span></code
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pySEA.rayTEM.axes.</span></span><span class="sig-name descname"><span class="pre">Axis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">components</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">('x',</span> <span class="pre">'y')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">matrix</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rotation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flipped</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pySEA/rayTEM/axes.html#Axis"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.axes.Axis" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="#pySEA.rayTEM.seashells.SEASerializable" title="pySEA.rayTEM.seashells.SEASerializable"><code class="xref py py-class docutils literal notranslate"><span class="pre">SEASerializable</span></code></a></p>
 <p>One named two-dimensional frame, stated relative to the primary axis.</p>
-<section id="id26">
-<h2>Extended summary<a class="headerlink" href="#id26" title="Link to this heading"></a></h2>
+<section id="id32">
+<h2>Extended summary<a class="headerlink" href="#id32" title="Link to this heading"></a></h2>
 <p>The matrix is the statement: it takes a vector given in this axis’s two
 components to the primary axis’s, <code class="docutils literal notranslate"><span class="pre">v_primary</span> <span class="pre">=</span> <span class="pre">matrix</span> <span class="pre">&#64;</span> <span class="pre">v_axis</span></code>. Its
-<a class="reference internal" href="#id31" title="pySEA.rayTEM.axes.Axis.rotation"><code class="xref py py-attr docutils literal notranslate"><span class="pre">rotation</span></code></a> and <a class="reference internal" href="#id28" title="pySEA.rayTEM.axes.Axis.flipped"><code class="xref py py-attr docutils literal notranslate"><span class="pre">flipped</span></code></a> are read from it, so two axes compare
+<a class="reference internal" href="#id37" title="pySEA.rayTEM.axes.Axis.rotation"><code class="xref py py-attr docutils literal notranslate"><span class="pre">rotation</span></code></a> and <a class="reference internal" href="#id34" title="pySEA.rayTEM.axes.Axis.flipped"><code class="xref py py-attr docutils literal notranslate"><span class="pre">flipped</span></code></a> are read from it, so two axes compare
 at a glance. Build one from a rotation and a flip (a rotated, possibly
 mirrored, orthonormal frame) or from any invertible 2x2 (a frame with a
 <code class="docutils literal notranslate"><span class="pre">-1</span></code> scale, or a skewed one).</p>
@@ -8663,8 +9152,8 @@ primary axis, <code class="docutils literal notranslate"><span class="pre">atan2
 </pre></div>
 </div>
 <dl class="py property">
-<dt class="sig sig-object py" id="id27">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">components</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#id27" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id33">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">components</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#id33" title="Link to this definition"></a></dt>
 <dd><p>Return the two component names.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -8680,8 +9169,8 @@ primary axis, <code class="docutils literal notranslate"><span class="pre">atan2
 </dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="id28">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">flipped</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#id28" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id34">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">flipped</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#id34" title="Link to this definition"></a></dt>
 <dd><p>Return whether this axis has the other handedness from the primary.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -8697,8 +9186,8 @@ primary axis, <code class="docutils literal notranslate"><span class="pre">atan2
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id29">
-<span class="sig-name descname"><span class="pre">from_primary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/axes.html#Axis.from_primary"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id29" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id35">
+<span class="sig-name descname"><span class="pre">from_primary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/axes.html#Axis.from_primary"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id35" title="Link to this definition"></a></dt>
 <dd><p>Return a vector given in the primary axis, in this axis.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -8717,8 +9206,8 @@ primary axis, <code class="docutils literal notranslate"><span class="pre">atan2
 </dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="id30">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">matrix</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#id30" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id36">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">matrix</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#id36" title="Link to this definition"></a></dt>
 <dd><p>Return a copy of the 2x2 matrix to the primary axis.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -8734,8 +9223,8 @@ primary axis, <code class="docutils literal notranslate"><span class="pre">atan2
 </dd></dl>
 
 <dl class="py property">
-<dt class="sig sig-object py" id="id31">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rotation</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#id31" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id37">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rotation</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#id37" title="Link to this definition"></a></dt>
 <dd><p>Return where this axis’s first component points in the primary axis.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -8757,8 +9246,8 @@ first component.</p>
 <dd></dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id32">
-<span class="sig-name descname"><span class="pre">to_primary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/axes.html#Axis.to_primary"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id32" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id38">
+<span class="sig-name descname"><span class="pre">to_primary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vector</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ArrayLike</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/axes.html#Axis.to_primary"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id38" title="Link to this definition"></a></dt>
 <dd><p>Return a vector given in this axis, in the primary axis.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -8852,7 +9341,7 @@ screen, or an aberrated one off the column’s axis, is refused.</p>
 last built, keyed by the input grid, so applying the transfer to many
 waves on one grid (an emulator’s frames) recomputes no kernel.
 Contracting itself costs a product of small matrices: rebuild the
-transfer whenever <a class="reference internal" href="#id35" title="pySEA.rayTEM.collins.CollinsTransfer.is_current"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_current()</span></code></a> says an element changed.</p>
+transfer whenever <a class="reference internal" href="#id41" title="pySEA.rayTEM.collins.CollinsTransfer.is_current"><code class="xref py py-meth docutils literal notranslate"><span class="pre">is_current()</span></code></a> says an element changed.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>elements</strong> (<em>Sequence</em><em>[</em><a class="reference internal" href="#pySEA.rayTEM.elements.Element" title="pySEA.rayTEM.elements.Element"><em>Element</em></a><em>]</em>) – The elements, in beam order. A <a class="reference internal" href="#pySEA.rayTEM.elements.Source" title="pySEA.rayTEM.elements.Source"><code class="xref py py-class docutils literal notranslate"><span class="pre">Source</span></code></a>
@@ -8934,8 +9423,8 @@ on <code class="docutils literal notranslate"><span class="pre">(x,</span> <span
 </pre></div>
 </div>
 <dl class="py method">
-<dt class="sig sig-object py" id="id33">
-<span class="sig-name descname"><span class="pre">affine_map</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/collins.html#CollinsTransfer.affine_map"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id33" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id39">
+<span class="sig-name descname"><span class="pre">affine_map</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/collins.html#CollinsTransfer.affine_map"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id39" title="Link to this definition"></a></dt>
 <dd><p>Return the whole transfer’s ray map on <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">xt,</span> <span class="pre">y,</span> <span class="pre">yt,</span> <span class="pre">1)</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -8949,8 +9438,8 @@ walked element contributes its paraxial map, not its aberration).</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id34">
-<span class="sig-name descname"><span class="pre">apply</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/collins.html#CollinsTransfer.apply"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id34" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id40">
+<span class="sig-name descname"><span class="pre">apply</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/collins.html#CollinsTransfer.apply"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id40" title="Link to this definition"></a></dt>
 <dd><p>Carry a wave through the transfer.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -8977,8 +9466,8 @@ resampling.</p></li>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="id35">
-<span class="sig-name descname"><span class="pre">is_current</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/collins.html#CollinsTransfer.is_current"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id35" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py" id="id41">
+<span class="sig-name descname"><span class="pre">is_current</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/collins.html#CollinsTransfer.is_current"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#id41" title="Link to this definition"></a></dt>
 <dd><p>Say whether every element still has the settings it was contracted with.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
