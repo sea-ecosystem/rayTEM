@@ -61,7 +61,7 @@ def _stack_wavefields(planes, name="wavefield", markers=None):
 								 markers=markers)
 
 
-def _stack_scaled_wavefields(planes, name="scaled wave", markers=None):
+def _stack_scaled_wavefields(planes, name="scaled wave", markers=None, mode=None):
 	"""Stack per-plane scaled wavefields into one ``SignalSet`` with frame companions.
 
 	Reads each scaled plane (reduced field U plus its ``s``/``R``/``τ``/``z``
@@ -79,6 +79,9 @@ def _stack_scaled_wavefields(planes, name="scaled wave", markers=None):
 		Name for the SignalSet, by default ``"scaled wave"``.
 	markers : Sequence[Mapping] or None, optional
 		The column's markers, stored on U as overlays bound to ``plane_z``.
+	mode : {"scaled", "hybrid"} or None, optional
+		The propagation that produced the planes, recorded on U as
+		``propagation_mode``.
 
 	Returns
 	-------
@@ -99,7 +102,7 @@ def _stack_scaled_wavefields(planes, name="scaled wave", markers=None):
 		tags.append(scaled_frame_tag(p))
 	return make_scaled_wave_signalset(xp.asarray(datas), dxi, deta, wavelength,
 									  s=ss, R=Rs, tau=taus, z=zs, tags=tags, name=name,
-									  markers=markers)
+									  markers=markers, mode=mode)
 
 
 def _as_rays(rays:Rays|ArrayLike, I:ArrayLike|None, R:ArrayLike|None) -> Rays:
@@ -1515,6 +1518,7 @@ class Microscope(SealedAttributes, SEASerializable):
 		self.mu = None ; self.covariance_matrix = None	# beam-envelope mode results
 		self.wave = None								# wave-optics mode result (complex wavefield Signal)
 		self.wave_scaled = None							# scaled-Fresnel mode result (SignalSet: U + s/R/tau)
+		self.wave_physical = None						# the scaled result on the physical detector grid (Signal z, y, x in metres; an analysis of wave_scaled)
 		self.wave_collins = None		# Collins-mode result: the wavefield at the run's end
 		self.crossovers = None							# focal planes the hybrid wave run's own frame crossed: the conjugate family its seed belongs to (diffraction/back-focal for the usual flat seed)
 		self.image_planes = None						# {'x': ndarray, 'y': ndarray} -- the image family, logged by the hybrid run even though the frame never crosses it
@@ -2111,7 +2115,7 @@ class Microscope(SealedAttributes, SEASerializable):
     # region: SEASerializable integration
 
 	def _get_tree_html(self, recursive_level: List[str] = 0,
-					   exclude_keys: List[str] = ['rays', 'labels', 'I', 'R', 'mu', 'covariance_matrix', 'wave', 'wave_scaled'],
+					   exclude_keys: List[str] = ['rays', 'labels', 'I', 'R', 'mu', 'covariance_matrix', 'wave', 'wave_scaled', 'wave_physical'],
                        exclude_hidden: bool = True,
                        exclude_properties:bool = False,
                        promote_itterable_keys: List[str] = ['sections']
@@ -3468,17 +3472,114 @@ class Microscope(SealedAttributes, SEASerializable):
 			self.crossovers = [read_scaled_wavefield(p)[7] for p in planes
 							   if (_scaled_plane_tag(p) or "").startswith("crossover")]
 			self._log_conjugate_planes()
-		# The scaled stack carries the column's markers plus what this run
-		# found: its crossovers and, for a hybrid run, the image planes it logged.
-		markers = self._display_markers()
-		markers += [{"kind": "crossover", "label": "crossover", "z": float(zc)}
-					for zc in (self.crossovers or ()) if mode == 'hybrid']
-		if mode == 'hybrid' and self.image_planes:
-			markers += [{"kind": "image", "label": "image", "z": float(zi)}
-						for zi in self.image_planes.get('x', ())]
 		self.wave_scaled = _stack_scaled_wavefields(planes, name=(self.name or 'microscope') + ' scaled wave',
-													markers=markers)
+													markers=self._scaled_wave_markers(mode), mode=mode)
+		# The physical wave is an analysis of the scaled result, applied by
+		# default so it sits in the result's Analysis (Eric, 2026-12-17).
+		self.wave_physical = None
+		if self.wave_scaled is not None and self.physical_detector is not None:
+			self.wave_physical = self.physical_wave()
 		return self.wave_scaled
+
+	def _scaled_wave_markers(self, mode:Literal['scaled','hybrid']) -> list:
+		"""The marks a scaled run's result carries: the column's, and what the run found.
+
+		Parameters
+		----------
+		mode : {'scaled', 'hybrid'}
+			The run. A hybrid run adds its crossovers and the image planes it
+			logged.
+
+		Returns
+		-------
+		list of dict
+			Marker requests as :func:`seashells.make_wavefield_signal` takes them.
+
+		Raises
+		------
+		None
+		"""
+		markers = self._display_markers()
+		if mode == 'hybrid':
+			markers += [{"kind": "crossover", "label": "crossover", "z": float(zc)}
+						for zc in (self.crossovers or ())]
+			if self.image_planes:
+				markers += [{"kind": "image", "label": "image", "z": float(zi)}
+							for zi in self.image_planes.get('x', ())]
+		return markers
+
+	#: The virtual detector :meth:`propagate_wave` puts a scaled or hybrid
+	#: result on by default (``{"pixels": ..., "pixel_size": ...}``, metres);
+	#: ``None`` skips that analysis. A class attribute, so it is configuration
+	#: and never part of a saved column; set it on an instance to change it.
+	physical_detector = {"pixels": 256, "pixel_size": 2e-6}
+
+	def physical_wave(self, pixels:int|Sequence[int]|None=None, pixel_size:float|None=None,
+					  record:bool=True):
+		r"""The stored scaled wave on a fixed physical detector grid, as a recorded analysis.
+
+		Runs :data:`seashells.physical_wave_node` on :attr:`wave_scaled`: every
+		logged plane reconstructed in metres and resampled onto one virtual
+		detector of ``pixels`` pixels of ``pixel_size`` (see
+		:func:`seashells.scaled_wave_physical`). The call is recorded in the
+		scaled result's Analysis like any node call, so the physical wave
+		travels with the scaled one. :meth:`propagate_wave` calls this once
+		with :attr:`physical_detector` and stores the result on
+		:attr:`wave_physical`; call it again for another grid.
+
+		Parameters
+		----------
+		pixels : int or Sequence[int] or None, optional
+			Detector pixels per side, or ``(ny, nx)``; by default
+			:attr:`physical_detector`'s.
+		pixel_size : float or None, optional
+			Detector pixel size (metres); by default :attr:`physical_detector`'s.
+		record : bool, optional
+			``True`` (default) runs the node, so the call is recorded in the
+			scaled result's Analysis. ``False`` returns the same Signal
+			without recording it: it then has its own, empty Analysis, and
+			saving it does not carry the scaled wave (nor saving the scaled
+			wave it). A live viewer that ships each result on its own uses
+			this.
+
+		Returns
+		-------
+		Signal or None
+			The complex physical wavefield ``(z, y, x)`` in metres; ``None``
+			when sea_eco is absent.
+
+		Raises
+		------
+		RuntimeError
+			If no scaled or hybrid result is stored (run
+			``propagate_wave(mode='hybrid')`` first).
+		ValueError
+			If the grid is not a positive pixel count and pixel size.
+
+		Related
+		-------
+		wavefield_at : One plane, on its native grid or a prescribed one.
+		seashells.scaled_wave_physical : The reconstruction itself.
+
+		Examples
+		--------
+		>>> mic.propagate_wave(mode='hybrid')        # doctest: +SKIP
+		>>> mic.physical_wave(pixels=512, pixel_size=1e-6)  # doctest: +SKIP
+		"""
+		from .seashells import physical_wave_node, scaled_wave_physical, DEFAULT_PHYSICAL_DETECTOR
+		if self.wave_scaled is None:
+			raise RuntimeError("No scaled wave is stored: run propagate_wave(mode='hybrid') "
+							   "or mode='scaled' first.")
+		if physical_wave_node is None:
+			return None
+		detector = self.physical_detector or DEFAULT_PHYSICAL_DETECTOR
+		mode = self.wave_scaled["U"].metadata.get("propagation_mode", None)
+		keywords = dict(pixels=detector["pixels"] if pixels is None else pixels,
+						pixel_size=detector["pixel_size"] if pixel_size is None else pixel_size,
+						markers=self._scaled_wave_markers(mode or 'scaled'))
+		if not record:
+			return scaled_wave_physical(self.wave_scaled, **keywords)
+		return physical_wave_node.execute(self.wave_scaled, **keywords)
 
 	def _log_conjugate_planes(self):
 		r"""Log the conjugate family the wave's own frame does **not** cross.
@@ -4321,7 +4422,7 @@ class Microscope(SealedAttributes, SEASerializable):
 	#: REPLACE those rather than add to them -- breaking nested Signals and
 	#: risking recursion through ``_parent``.
 	_JSON_EXCLUDE_RESULTS = ("rays", "I", "R", "mu", "covariance_matrix", "wave",
-					 "wave_scaled", "_planes", "_wave_planes",
+					 "wave_scaled", "wave_physical", "_planes", "_wave_planes",
 					 "_wave_scaled_planes", "crossovers", "image_planes",
 					 "diffraction_planes")
 

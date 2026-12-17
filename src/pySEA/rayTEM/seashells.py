@@ -907,7 +907,7 @@ def scaled_frame_tag(signal):
 
 
 def make_scaled_wave_signalset(U, dxi, deta, wavelength, s, R, tau, z, tags=None,
-							   name="scaled wave", markers=None):
+							   name="scaled wave", markers=None, mode=None):
 	"""Wrap a stack of reduced fields and their frame state as a sea_eco ``SignalSet``.
 
 	Assembles the stacked result of a scaled-Fresnel run: the reduced field
@@ -958,6 +958,10 @@ def make_scaled_wave_signalset(U, dxi, deta, wavelength, s, R, tau, z, tags=None
 		The column's ``{"kind", "label", "z"}`` lines and ``{"kind", "label",
 		"z0", "z1"}`` spans (metres), stored on U as PLOT-8 overlays bound to
 		``plane_z``. By default ``None``.
+	mode : {"scaled", "hybrid"} or None, optional
+		The propagation that produced the set, stored on U's metadata as
+		``propagation_mode`` so a reader can tell a plain scaled run from a
+		hybrid one. By default ``None`` (not recorded).
 
 	Returns
 	-------
@@ -992,6 +996,8 @@ def make_scaled_wave_signalset(U, dxi, deta, wavelength, s, R, tau, z, tags=None
 			"reference_half_width_m": L}
 	if tags is not None:
 		meta["plane_tags"] = ",".join(tag or "" for tag in tags)
+	if mode is not None:
+		meta["propagation_mode"] = str(mode)
 	if markers:
 		meta = _with_marker_display(meta, markers, "plane_z", U)
 	U_sig = _Signal(data=U, name="U", dimensions=[zdim, etadim, xidim], metadata=meta,
@@ -1024,6 +1030,226 @@ def make_scaled_wave_signalset(U, dxi, deta, wavelength, s, R, tau, z, tags=None
 		signals.append(_Signal(data=frame.astype(float), name="frame", dimensions=[zdim]))
 	return _SignalSet(signals=signals, main_signal=0, name=name)
 
+
+
+def _scaled_wave_frames(scaled_wave) -> dict:
+	"""Read a scaled-wave SignalSet's field and per-plane frame state.
+
+	The one reader behind :func:`scaled_wave_physical_plane` and
+	:func:`scaled_wave_physical`: it finds the ``U`` member and the ``s`` and
+	``R`` companions (or their per-axis ``_x``/``_y`` pairs), and turns the
+	stored metre ``s`` (``s·L``) back into the frame's dimensionless scale.
+
+	Parameters
+	----------
+	scaled_wave : SignalSet
+		A scaled-wave SignalSet as :func:`make_scaled_wave_signalset` builds it.
+
+	Returns
+	-------
+	dict
+		``U`` (the Signal), ``s`` and ``R`` (one entry per plane: a float, or
+		an ``(x, y)`` pair on an anisotropic plane; ``s`` dimensionless),
+		``z`` (metres), ``wavelength``, ``dxi`` and ``deta`` (metres at
+		``s = 1``), and ``mode`` (the stored ``propagation_mode``, or ``None``).
+
+	Raises
+	------
+	ValueError
+		If ``scaled_wave`` has no ``U`` member on ``(plane_z, eta, xi)``, lacks
+		an ``s`` or ``R`` companion, or a companion's length differs from the
+		number of planes.
+	"""
+	import numpy as _np
+	members = {getattr(member, "name", None): member for member in (scaled_wave or [])}
+	U_sig = members.get("U")
+	axes = [] if U_sig is None else [getattr(d, "name", None) for d in U_sig.dimensions]
+	if U_sig is None or axes != ["plane_z", "eta", "xi"]:
+		raise ValueError("Not a scaled-wave SignalSet: it has no U member on (plane_z, eta, xi) axes.")
+	n_planes = int(U_sig.dimensions[0].size)
+
+	def _companion(label):
+		# one isotropic companion, or the per-axis pair that replaces it
+		if label in members:
+			values = (_np.asarray(members[label].data, dtype=float),) * 2
+		elif label + "_x" in members and label + "_y" in members:
+			values = (_np.asarray(members[label + "_x"].data, dtype=float),
+					  _np.asarray(members[label + "_y"].data, dtype=float))
+		else:
+			raise ValueError(f"Not a scaled-wave SignalSet: it has no {label!r} companion.")
+		if any(v.shape != (n_planes,) for v in values):
+			raise ValueError(f"The {label!r} companion does not have one value per plane.")
+		pairs = []
+		for i in range(n_planes):
+			x, y = float(values[0][i]), float(values[1][i])
+			pairs.append(x if x == y else (x, y))
+		return pairs
+
+	meta = U_sig.metadata
+	# s is stored in metres (s·L); the reconstruction takes the frame's own
+	# dimensionless s. A set written before has no L and a dimensionless s.
+	L = float(meta.get("reference_half_width_m", 1.0))
+	s = [tuple(v / L for v in value) if isinstance(value, tuple) else value / L
+		 for value in _companion("s")]
+	return {
+		"U": U_sig,
+		"s": s,
+		"R": _companion("R"),
+		"z": [float(v) for v in _np.asarray(U_sig.dimensions[0].values, dtype=float)],
+		"wavelength": float(meta["wavelength_m"]),
+		"dxi": float(meta.get("dxi_m", U_sig.dimensions[2].scale)),
+		"deta": float(meta.get("deta_m", U_sig.dimensions[1].scale)),
+		"mode": meta.get("propagation_mode", None),
+	}
+
+
+#: The virtual detector :func:`scaled_wave_physical` puts every plane on when
+#: none is named: 256 x 256 pixels of 2 µm, a camera-like grid (Eric,
+#: 2026-12-17: 256 or 512 square, pixels of 1 to 3 µm).
+DEFAULT_PHYSICAL_DETECTOR: Mapping[str, Any] = {"pixels": 256, "pixel_size": 2e-6}
+
+
+def scaled_wave_physical(scaled_wave, pixels:int|Sequence[int]=256, pixel_size:float=2e-6,
+						 markers:Sequence[Mapping[str, Any]]|None=None, name:str|None=None):
+	r"""Put every plane of a scaled wave on one fixed physical grid.
+
+	The scaled-Fresnel result rides the beam: every plane has the same ξ/η
+	samples while the physical size they cover changes with z. A camera does
+	the opposite: fixed pixels, a fixed pixel count, whatever the beam does.
+	This puts a **virtual detector** of ``pixels`` pixels of ``pixel_size`` at
+	every logged plane and asks what the beam looks like on it: each plane is
+	reconstructed as :func:`scaled_wave_physical_plane` does
+	(``psi = (1/s)·U(x/s, y/s)·exp(ik r²/2R)``, handoff Eq 37), band-limited
+	resampled onto that grid (Eq 44). One grid for every plane makes the
+	result an ordinary wavefield stack, the same ``(z, y, x)`` Signal in metres
+	the fixed-grid wave is, so any viewer draws it, through z included.
+
+	Parameters
+	----------
+	scaled_wave : SignalSet
+		A scaled-wave SignalSet as :func:`make_scaled_wave_signalset` builds it,
+		from a scaled or a hybrid run, in memory or read back from ``.sea``.
+	pixels : int or Sequence[int], optional
+		Detector pixels per side, or ``(ny, nx)``. By default 256.
+	pixel_size : float, optional
+		Detector pixel size (metres), the same on both axes. By default 2 µm.
+	markers : Sequence[Mapping] or None, optional
+		The column's marks, as :func:`make_wavefield_signal` takes them, bound
+		to the result's ``z`` axis. By default ``None``.
+	name : str or None, optional
+		Name of the result; by default ``"<set name> physical"``.
+
+	Returns
+	-------
+	Signal
+		The complex physical wavefield ``(z, y, x)``, ``z`` the logged planes'
+		positions, ``x``/``y`` the detector's pixels, all in metres. Its
+		metadata records the detector (``detector_pixels``,
+		``detector_pixel_size_m``) and the scaled run's ``propagation_mode``.
+
+	Raises
+	------
+	ValueError
+		If ``scaled_wave`` is not a scaled-wave SignalSet, ``pixels`` is not
+		positive, or ``pixel_size`` is not a positive finite length.
+
+	Notes
+	-----
+	A plane whose beam is far smaller than a pixel (a crossover, the
+	specimen) falls in a pixel or two; a plane wider than the detector is cut
+	at its edge; outside the modelled field the detector reads zero, never a
+	periodic replica (:func:`waveoptics.reconstruct_physical_wave`). That is
+	the physics of one fixed grid, and why the scaled frame exists.
+
+	Related
+	-------
+	scaled_wave_physical_plane : One plane on its own native grid.
+	physical_wave_node : This, as a recorded pipeline node.
+	assemblies.Microscope.physical_wave : Runs that node on a column's result.
+
+	Examples
+	--------
+	>>> import numpy as np
+	>>> stack = make_scaled_wave_signalset(np.ones((2, 8, 8), complex), 1e-9, 1e-9,
+	...     2.5e-12, s=[4e-9, 2e-9], R=[np.inf, np.inf], tau=[0, 0], z=[0.0, 0.1])
+	>>> wave = scaled_wave_physical(stack, pixels=4, pixel_size=1e-9)
+	>>> [d.name for d in wave.dimensions], wave.data.shape
+	(['z', 'y', 'x'], (2, 4, 4))
+	"""
+	import numpy as _np
+	from .waveoptics import reconstruct_physical_wave
+	shape = (int(pixels), int(pixels)) if _np.ndim(pixels) == 0 else (int(pixels[0]), int(pixels[1]))
+	if min(shape) < 1:
+		raise ValueError(f"A detector needs at least one pixel per side, not {shape}.")
+	if not (_np.isfinite(pixel_size) and pixel_size > 0):
+		raise ValueError(f"A detector pixel must be a positive finite length, not {pixel_size!r}.")
+	frame = _scaled_wave_frames(scaled_wave)
+	data = _np.asarray(frame["U"].data)
+	planes = _np.empty((data.shape[0],) + shape, dtype=complex)
+	for k in range(data.shape[0]):
+		planes[k], _, _ = reconstruct_physical_wave(
+			_np.asarray(data[k]), frame["dxi"], frame["deta"], frame["wavelength"],
+			frame["s"][k], frame["R"][k], target_dx=float(pixel_size), target_shape=shape)
+	label = name if name is not None else f"{getattr(scaled_wave, 'name', None) or 'scaled wave'} physical"
+	extra = {"detector_pixels": list(shape), "detector_pixel_size_m": float(pixel_size)}
+	if frame["mode"] is not None:
+		extra["propagation_mode"] = frame["mode"]
+	return make_wavefield_signal(planes, float(pixel_size), float(pixel_size), frame["wavelength"],
+								 z=frame["z"], name=label, markers=markers, metadata=extra)
+
+
+def _scaled_wave_to_physical_detector(scaled_wave, pixels:int|Sequence[int]=256,
+									  pixel_size:float=2e-6,
+									  markers:Sequence[Mapping[str, Any]]|None=None):
+	"""Callable of :data:`physical_wave_node`: :func:`scaled_wave_physical`.
+
+	Parameters
+	----------
+	scaled_wave : SignalSet
+		The scaled-wave SignalSet, passed whole.
+	pixels : int or Sequence[int], optional
+		Detector pixels per side, or ``(ny, nx)``. By default 256.
+	pixel_size : float, optional
+		Detector pixel size (metres). By default 2 µm.
+	markers : Sequence[Mapping] or None, optional
+		The column's marks for the result's ``z`` axis.
+
+	Returns
+	-------
+	Signal
+		The physical wavefield on the detector grid.
+
+	Raises
+	------
+	ValueError
+		As :func:`scaled_wave_physical`.
+	"""
+	return scaled_wave_physical(scaled_wave, pixels=pixels, pixel_size=pixel_size, markers=markers)
+
+
+#: The physical wave as a sea-eco pipeline node: the scaled-wave SignalSet in,
+#: the fixed-detector wavefield out, recorded in the set's Analysis like any
+#: other node call. The node consumes the set whole (it needs U and its frame
+#: companions together), so its callable builds the output Signal and its
+#: dimensions itself; ``None`` when sea_eco is absent.
+physical_wave_node = None
+if sea_available:
+	from pySEA.sea_eco.pipeline import pipeline_node as _pipeline_node
+	physical_wave_node = _pipeline_node(
+		_scaled_wave_to_physical_detector,
+		name="scaled_wave_to_physical_detector",
+		unwrap_signal_inputs=False,
+		consume_collections=True,
+		cacheable=True,
+		origin="raytem",
+		short_description="Put a scaled wave on a fixed physical detector grid.",
+		long_description=(
+			"Reconstruct every plane of a scaled or hybrid wave propagation in metres "
+			"(psi = U/s * exp(ik r^2/2R)) and resample it onto one virtual detector: "
+			"a fixed pixel count and pixel size at every plane, as a camera has."),
+		use_cases=["See a scaled or hybrid wave in metres, through z included, on a camera-like grid."],
+		use_cases_avoid=["Looking at a crossover in detail: use the scaled wave, which keeps its samples on the beam."],
+	)
 
 
 def scaled_wave_physical_plane(scaled_wave, plane:int, name:str|None=None):
@@ -1096,44 +1322,17 @@ def scaled_wave_physical_plane(scaled_wave, plane:int, name:str|None=None):
 	"""
 	import numpy as _np
 	from .waveoptics import reconstruct_physical_wave
-	members = {getattr(member, "name", None): member for member in (scaled_wave or [])}
-	U_sig = members.get("U")
-	axes = [] if U_sig is None else [getattr(d, "name", None) for d in U_sig.dimensions]
-	if U_sig is None or axes != ["plane_z", "eta", "xi"]:
-		raise ValueError("Not a scaled-wave SignalSet: it has no U member on (plane_z, eta, xi) axes.")
-	n_planes = int(U_sig.dimensions[0].size)
+	frame = _scaled_wave_frames(scaled_wave)
+	n_planes = len(frame["z"])
 	if not -n_planes <= int(plane) < n_planes:
 		raise IndexError(f"Plane {plane} is outside the {n_planes} stored planes.")
 	plane = int(plane) % n_planes
-
-	def _companion(label):
-		# one isotropic companion, or the per-axis pair that replaces it
-		if label in members:
-			values = (_np.asarray(members[label].data, dtype=float),) * 2
-		elif label + "_x" in members and label + "_y" in members:
-			values = (_np.asarray(members[label + "_x"].data, dtype=float),
-					  _np.asarray(members[label + "_y"].data, dtype=float))
-		else:
-			raise ValueError(f"Not a scaled-wave SignalSet: it has no {label!r} companion.")
-		if any(v.shape != (n_planes,) for v in values):
-			raise ValueError(f"The {label!r} companion does not have one value per plane.")
-		x, y = float(values[0][plane]), float(values[1][plane])
-		return x if x == y else (x, y)
-
-	s, R = _companion("s"), _companion("R")
-	meta = U_sig.metadata
-	# s is stored in metres (s·L); the reconstruction takes the frame's own
-	# dimensionless s. A set written before has no L and a dimensionless s.
-	L = float(meta.get("reference_half_width_m", 1.0))
-	s = tuple(v / L for v in s) if isinstance(s, tuple) else s / L
-	wavelength = float(meta["wavelength_m"])
-	dxi = float(meta.get("dxi_m", U_sig.dimensions[2].scale))
-	deta = float(meta.get("deta_m", U_sig.dimensions[1].scale))
-	z = float(_np.asarray(U_sig.dimensions[0].values, dtype=float)[plane])
-	U = _np.asarray(U_sig.data[plane])
-	psi, dx, dy = reconstruct_physical_wave(U, dxi, deta, wavelength, s, R)
+	z = frame["z"][plane]
+	U = _np.asarray(frame["U"].data[plane])
+	psi, dx, dy = reconstruct_physical_wave(U, frame["dxi"], frame["deta"], frame["wavelength"],
+											frame["s"][plane], frame["R"][plane])
 	label = name if name is not None else f"{getattr(scaled_wave, 'name', None) or 'scaled wave'} wavefield at z={z:g}"
-	return make_wavefield_signal(psi, dx, dy, wavelength, z=z, name=label)
+	return make_wavefield_signal(psi, dx, dy, frame["wavelength"], z=z, name=label)
 
 # --- DISPLAY SIGNALS ---------------------------------------------------------
 # Views of a stored propagation result (ray diagram, beam envelope, scaled-wave
