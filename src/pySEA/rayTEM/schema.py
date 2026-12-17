@@ -68,6 +68,12 @@ any element, never relative to the lens it sits by (Eric, 2026-10-21):
 ``CD1`` is the condenser's first dipole and ``CD1a``/``CD1b`` its two
 windings. ``CL1_D1a`` is refused, with ``CD1a`` named in the message.
 
+A :class:`~pySEA.rayTEM.elements.Multipole` is one physical body with several
+windings (Eric, 2026-12-17), typed ``M``: ``EM4`` is a ``[4, 4, 2, 2]``
+body whose parts ED4 and EQ4 are named by sea-pearl, not here. Whether a
+body of one kind (a ``[2, 2]`` dipole pair) should keep its own letter is
+open; for now ``D``/``Q``/``S`` still name only the single-winding classes.
+
 Numbers count each type within its section, in column order. They are the
 schema's, not a vendor's: they need not match any controller's slot numbers,
 and a number may be missing (``GD1``, ``GD2``, ``GD3``, ``GD10``), but they
@@ -208,6 +214,7 @@ ELEMENT_TYPE_CODES: dict[str, str] = {
 	"A": "aperture",
 	"P": "prism / sector",
 	"V": "drift volume",
+	"M": "multipole body (several windings on one element)",
 }
 """Single-letter element type code mapped to a human-readable description."""
 
@@ -216,6 +223,7 @@ ELEMENT_TYPE_CLASSES: dict[str, tuple[str, ...]] = {
 	"D": ("Dipole",),
 	"S": ("Sextupole",),
 	"Q": ("Quadrapole",),
+	"M": ("Multipole",),
 	"A": ("Aperture",),
 	"P": ("Prism",),
 	"V": ("Drift",),
@@ -231,7 +239,7 @@ never name-checked.
 AXIS_SUFFIXES: tuple[str, ...] = ("a", "b", "x", "y", "u", "v")
 """Permitted axis/component suffixes, as in ``CD1a`` or ``PSa``."""
 
-NAME_REQUIRED_CLASSES: set[str] = {"Lens", "Dipole", "Quadrapole", "Sextupole", "Aperture", "Prism"}
+NAME_REQUIRED_CLASSES: set[str] = {"Lens", "Dipole", "Quadrapole", "Sextupole", "Multipole", "Aperture", "Prism"}
 """Classes that must carry a schema name inside a managed section.
 
 Deliberately narrower than :data:`ELEMENT_TYPE_CLASSES`. ``Drift`` can be

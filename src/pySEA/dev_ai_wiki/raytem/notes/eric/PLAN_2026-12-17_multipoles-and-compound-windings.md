@@ -5,8 +5,50 @@
 and elements in sea-pearl and rayTEM, built like our other multipoles with every propagation
 method; 6-, 8- and 12-pole multipoles; and "compound multipoles", where several windings share one
 physical body, so their transfer matrices combine.
-**Status:** proposal. Nothing here is built. The one choice that changes the shape of the work is
-put to Eric as a decision (section 6).
+**Status:** decided (section 0); rayTEM part built (section 0, "As built"). Sections 1 to 6 are the
+proposal as first written; where they differ from section 0, section 0 wins.
+
+## 0. Decisions (Eric, 2026-12-17) and what was built
+
+**Decided.**
+- One rayTEM `Multipole` element per physical body. Every winding adds into one field; the body
+  transports that field once.
+- A body is written as a list of winding pole counts with their **physical angles in degrees**, no
+  phases: `[4, 4, 2, 2]` at `[0, 45, 0, 90]`. The existing dipole/quad `.ax`/`.ay` pairs are `[n, n]`
+  bodies.
+- The windings are grouped into **named parts**, each still set on its own (EQ4 to stigmate, ED4 to
+  deflect), but never propagated on its own: `E4`'s parts ED4, EQ4, ES4 ... are one body.
+- Controls are `focus.ax`/`.ay` and `deflect.ax`/`.ay`, one winding per axis with its own
+  calibration (no `focus_2`, which section 4 proposed by mistake).
+- Names as sea-prism's README has them: D dipole, Q quadrupole, S sextupole, O octupole,
+  DC decapole, DO dodecapole (normal only). L1 to L7 are each one body.
+- Built in rayTEM, not imported from sea-prism, with nothing missing against sea-prism's
+  `physics.elements.Multipole`: orders 1 to 6 normal and skew, displacement off axis, hard edge and
+  soft ends (with their 3D fringe fields, the longitudinal one included), energy dependence.
+
+**As built (rayTEM, branch `claude/project-thread-jn3bkg`).**
+- `elements.Multipole(name, position, length, poles, parts, fringe)`; `parts` is
+  `{name: {windings, angles, strength, calibration}}`; `set_part(name, strengths)`;
+  `coefficients()` gives the summed C_n = K_n + iJ_n. A winding of order n = poles/2, strength s and
+  angle theta adds s e^{-in theta} (a dipole -s e^{-i theta}, so it deflects toward its angle as
+  `Dipole` does). Field: sea-prism's (`elements.multipole_field`, its own code).
+- Linear part (`transfer_matrix`): the summed quad as a rotated `Quadrapole` body (hard edge) or the
+  linear field tracked by RK4 (soft ends); the summed dipole as shift/tilt, integrated through the
+  quad body. Rays: exact linear map plus (full field tracked with each ray's rigidity minus the linear
+  field on the same slices), so integration error in the linear part cancels. Orders 3 to 6 are also
+  `aberrations` (C23 to C56 against a unit pupil power) for the moments closure and Collins; waves
+  take the summed phase at the body's middle.
+- Displacement off axis is rayTEM's existing `alignment`, which every element has.
+- Checked (`tests/test_multipole.py`, 33 tests): one winding equals `Quadrapole`/`Dipole` (thin,
+  thick, rolled); two quad windings equal one rolled quad; the n >= 3 ray kick is the gradient of the
+  wave phase; thick tends to thin; all propagation kinds run; rays agree with sea-prism's Multipole to
+  4e-6 to 1.2e-5 of the change (paraxial against direction-cosine kinematics), hard and soft ends,
+  energy spread, all six orders; a body survives a `.sea` round trip.
+- Schema: `M` = multipole body (`EM4`). D/Q/S still name only the single-winding classes (an existing
+  test pins `S` to `Sextupole`); whether a one-kind body keeps its own letter is open.
+- Not done: a rolled quad still has no per-axis `transfer_block` and no scaled-frame curvature
+  (`Multipole` refuses them exactly as `Quadrapole` does); the fixed wave, hybrid ray and Collins
+  paths carry it.
 
 ## 1. What exists today (checked on `dev`, 2026-12-17)
 

@@ -5554,4 +5554,982 @@ class Prism(Element):
 		raise NotImplementedError("Wave-optics propagation is not implemented for Prism (spectrometer).")
 
 
+
+#: Electron rest energy (eV), for the momentum deviation of a ray of another energy.
+_ELECTRON_REST_ENERGY_EV = 510998.95
+
+#: Highest multipole order a :class:`Multipole` carries: the dodecapole, the
+#: highest order the Krivanek terms (:data:`aberrations.KRIVANEK_TERMS`, to
+#: ``C56``) can express on the wave paths.
+MULTIPOLE_MAX_ORDER = 6
+
+#: The position-to-angle scale a :class:`Multipole` writes its higher orders
+#: against (1/metres). It has no meaning beyond that scale, adds no focusing,
+#: and cancels: the coefficients are divided by its power (see
+#: :meth:`Multipole.coefficients`).
+MULTIPOLE_PUPIL_POWER = 1.0
+
+
+def _calibrated(value: float, calibration) -> float:
+	"""Apply a winding calibration to its strength, as Dipole and Quadrapole do.
+
+	Parameters
+	----------
+	value : float
+		Uncalibrated strength.
+	calibration : float or tuple or None
+		None leaves the value; a number scales it; ``(c, p)`` gives
+		``value**p * c``.
+
+	Returns
+	-------
+	float
+		The calibrated strength.
+
+	Raises
+	------
+	TypeError
+		If ``calibration`` is none of the above.
+	"""
+	if calibration is None:
+		return float(value)
+	if isinstance(calibration, (int, float)):
+		return float(value) * float(calibration)
+	c, p = calibration
+	return float(value) ** float(p) * float(c)
+
+
+def _calibration_pair(calibration) -> list:
+	"""A winding calibration as the stored pair ``[c, p]`` (``value**p * c``).
+
+	Stored as numbers, never None, so a body's parts write to a ``.sea`` file
+	as plain numeric arrays.
+
+	Parameters
+	----------
+	calibration : float or tuple or None
+		None is ``[1, 1]``; a number ``c`` is ``[c, 1]``; ``(c, p)`` as given.
+
+	Returns
+	-------
+	list of float
+		``[c, p]``.
+
+	Raises
+	------
+	ValueError
+		If a sequence is not a pair.
+	"""
+	if calibration is None:
+		return [1.0, 1.0]
+	if isinstance(calibration, (int, float)):
+		return [float(calibration), 1.0]
+	c, p = calibration
+	return [float(c), float(p)]
+
+
+def _smoothstep_profile(t: xp.ndarray) -> tuple:
+	r"""sea-prism's C3 edge step and its first three t-derivatives.
+
+	:math:`S(t) = t^4 (35 - 84 t + 70 t^2 - 20 t^3)`, exactly 0 for t <= 0
+	and 1 for t >= 1, so the fringe profile has compact support (a cut-off
+	logistic leaves the f'' fringe kick unbalanced).
+
+	Parameters
+	----------
+	t : xp.ndarray
+		Position across the edge zone, already clipped to [0, 1].
+
+	Returns
+	-------
+	tuple of xp.ndarray
+		(S, dS/dt, d2S/dt2, d3S/dt3).
+	"""
+	u = t * (1.0 - t)
+	return (t**4 * (35.0 - 84.0 * t + 70.0 * t**2 - 20.0 * t**3),
+			140.0 * u**3,
+			420.0 * u**2 * (1.0 - 2.0 * t),
+			840.0 * u * (1.0 - 5.0 * t + 5.0 * t**2))
+
+
+def multipole_field(x, y, coefficients: dict, profile: Sequence = (1.0, 0.0, 0.0, 0.0)) -> tuple:
+	r"""Normalized field (b_x, b_y, b_s) of a straight multipole, with soft-end fringe fields.
+
+	The same field as sea-prism's ``physics.fields.multipole_fringe`` (its
+	own derivation; rayTEM may not import sea-prism): with :math:`w = x+iy`
+	and strengths :math:`C_n(s) = C_n f(s)`,
+
+	.. math::
+
+		b_y + i b_x = \sum_n \frac{C_n w^{n-1}}{(n-1)!}
+		  + A_n\big((n+1)|w|^2 w^{n-1} \mp w^{n+1}\big),\qquad
+		A_n = -\frac{C_n f''}{4(n+1)\,n!}
+
+		b_s = \operatorname{Im}\sum_n \frac{C_n f' w^n}{n!} + A_n'|w|^2 w^n
+
+	(``-`` for :math:`b_y`, ``+`` for :math:`b_x`). With f = 1 and its
+	derivatives 0 this is the hard-edge multipole. The terms in f'' and f'''
+	are the Lee-Whiting/Forest fringe fields that Maxwell's equations require of a
+	field that varies along z; they are exact to the order sea-prism keeps.
+
+	Parameters
+	----------
+	x, y : xp.ndarray
+		Transverse positions (metres), any matching shape.
+	coefficients : dict
+		``{n: C_n}`` complex normalized strengths ``K_n + i J_n`` (1/m^n).
+	profile : Sequence of float
+		(f, f', f'', f''') at this z, by default the hard-edge body.
+
+	Returns
+	-------
+	tuple of xp.ndarray
+		(b_x, b_y, b_s) in 1/m.
+
+	Raises
+	------
+	None
+
+	Examples
+	--------
+	>>> bx, by, bs = multipole_field(1e-3, 0.0, {2: 2.0})
+	>>> round(float(by), 6), round(float(bx), 6)
+	(0.002, 0.0)
+	"""
+	from math import factorial
+	w = xp.asarray(x, dtype=float) + 1j * xp.asarray(y, dtype=float)
+	f0, f1, f2, f3 = (float(v) for v in profile)
+	r2 = xp.abs(w) ** 2
+	field = xp.zeros_like(w)			# b_y + i b_x
+	bs = xp.zeros(xp.shape(w), dtype=float)
+	for n, C in coefficients.items():
+		if C == 0:
+			continue
+		a = -C * f2 / (4.0 * (n + 1) * factorial(n))
+		da = -C * f3 / (4.0 * (n + 1) * factorial(n))
+		wn1 = w ** (n - 1)
+		field = field + C * f0 * wn1 / factorial(n - 1) + (n + 1) * a * r2 * wn1
+		# the w^(n+1) term enters b_y with - and b_x with +, i.e. -conj on the pair
+		extra = a * w ** (n + 1)
+		field = field - extra.real + 1j * extra.imag
+		bs = bs + xp.imag(C * f1 * w ** n / factorial(n) + da * r2 * w ** n)
+	return field.imag, field.real, bs
+
+
+class Multipole(Element):
+	r"""One physical multipole body carrying several windings, transported as one element.
+
+	Windings that share a body share its field, so they are not separate
+	elements: every winding adds into one field and the body transports
+	that field once (Eric, 2026-12-17). A body is a set of named **parts**,
+	each a list of windings by pole count with their physical angles: a
+	stigmator ``'EQ4': {'windings': [4, 4], 'angles': [0, 45]}`` and a
+	deflector ``'ED4': {'windings': [2, 2], 'angles': [0, 90]}`` on one
+	12-pole make a ``[4, 4, 2, 2]`` body. A part is set by its name
+	(:meth:`set_part`), so EQ4 still stigmates on its own, but it never
+	propagates on its own.
+
+	Inside, a winding of order ``n`` (pole count / 2), calibrated strength
+	``s`` and angle ``theta`` adds :math:`s\,e^{-in\theta}` to the body's
+	normalized strength :math:`C_n = K_n + iJ_n` (``-s e^{-i\theta}`` for a
+	dipole, so a dipole deflects toward its angle as :class:`Dipole` does).
+	Two windings of one order therefore make one multipole of that order,
+	rolled: a quad pair is one rotated quadrupole, exactly, at any length.
+
+	The field is sea-prism's (:func:`multipole_field`):
+	:math:`b_y + i b_x = \sum_n C_n w^{n-1}/(n-1)!`, ``n`` from 1 (dipole) to
+	6 (dodecapole), with soft ends if ``fringe > 0``. How each propagation
+	mode carries it:
+
+	- **linear part** (:meth:`transfer_matrix`): the summed quadrupole
+	  strength, a rotated quadrupole (hard edge: :class:`Quadrapole`'s own
+	  body law; soft ends: slices along the profile). The summed dipole is an
+	  affine term (``shift_*``/``tilt_*``), exact through the quad body.
+	- **rays** (:meth:`aberration_kick`): the full field is tracked through
+	  the body (Yoshida-4 drift-kick slices, or RK4 through soft ends, as
+	  sea-prism does), with each ray's own rigidity from its energy; the kick
+	  is the difference from the linear part, so the ray result is the
+	  tracked one.
+	- **sextupole to dodecapole** are also kept as :attr:`aberrations`
+	  (``C23`` to ``C56`` against :data:`MULTIPOLE_PUPIL_POWER`), which is how
+	  the moments closure and the Collins walker carry them, unchanged.
+	- **waves** (:meth:`phase_shift`): the thin phase
+	  :math:`\chi = -k\,\mathrm{Re}\sum_n C_n w^n/n!` at the body's middle,
+	  with the quadrupole as the same saddle (or scaled-frame curvature) a
+	  :class:`Quadrapole` of that roll gives.
+
+	Parameters
+	----------
+	name : str, optional
+		Element name (rayTEM schema: ``EM4``, or ``D``/``Q``/``S`` when the
+		body is one kind), by default ''.
+	position : float, optional
+		Position along z, by default None (stacked).
+	length : float, optional
+		Effective (hard-edge equivalent) length in metres, by default 0 (thin;
+		strengths are then integrated, ``K_n L``).
+	poles : int, optional
+		Pole count of the body (6, 8, 12, ...), by default 12. No winding may
+		have more poles than the body.
+	parts : dict, optional
+		``{part name: {'windings': [pole counts], 'angles': [degrees],
+		'strength': [values], 'calibration': [None, c or (c, p)]}}``; a calibration is stored as the pair [c, p].
+		``strength`` defaults to zeros and ``calibration`` to None. Strength
+		units: rad/m for a dipole winding (rad if thin), 1/m^n for order n
+		(``K_n``; ``K_2 > 0`` focuses x at angle 0, as a :class:`Quadrapole`
+		of strength :math:`\sqrt{K_2}`).
+	fringe : float, optional
+		Soft-end half-width ``w`` in metres, by default 0 (hard edge). The
+		body then spans ``length + 2 w`` and every strength follows
+		sea-prism's compact profile with the hard edge's integral.
+
+	Attributes
+	----------
+	poles : int
+		Body pole count.
+	parts : dict
+		The parts, as given (see :meth:`set_part`).
+	fringe : float
+		Soft-end half-width.
+	pupil_power : float
+		:data:`MULTIPOLE_PUPIL_POWER`; the scale :attr:`aberrations` are
+		written against, never a focusing power.
+	aberrations : Aberrations or None
+		This body's sextupole to dodecapole as Krivanek terms, derived from
+		its windings (:meth:`set_part` refreshes them).
+
+	Methods
+	-------
+	set_part(name, strength)
+		Set one part's winding strengths.
+	coefficients(integrated)
+		The summed C_n.
+	transfer_matrix()
+		The linear part.
+	aberration_kick(r0)
+		The tracked remainder, per ray.
+	phase_shift(dimensions, wavelength, scaled, s)
+		The wave screen.
+
+	Raises
+	------
+	ValueError
+		From :meth:`set_part` and the constructor, for a winding the body
+		cannot carry.
+
+	See Also
+	--------
+	Dipole, Quadrapole : The single-winding elements this reduces to.
+
+	Notes
+	-----
+	The ray kinematics are paraxial (slopes), as everywhere in rayTEM;
+	sea-prism tracks direction cosines. The two agree to that order. Energy
+	enters only through each ray's rigidity, against the mean energy of the
+	rays entering, as :meth:`Element.chromatic_kick` measures it.
+
+	Examples
+	--------
+	>>> body = Multipole('EM4', length=0.03, poles=12, parts={
+	...     'EQ4': {'windings': [4, 4], 'angles': [0, 45]},
+	...     'ED4': {'windings': [2, 2], 'angles': [0, 90]}})
+	>>> body.set_part('EQ4', [20.0, 5.0])
+	>>> sorted(body.coefficients())
+	[1, 2]
+	"""
+
+	def __init__(self, name:str='', position:float=None, length:float=0.,
+				 poles:int=12, parts:dict=None, fringe:float=0.0,
+				 effective_length:float=None) -> SEASerializable:
+		"""Build the body and derive its higher orders from its windings.
+
+		Parameters
+		----------
+		name, position, length, poles, parts, fringe
+			See the class docstring.
+		effective_length : float, optional
+			The same as ``length``, and wins over it when given. It is the
+			name a stored body keeps it under, so a ``.sea`` file reloads
+			(:attr:`length` is the full extent, ends included).
+
+		Returns
+		-------
+		SEASerializable
+			The element.
+
+		Raises
+		------
+		ValueError
+			If a winding has an odd pole count, more poles than the body, an
+			order above :data:`MULTIPOLE_MAX_ORDER`, or lists that disagree in
+			length.
+		"""
+		super().__init__(name=name, kind='Thin multipole' if length == 0 else 'Multipole')
+		self._position = position
+		self.fringe = float(fringe)
+		self._effective_length = float(length if effective_length is None else effective_length)
+		self.length = self._effective_length + 2.0 * self.fringe
+		self.poles = int(poles)
+		self.pupil_power = MULTIPOLE_PUPIL_POWER
+		self.parts = parts or {}
+
+	def _checked_part(self, part:str, spec:dict) -> dict:
+		"""Validate one part and fill its defaults.
+
+		Parameters
+		----------
+		part : str
+			Part name, for messages.
+		spec : dict
+			``windings``, ``angles`` and optionally ``strength`` and
+			``calibration``.
+
+		Returns
+		-------
+		dict
+			A new dict with all four keys as lists.
+
+		Raises
+		------
+		ValueError
+			See :meth:`__init__`.
+		"""
+		windings = [int(p) for p in spec['windings']]
+		angles = [float(a) for a in spec.get('angles', [0.0] * len(windings))]
+		strength = [float(v) for v in spec.get('strength', [0.0] * len(windings))]
+		calibration = [_calibration_pair(c) for c in spec.get('calibration', [None] * len(windings))]
+		if not (len(windings) == len(angles) == len(strength) == len(calibration)):
+			raise ValueError(f"Multipole {self.name!r} part {part!r}: windings, angles, strength and "
+							 "calibration must have one entry per winding.")
+		for p in windings:
+			if p < 2 or p % 2:
+				raise ValueError(f"Multipole {self.name!r} part {part!r}: a winding has {p} poles; "
+								 "pole counts are even (2 dipole, 4 quad, 6 sextupole, ... 12 dodecapole).")
+			if p > self.poles:
+				raise ValueError(f"Multipole {self.name!r} part {part!r}: a {p}-pole winding does not fit "
+								 f"a {self.poles}-pole body.")
+			if p // 2 > MULTIPOLE_MAX_ORDER:
+				raise ValueError(f"Multipole {self.name!r} part {part!r}: order {p // 2} is above the "
+								 f"dodecapole ({MULTIPOLE_MAX_ORDER}).")
+		return {'windings': windings, 'angles': angles, 'strength': strength, 'calibration': calibration}
+
+	@property
+	def parts(self) -> dict:
+		"""The body's named parts: ``{name: {'windings', 'angles', 'strength', 'calibration'}}``.
+
+		A ``.sea`` file writes the stored parts straight back as ``Metadata``;
+		they are checked into plain dicts the first time they are read.
+
+		Returns
+		-------
+		dict
+			Plain dicts of lists, checked (see :meth:`_checked_part`).
+
+		Raises
+		------
+		None
+		"""
+		parts = self.__dict__.get('_parts', {})
+		if type(parts) is not dict or any(type(spec) is not dict for spec in parts.values()):
+			self.parts = parts
+		return self._parts
+
+	@parts.setter
+	def parts(self, value) -> None:
+		"""Check and store the parts, then refresh the derived :attr:`aberrations`.
+
+		Accepts any mapping, including the ``Metadata`` a ``.sea`` file reads
+		a stored dict back as.
+
+		Parameters
+		----------
+		value : Mapping
+			Part name to part spec.
+
+		Returns
+		-------
+		None
+
+		Raises
+		------
+		ValueError
+			From :meth:`_checked_part`.
+		"""
+		checked = {}
+		for part in list(value.keys()):
+			spec = value[part]
+			checked[str(part)] = self._checked_part(str(part), {k: spec[k] for k in spec.keys()})
+		object.__setattr__(self, '_parts', checked)
+		self._refresh_aberrations()
+
+	@property
+	def effective_length(self) -> float:
+		"""The hard-edge equivalent length: :attr:`length` less the two soft ends.
+
+		A Collins slab of the body (a copy with a shorter :attr:`length`) has
+		its effective length cut in proportion.
+
+		Returns
+		-------
+		float
+			Metres.
+
+		Raises
+		------
+		None
+		"""
+		return float(self.length) - 2.0 * float(self.fringe)
+
+	def set_part(self, name:str, strength:Sequence[float]) -> None:
+		"""Set one part's winding strengths, by the part's name.
+
+		This is how a part is driven on its own (EQ4 to stigmate) while the
+		body still propagates as one: the strengths go into the shared field
+		and the derived :attr:`aberrations` are refreshed.
+
+		Parameters
+		----------
+		name : str
+			A key of :attr:`parts`.
+		strength : Sequence of float
+			One value per winding of that part, uncalibrated.
+
+		Returns
+		-------
+		None
+
+		Raises
+		------
+		KeyError
+			If the part does not exist.
+		ValueError
+			If the count does not match the part's windings.
+		"""
+		spec = self.parts[name]
+		values = [float(v) for v in strength]
+		if len(values) != len(spec['windings']):
+			raise ValueError(f"Multipole {self.name!r} part {name!r} has {len(spec['windings'])} windings, "
+							 f"got {len(values)} strengths.")
+		spec['strength'] = values
+		self._refresh_aberrations()
+
+	def coefficients(self, integrated:bool=False) -> dict:
+		r"""The body's summed normalized strengths :math:`C_n = K_n + iJ_n`.
+
+		Parameters
+		----------
+		integrated : bool, optional
+			Multiply by the effective length (a thin body's strengths are
+			already integrated), by default False.
+
+		Returns
+		-------
+		dict
+			``{n: complex}`` for every order any winding drives.
+
+		Raises
+		------
+		None
+		"""
+		out: dict = {}
+		for spec in self.parts.values():
+			for p, angle, value, cal in zip(spec['windings'], spec['angles'], spec['strength'], spec['calibration']):
+				n = p // 2
+				s = _calibrated(value, cal)
+				c = s * xp.exp(-1j * n * xp.radians(angle))
+				out[n] = out.get(n, 0j) + (-c if n == 1 else c)
+		if integrated and self.effective_length > 0:
+			out = {n: c * self.effective_length for n, c in out.items()}
+		return out
+
+	def _refresh_aberrations(self) -> None:
+		r"""Write the sextupole to dodecapole as Krivanek terms on :attr:`aberrations`.
+
+		A thin order-N multipole has the phase
+		:math:`\chi = -k\,\mathrm{Re}(C_N w^N)/N!`, the form of
+		:math:`C_{N-1,N}` written in position instead of pupil angle. Against
+		:data:`MULTIPOLE_PUPIL_POWER` P that is
+		:math:`C_{N-1,N} = (K_N - iJ_N)/((N-1)!\,P^N)`, from the integrated
+		strengths. Lower orders are linear and live in the matrix.
+
+		Returns
+		-------
+		None
+
+		Raises
+		------
+		None
+		"""
+		from math import factorial
+		terms = {}
+		for n, c in self.coefficients(integrated=True).items():
+			if n >= 3 and c != 0:
+				terms[f'C{n - 1}{n}'] = complex(c.real, -c.imag) / (factorial(n - 1) * self.pupil_power**n)
+		self.aberrations = _as_aberrations(terms or None)
+
+	def _profile(self, s:xp.ndarray) -> xp.ndarray:
+		"""The strength profile (f, f', f'', f''') at body depths ``s``.
+
+		Parameters
+		----------
+		s : xp.ndarray
+			Depths from the body's entrance (metres).
+
+		Returns
+		-------
+		xp.ndarray
+			Shape (4, len(s)); f = 1 and derivatives 0 for a hard edge.
+
+		Raises
+		------
+		None
+		"""
+		s = xp.atleast_1d(xp.asarray(s, dtype=float))
+		w = float(self.fringe)
+		if w <= 0:
+			return xp.vstack([xp.ones_like(s), xp.zeros_like(s), xp.zeros_like(s), xp.zeros_like(s)])
+		total = float(self.length)
+		ta = xp.clip(s / (2.0 * w), 0.0, 1.0)
+		tb = xp.clip((total - s) / (2.0 * w), 0.0, 1.0)
+		fa, a1, a2, a3 = _smoothstep_profile(ta)
+		fb, b1, b2, b3 = _smoothstep_profile(tb)
+		h = 2.0 * w
+		a1, a2, a3 = a1 / h, a2 / h**2, a3 / h**3
+		b1, b2, b3 = b1 / h, b2 / h**2, b3 / h**3
+		return xp.vstack([fa * fb, a1 * fb - fa * b1, a2 * fb - 2.0 * a1 * b1 + fa * b2,
+						  a3 * fb - 3.0 * a2 * b1 + 3.0 * a1 * b2 - fa * b3])
+
+	def _equivalent_quadrapole(self, length:float, scale:float=1.0) -> 'Quadrapole':
+		"""The single rotated quadrupole the summed quad windings make.
+
+		Parameters
+		----------
+		length : float
+			Its length (metres); 0 for the thin kick.
+		scale : float, optional
+			Profile factor on the strength, by default 1.
+
+		Returns
+		-------
+		Quadrapole
+			Strength :math:`\\sqrt{|C_2|}` (focusing x in its own frame),
+			rotation :math:`-\\arg(C_2)/2`.
+
+		Raises
+		------
+		None
+		"""
+		c2 = self.coefficients(integrated=self.effective_length <= 0).get(2, 0j) * scale
+		return Quadrapole(length=length, strength=float(xp.sqrt(abs(c2))),
+						  rotation=float(-xp.angle(c2) / 2.0) if c2 != 0 else 0.0)
+
+	def _slices(self, depth:float) -> list:
+		"""Slices (length, mid-depth) that cover the body to ``depth``.
+
+		Parameters
+		----------
+		depth : float
+			Metres into the body.
+
+		Returns
+		-------
+		list of tuple
+			Fine steps (w/16) through the soft-end zones, coarser in the
+			body; one slice for a hard edge.
+
+		Raises
+		------
+		None
+		"""
+		if depth <= 0:
+			return []
+		w = float(self.fringe)
+		if w <= 0:
+			return [(depth, depth / 2.0)]
+		total = float(self.length)
+		zone = min(2.0 * w, total / 2.0)
+		nodes = xp.unique(xp.concatenate([xp.linspace(0.0, zone, 33), xp.linspace(zone, total - zone, 65),
+										  xp.linspace(total - zone, total, 33)]))
+		nodes = xp.concatenate([nodes[nodes < depth], [depth]])
+		return [(float(b - a), float((a + b) / 2.0)) for a, b in zip(nodes[:-1], nodes[1:])]
+
+	def _linear_coefficients(self, integrated:bool=False) -> dict:
+		"""The body's dipole and quadrupole strengths alone: what its linear map is made of.
+
+		Parameters
+		----------
+		integrated : bool, optional
+			As :meth:`coefficients`, by default False.
+
+		Returns
+		-------
+		dict
+			``{n: complex}`` for n = 1, 2.
+
+		Raises
+		------
+		None
+		"""
+		return {n: c for n, c in self.coefficients(integrated=integrated).items() if n <= 2}
+
+	def _linear_matrix(self, depth:float=None) -> xp.ndarray:
+		"""The 4x4 lab-frame linear matrix on (x, xt, y, yt) to ``depth``.
+
+		Hard edge: the summed quadrupole is a rotated :class:`Quadrapole`, so
+		its own exact body law. Soft ends: the linear field (strength profile,
+		no fringe terms) tracked by RK4 on four unit rays; RK4 on a linear
+		equation is itself a linear map, so this is exactly the map the
+		tracked rays see.
+
+		Parameters
+		----------
+		depth : float, optional
+			Metres into the body, by default the whole body.
+
+		Returns
+		-------
+		xp.ndarray
+			Shape (4, 4).
+
+		Raises
+		------
+		NotImplementedError
+			For a soft-ended body shorter than its two edge zones (a Collins
+			slab of it), which is not a uniform medium.
+		"""
+		depth = float(self.length) if depth is None else float(depth)
+		idx = [columnByName(c) for c in ("x", "xt", "y", "yt")]
+		if self.effective_length < 0:
+			raise NotImplementedError(
+				f"Multipole {self.name!r}: a soft-ended body is not a uniform medium and cannot be "
+				"sliced. Propagate it with mode='hybrid' or 'fixed'.")
+		if float(self.length) <= 0:
+			return xp.asarray(self._equivalent_quadrapole(0.0).transfer_matrix())[xp.ix_(idx, idx)]
+		if self.fringe <= 0:
+			if depth <= 0:
+				return xp.eye(4)
+			return xp.asarray(self._equivalent_quadrapole(depth).transfer_matrix())[xp.ix_(idx, idx)]
+		C = {n: c for n, c in self._linear_coefficients().items() if n == 2}
+		unit = xp.eye(4)
+		return self._track(unit, C, xp.ones(4), depth=depth, linear=True).T
+
+	def _dipole_offsets(self) -> xp.ndarray:
+		"""Exit offsets (x, xt, y, yt) of the axial ray from the summed dipole, through the quad body.
+
+		Returns
+		-------
+		xp.ndarray
+			Shape (4,). Hard edge: the integral of the remaining linear map
+			applied to the dipole's kick per length (Simpson, 64 intervals);
+			soft ends: the axial ray tracked through the linear field.
+
+		Raises
+		------
+		None
+		"""
+		C = self._linear_coefficients(integrated=float(self.length) <= 0)
+		c1 = C.get(1, 0j)
+		if c1 == 0:
+			return xp.zeros(4)
+		kick = xp.asarray([0.0, -c1.real, 0.0, c1.imag])
+		L = float(self.length)
+		if L <= 0:
+			return kick
+		if self.fringe > 0:
+			return self._track(xp.zeros((1, 4)), C, xp.ones(1), linear=True)[0]
+		n = 64
+		zs = xp.linspace(0.0, L, n + 1)
+		wts = xp.ones(n + 1)
+		wts[1:-1:2], wts[2:-1:2] = 4.0, 2.0
+		wts = wts * (L / n) / 3.0
+		M_L = self._linear_matrix(L)
+		out = xp.zeros(4)
+		for z, wt in zip(zs, wts):
+			rest = M_L @ xp.linalg.inv(self._linear_matrix(z))		# from z to the exit
+			out = out + wt * (rest @ kick)
+		return out
+
+	def transfer_matrix(self) -> xp.ndarray:
+		"""The body's linear part: the summed quadrupole, and the summed dipole as an affine term.
+
+		Like :class:`Dipole`, the constant steering cannot ride in the matrix,
+		so it is stored on ``shift_*``/``tilt_*`` for
+		:meth:`Element.propagate_ray` and :meth:`Element.affine_matrix`.
+
+		Returns
+		-------
+		xp.ndarray
+			The len(convention) x len(convention) matrix.
+
+		Raises
+		------
+		NotImplementedError
+			From :meth:`_linear_matrix`, for a sliced soft-ended body.
+		"""
+		M = fix_mat_dims(self._linear_matrix(), ["x", "xt", "y", "yt"])
+		dx, dxt, dy, dyt = (float(v) for v in self._dipole_offsets())
+		self.shift_x, self.tilt_x, self.shift_y, self.tilt_y = dx, dxt, dy, dyt
+		return M
+
+	def transfer_block(self, dz:float=None, axis:Literal['x','y']='x') -> xp.ndarray:
+		"""Per-axis 2x2 block to depth ``dz``, for a body whose quad is not rolled.
+
+		Parameters
+		----------
+		dz : float, optional
+			Metres into the body; None is the whole body.
+		axis : {'x', 'y'}, optional
+			Transverse axis, by default 'x'.
+
+		Returns
+		-------
+		xp.ndarray
+			The 2x2 block.
+
+		Raises
+		------
+		NotImplementedError
+			If the summed quadrupole is rolled (it couples x and y), as for a
+			rotated :class:`Quadrapole`.
+		"""
+		q = self._equivalent_quadrapole(0.0)
+		if q.rotation and q.strength:
+			raise NotImplementedError(
+				f"Multipole {self.name or ''!r}: its quadrupole windings sum to a rolled quadrupole "
+				f"(rotation={q.rotation:.4g} rad), which couples x and y: no per-axis block exists.")
+		M = self._linear_matrix(dz)
+		i = 0 if axis == 'x' else 2
+		return M[i:i + 2, i:i + 2]
+
+	def _rigidity_factor(self, rays:xp.ndarray) -> xp.ndarray:
+		"""Each ray's 1/(1 + dp/p) against the mean energy of the rays entering.
+
+		Parameters
+		----------
+		rays : xp.ndarray
+			Rays, shape (n_rays, len(convention)).
+
+		Returns
+		-------
+		xp.ndarray
+			Shape (n_rays,); ones when the rays carry no energy.
+
+		Raises
+		------
+		None
+		"""
+		E = rays[:, columnByName("E")]
+		E0 = float(xp.mean(E))
+		if E0 <= 0:
+			return xp.ones(len(rays))
+		dE = E - E0
+		dp = dE / E0 * (E0 + _ELECTRON_REST_ENERGY_EV) / (E0 + 2.0 * _ELECTRON_REST_ENERGY_EV)
+		return 1.0 / (1.0 + dp)
+
+	def _track(self, state:xp.ndarray, C:dict, inv_p:xp.ndarray, depth:float=None,
+			   linear:bool=False) -> xp.ndarray:
+		"""Track (x, xt, y, yt) states through the field of strengths ``C``.
+
+		Thin: one kick. Hard edge: Yoshida-4 drift-kick slices, as many as
+		sea-prism takes (:math:`\\sqrt{|K_2|}h \\le 0.05`, at least 8). Soft
+		ends: RK4 on the nodes of :meth:`_slices`, with the fringe fields
+		unless ``linear``.
+
+		Parameters
+		----------
+		state : xp.ndarray
+			Shape (n, 4): x, xt, y, yt in the element's frame.
+		C : dict
+			``{n: complex}`` strengths (integrated if the body is thin).
+		inv_p : xp.ndarray
+			Shape (n,): each ray's 1/(1 + dp/p).
+		depth : float, optional
+			Metres into the body, by default all of it.
+		linear : bool, optional
+			Use the strength profile alone, no fringe terms, by default False.
+
+		Returns
+		-------
+		xp.ndarray
+			Shape (n, 4).
+
+		Raises
+		------
+		None
+		"""
+		depth = float(self.length) if depth is None else float(depth)
+		x, xt, y, yt = (xp.asarray(state[:, i], dtype=float) for i in range(4))
+		if float(self.length) <= 0:
+			bx, by, _ = multipole_field(x, y, C)
+			return xp.stack([x, xt - by * inv_p, y, yt + bx * inv_p], axis=1)
+		if self.fringe <= 0:
+			w1 = -(2.0 ** (1.0 / 3.0)) / (2.0 - 2.0 ** (1.0 / 3.0))
+			w0 = 1.0 / (2.0 - 2.0 ** (1.0 / 3.0))
+			drifts = (w0 / 2.0, (w0 + w1) / 2.0, (w0 + w1) / 2.0, w0 / 2.0)
+			kicks = (w0, w1, w0)
+			k2 = abs(self.coefficients().get(2, 0j))
+			n = max(8, int(xp.ceil(depth * xp.sqrt(k2) / 0.05)) if k2 else 8)
+			h = depth / n
+			for _ in range(n):
+				for i in range(4):
+					x, y = x + drifts[i] * h * xt, y + drifts[i] * h * yt
+					if i < 3:
+						bx, by, _ = multipole_field(x, y, C)
+						xt, yt = xt - kicks[i] * h * by * inv_p, yt + kicks[i] * h * bx * inv_p
+			return xp.stack([x, xt, y, yt], axis=1)
+
+		def rates(s, prof):
+			"""d/ds of (x, xt, y, yt), paraxial, in the soft-ended field."""
+			sx, sxt, sy, syt = s
+			bx, by, bs = multipole_field(sx, sy, C, prof)
+			return (sxt, (syt * bs - by) * inv_p, syt, (bx - sxt * bs) * inv_p)
+
+		def profile(z):
+			"""The profile at z, or f alone when linear."""
+			p = self._profile(z)[:, 0]
+			return (p[0], 0.0, 0.0, 0.0) if linear else p
+
+		s = (x, xt, y, yt)
+		for h, mid in self._slices(depth):
+			a = mid - h / 2.0
+			p0, pm, p1 = profile(a), profile(mid), profile(a + h)
+			k1 = rates(s, p0)
+			k2_ = rates([u + 0.5 * h * v for u, v in zip(s, k1)], pm)
+			k3 = rates([u + 0.5 * h * v for u, v in zip(s, k2_)], pm)
+			k4 = rates([u + h * v for u, v in zip(s, k3)], p1)
+			s = tuple(u + h / 6.0 * (b1 + 2.0 * b2 + 2.0 * b3 + b4)
+					  for u, b1, b2, b3, b4 in zip(s, k1, k2_, k3, k4))
+		return xp.stack(s, axis=1)
+
+	def aberration_kick(self, r0:xp.ndarray):
+		"""The part of the body's action that is not its linear map: tracked minus linear.
+
+		Overrides :meth:`Element.aberration_kick`. Both terms are tracked on
+		the same slices: the full field with each ray's own rigidity, less the
+		linear field at the reference rigidity. Integration error in the linear
+		part therefore cancels, and :meth:`Element.propagate_ray` adds the
+		exact linear map (:meth:`transfer_matrix`) back, so a ray's result is
+		the exact linear map plus the tracked remainder: orders 3 to 6, the
+		soft-end fringe fields, and the energy dependence of every order.
+		While :attr:`aberrations` is suspended, orders 3 and up are left out.
+
+		Parameters
+		----------
+		r0 : xp.ndarray
+			Rays entering, in the element's frame.
+
+		Returns
+		-------
+		tuple of xp.ndarray or None
+			(dx, dy, dxt, dyt), or None when the body adds nothing beyond its
+			linear map (no order above 2, a hard edge, one energy).
+
+		Raises
+		------
+		None
+		"""
+		rays = xp.asarray(r0, dtype=float)
+		thin = float(self.length) <= 0
+		C = self.coefficients(integrated=thin)
+		if self.aberrations is None:
+			C = {n: c for n, c in C.items() if n <= 2}
+		C = {n: c for n, c in C.items() if c != 0}
+		if not C:
+			return None
+		inv_p = self._rigidity_factor(rays)
+		if self.fringe <= 0 and max(C) <= 2 and xp.all(inv_p == 1.0):
+			return None
+		state = rays[:, [columnByName(c) for c in ("x", "xt", "y", "yt")]]
+		lin = {n: c for n, c in C.items() if n <= 2}
+		diff = self._track(state, C, inv_p) - self._track(state, lin, xp.ones(len(rays)), linear=True)
+		return diff[:, 0], diff[:, 2], diff[:, 1], diff[:, 3]
+
+	def _scaled_segment(self):
+		"""A body of quadrupole windings alone is a quadratic segment, as a thick quadrupole is.
+
+		Returns
+		-------
+		tuple or None
+			The equivalent :class:`Quadrapole`'s segment for a hard-edged,
+			thick body whose only order is 2; None otherwise, so the body acts
+			at its middle through :meth:`phase_shift`.
+
+		Raises
+		------
+		NotImplementedError
+			From :class:`Quadrapole` for a rolled quadrupole.
+		"""
+		C = self.coefficients()
+		if self.effective_length > 0 and self.fringe <= 0 and set(n for n, c in C.items() if c) == {2}:
+			return self._equivalent_quadrapole(self.length)._scaled_segment()
+		return None
+
+	def phase_shift(self, dimensions, wavelength:float, scaled:bool=False, s:float=1.0):
+		r"""The body's wave screen: :math:`\chi = -k\,\mathrm{Re}\sum_n C_n w^n/n!`, at its middle.
+
+		The dipole is the linear tilt, the quadrupole the saddle of the
+		equivalent rotated :class:`Quadrapole` (its thick focal powers), and
+		the sextupole and up are :attr:`aberrations`, through
+		:meth:`aberrations.Aberrations.phase_at`, the function the ray kick is
+		the gradient of.
+
+		Parameters
+		----------
+		dimensions : Dimensions or tuple
+			Transverse grid.
+		wavelength : float
+			Metres.
+		scaled : bool, optional
+			The scaled-frame contract, by default False.
+		s : float, optional
+			Scaled-frame scale, by default 1.
+
+		Returns
+		-------
+		list or tuple
+			As :meth:`Quadrapole.phase_shift`: the fixed program, or the
+			scaled ``(powers, screen)``.
+
+		Raises
+		------
+		NotImplementedError
+			On the scaled path for a rolled quadrupole, as for
+			:class:`Quadrapole`.
+		"""
+		from .waveoptics import transverse_coordinates, axis_components, linear_phase
+		from .seashells import grid_of
+		ny, nx, dy, dx = grid_of(dimensions)
+		q = self._equivalent_quadrapole(float(self.effective_length) if self.effective_length > 0 else 0.0)
+		P_x, P_y = q.focal_powers if q.strength else (0.0, 0.0)
+		ox, oxt, oy, oyt = (float(v) for v in self._dipole_offsets())
+		k = 2 * xp.pi / wavelength
+		name = self.name or "multipole"
+		if scaled:
+			if q.rotation and (P_x or P_y):
+				raise NotImplementedError(
+					f"Multipole {self.name or ''!r}: its quadrupole windings sum to a rolled quadrupole; "
+					"the scaled frame's per-axis curvature cannot represent it. Use mode='fixed'.")
+			s_x, s_y = axis_components(s)
+			chi = None
+			if oxt or oyt:
+				chi = linear_phase((ny, nx), s_x * dx, s_y * dy, wavelength, oxt, oyt)
+			if self.aberrations:
+				X, Y = transverse_coordinates((ny, nx), s_x * dx, s_y * dy)
+				ab = self.aberrations.phase_at(X, Y, wavelength, self.pupil_power)
+				chi = ab if chi is None else chi + ab
+			screen = self._scaled_screen(chi, (ny, nx), dx, dy, s, name)
+			return ((float(P_x), float(P_y)) if (P_x or P_y) else 0.0), screen
+		X, Y = transverse_coordinates((ny, nx), dx, dy)
+		chi = xp.zeros((ny, nx))
+		if P_x or P_y:
+			c, sn = float(xp.cos(q.rotation)), float(xp.sin(q.rotation))
+			Xe, Ye = c * X + sn * Y, -sn * X + c * Y
+			chi = chi - k * (P_x * Xe**2 + P_y * Ye**2) / 2
+		if oxt or oyt:
+			chi = chi + linear_phase((ny, nx), dx, dy, wavelength, oxt, oyt)
+		if self.aberrations:
+			chi = chi + self.aberrations.phase_at(X, Y, wavelength, self.pupil_power)
+		return self._phase_program(dimensions, wavelength, chi if xp.any(chi) else None, name)
+
+
 element_list = ["Element"] + [subclass.__name__ for subclass in Element.__subclasses__()]
