@@ -2,12 +2,13 @@
 
 Newest entries at top.
 
-## 2026-12-17 — [Under Construction] Multipoles (6, 8, 12 pole) and compound windings
+## 2026-12-17 — [Done] Multipoles (6, 8, 12 pole) and compound windings
 **Goal:** a `Multipole` element for one physical body carrying several winding sets, on every propagation mode, with sea-pearl parts and controls to match.
 **Why:** sea-prism's spectrometer lenses (and our a/b dipoles and quads) are several windings on one 12-pole; today each winding is its own element and there is no element above order 2.
 TODO: [TODO_ACTIVE_2026-12-17_multipoles-and-compound-windings.md](TODO_ACTIVE_2026-12-17_multipoles-and-compound-windings.md)
-- [ ] plan written and put to Eric
-- [ ] build, after his decision
+- [x] plan written and put to Eric
+- [x] build, after his decision
+**Outcome:** `elements.Multipole` (rayTEM PR 22, merged to dev): one body of named parts (pole counts with angles), orders 1-6, hard or soft ends, per-ray energy; rays agree with sea-prism's Multipole to ~1e-5. One-kind bodies keep D/Q/S, mixed bodies are M. Not done: a rolled quad's `transfer_block` and scaled curvature. The sea-pearl and sea-prism steps move to those repos.
 
 ## 2026-12-05 — [Done] Aberration components read as `.ax`/`.ay`
 **Goal:** `Aberrations.from_metadata` reads `C12.ax`/`C12.ay` and refuses other suffixes.
