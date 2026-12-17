@@ -237,6 +237,8 @@
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.assemblies.Microscope.move_element"><code class="docutils literal notranslate"><span class="pre">Microscope.move_element()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.assemblies.Microscope.named_positions"><code class="docutils literal notranslate"><span class="pre">Microscope.named_positions</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.assemblies.Microscope.named_sections"><code class="docutils literal notranslate"><span class="pre">Microscope.named_sections</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.assemblies.Microscope.physical_detector"><code class="docutils literal notranslate"><span class="pre">Microscope.physical_detector</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.assemblies.Microscope.physical_wave"><code class="docutils literal notranslate"><span class="pre">Microscope.physical_wave()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.assemblies.Microscope.planes"><code class="docutils literal notranslate"><span class="pre">Microscope.planes</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.assemblies.Microscope.propagate"><code class="docutils literal notranslate"><span class="pre">Microscope.propagate()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.assemblies.Microscope.propagate_moments"><code class="docutils literal notranslate"><span class="pre">Microscope.propagate_moments()</span></code></a></li>
@@ -452,6 +454,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.postprocessing.plotSliceSeries"><code class="docutils literal notranslate"><span class="pre">plotSliceSeries()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.postprocessing.setkeys_to_settables_dict"><code class="docutils literal notranslate"><span class="pre">setkeys_to_settables_dict()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.postprocessing.zFromFractional"><code class="docutils literal notranslate"><span class="pre">zFromFractional()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.seashells.DEFAULT_PHYSICAL_DETECTOR"><code class="docutils literal notranslate"><span class="pre">DEFAULT_PHYSICAL_DETECTOR</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.seashells.SEASerializable"><code class="docutils literal notranslate"><span class="pre">SEASerializable</span></code></a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.seashells.SEASerializable.from_sea"><code class="docutils literal notranslate"><span class="pre">SEASerializable.from_sea()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.seashells.SEASerializable.to_sea"><code class="docutils literal notranslate"><span class="pre">SEASerializable.to_sea()</span></code></a></li>
@@ -473,6 +476,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.seashells.make_wavefield_signal"><code class="docutils literal notranslate"><span class="pre">make_wavefield_signal()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.seashells.new_provenance"><code class="docutils literal notranslate"><span class="pre">new_provenance()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.seashells.phase_space_of"><code class="docutils literal notranslate"><span class="pre">phase_space_of()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.seashells.physical_wave_node"><code class="docutils literal notranslate"><span class="pre">physical_wave_node</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.seashells.read_collins_wavefield"><code class="docutils literal notranslate"><span class="pre">read_collins_wavefield()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.seashells.read_display_signal"><code class="docutils literal notranslate"><span class="pre">read_display_signal()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.seashells.read_scaled_wavefield"><code class="docutils literal notranslate"><span class="pre">read_scaled_wavefield()</span></code></a></li>
@@ -480,6 +484,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.seashells.safeReinstantiate"><code class="docutils literal notranslate"><span class="pre">safeReinstantiate()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.seashells.scaled_frame_crossover"><code class="docutils literal notranslate"><span class="pre">scaled_frame_crossover()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.seashells.scaled_frame_tag"><code class="docutils literal notranslate"><span class="pre">scaled_frame_tag()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.seashells.scaled_wave_physical"><code class="docutils literal notranslate"><span class="pre">scaled_wave_physical()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.seashells.scaled_wave_physical_plane"><code class="docutils literal notranslate"><span class="pre">scaled_wave_physical_plane()</span></code></a></li>
 </ul>
 </li>
@@ -4228,6 +4233,72 @@ element.</p>
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">named_sections</span></span><a class="headerlink" href="#pySEA.rayTEM.assemblies.Microscope.named_sections" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pySEA.rayTEM.assemblies.Microscope.physical_detector">
+<span class="sig-name descname"><span class="pre">physical_detector</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'pixel_size':</span> <span class="pre">2e-06,</span> <span class="pre">'pixels':</span> <span class="pre">256}</span></span><a class="headerlink" href="#pySEA.rayTEM.assemblies.Microscope.physical_detector" title="Link to this definition"></a></dt>
+<dd><p>The virtual detector <a class="reference internal" href="#pySEA.rayTEM.assemblies.Microscope.propagate_wave" title="pySEA.rayTEM.assemblies.Microscope.propagate_wave"><code class="xref py py-meth docutils literal notranslate"><span class="pre">propagate_wave()</span></code></a> puts a scaled or hybrid
+result on by default (<code class="docutils literal notranslate"><span class="pre">{&quot;pixels&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;pixel_size&quot;:</span> <span class="pre">...}</span></code>, metres);
+<code class="docutils literal notranslate"><span class="pre">None</span></code> skips that analysis. A class attribute, so it is configuration
+and never part of a saved column; set it on an instance to change it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pySEA.rayTEM.assemblies.Microscope.physical_wave">
+<span class="sig-name descname"><span class="pre">physical_wave</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pixels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pixel_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">record</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pySEA/rayTEM/assemblies.html#Microscope.physical_wave"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.assemblies.Microscope.physical_wave" title="Link to this definition"></a></dt>
+<dd><p>The stored scaled wave on a fixed physical detector grid, as a recorded analysis.</p>
+<p>Runs <code class="xref py py-data docutils literal notranslate"><span class="pre">seashells.physical_wave_node</span></code> on <code class="xref py py-attr docutils literal notranslate"><span class="pre">wave_scaled</span></code>: every
+logged plane reconstructed in metres and resampled onto one virtual
+detector of <code class="docutils literal notranslate"><span class="pre">pixels</span></code> pixels of <code class="docutils literal notranslate"><span class="pre">pixel_size</span></code> (see
+<code class="xref py py-func docutils literal notranslate"><span class="pre">seashells.scaled_wave_physical()</span></code>). The call is recorded in the
+scaled result’s Analysis like any node call, so the physical wave
+travels with the scaled one. <a class="reference internal" href="#pySEA.rayTEM.assemblies.Microscope.propagate_wave" title="pySEA.rayTEM.assemblies.Microscope.propagate_wave"><code class="xref py py-meth docutils literal notranslate"><span class="pre">propagate_wave()</span></code></a> calls this once
+with <a class="reference internal" href="#pySEA.rayTEM.assemblies.Microscope.physical_detector" title="pySEA.rayTEM.assemblies.Microscope.physical_detector"><code class="xref py py-attr docutils literal notranslate"><span class="pre">physical_detector</span></code></a> and stores the result on
+<code class="xref py py-attr docutils literal notranslate"><span class="pre">wave_physical</span></code>; call it again for another grid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pixels</strong> (<em>int</em><em> or </em><em>Sequence</em><em>[</em><em>int</em><em>] or </em><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><em>None</em></a><em>, </em><em>optional</em>) – Detector pixels per side, or <code class="docutils literal notranslate"><span class="pre">(ny,</span> <span class="pre">nx)</span></code>; by default
+<a class="reference internal" href="#pySEA.rayTEM.assemblies.Microscope.physical_detector" title="pySEA.rayTEM.assemblies.Microscope.physical_detector"><code class="xref py py-attr docutils literal notranslate"><span class="pre">physical_detector</span></code></a>’s.</p></li>
+<li><p><strong>pixel_size</strong> (<em>float</em><em> or </em><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><em>None</em></a><em>, </em><em>optional</em>) – Detector pixel size (metres); by default <a class="reference internal" href="#pySEA.rayTEM.assemblies.Microscope.physical_detector" title="pySEA.rayTEM.assemblies.Microscope.physical_detector"><code class="xref py py-attr docutils literal notranslate"><span class="pre">physical_detector</span></code></a>’s.</p></li>
+<li><p><strong>record</strong> (<em>bool</em><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">True</span></code> (default) runs the node, so the call is recorded in the
+scaled result’s Analysis. <code class="docutils literal notranslate"><span class="pre">False</span></code> returns the same Signal
+without recording it: it then has its own, empty Analysis, and
+saving it does not carry the scaled wave (nor saving the scaled
+wave it). A live viewer that ships each result on its own uses
+this.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The complex physical wavefield <code class="docutils literal notranslate"><span class="pre">(z,</span> <span class="pre">y,</span> <span class="pre">x)</span></code> in metres; <code class="docutils literal notranslate"><span class="pre">None</span></code>
+when sea_eco is absent.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Signal or <a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None">None</a></p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>RuntimeError</strong> – If no scaled or hybrid result is stored (run
+    <code class="docutils literal notranslate"><span class="pre">propagate_wave(mode='hybrid')</span></code> first).</p></li>
+<li><p><strong>ValueError</strong> – If the grid is not a positive pixel count and pixel size.</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#pySEA.rayTEM.assemblies.Microscope.wavefield_at" title="pySEA.rayTEM.assemblies.Microscope.wavefield_at"><code class="xref py py-obj docutils literal notranslate"><span class="pre">wavefield_at</span></code></a></dt><dd><p>One plane, on its native grid or a prescribed one.</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">seashells.scaled_wave_physical</span></code></dt><dd><p>The reconstruction itself.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">mic</span><span class="o">.</span><span class="n">propagate_wave</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s1">'hybrid'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">mic</span><span class="o">.</span><span class="n">physical_wave</span><span class="p">(</span><span class="n">pixels</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span> <span class="n">pixel_size</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
 <dl class="py property">
 <dt class="sig sig-object py" id="pySEA.rayTEM.assemblies.Microscope.planes">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">planes</span></span><a class="headerlink" href="#pySEA.rayTEM.assemblies.Microscope.planes" title="Link to this definition"></a></dt>
@@ -7021,7 +7092,7 @@ round lens; opposite powers give a quadrupole. Thin wrapper around
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pySEA.rayTEM.waveoptics.fourier_resample">
-<span class="sig-prename descclassname"><span class="pre">pySEA.rayTEM.waveoptics.</span></span><span class="sig-name descname"><span class="pre">fourier_resample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">d_in</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">d_out</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/waveoptics.html#fourier_resample"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.waveoptics.fourier_resample" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">pySEA.rayTEM.waveoptics.</span></span><span class="sig-name descname"><span class="pre">fourier_resample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">d_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_out</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">d_out</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/waveoptics.html#fourier_resample"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.waveoptics.fourier_resample" title="Link to this definition"></a></dt>
 <dd><p>Band-limited (Fourier-domain) resampling of a 2D field.</p>
 <p>Exact evaluation of the field’s trigonometric (sinc) interpolant on the
 requested output grid, preferred by the handoff over low-order real-space
@@ -7029,22 +7100,36 @@ interpolation. The interpolant is separable, so the evaluation is two small
 matrix products (a nonuniform inverse DFT per axis) — exact at <em>any</em> pitch
 ratio, not just commensurate grids. Values (not sums) are preserved; grids
 are centred per <a class="reference internal" href="#pySEA.rayTEM.waveoptics.transverse_coordinates" title="pySEA.rayTEM.waveoptics.transverse_coordinates"><code class="xref py py-func docutils literal notranslate"><span class="pre">transverse_coordinates()</span></code></a> (sample <code class="docutils literal notranslate"><span class="pre">n//2</span></code> at 0).</p>
+<p>Each of <code class="docutils literal notranslate"><span class="pre">d_in</span></code>, <code class="docutils literal notranslate"><span class="pre">n_out</span></code> and <code class="docutils literal notranslate"><span class="pre">d_out</span></code> is one value for both axes or a
+<code class="docutils literal notranslate"><span class="pre">(y,</span> <span class="pre">x)</span></code> pair, so a rectangular field, or one resampled to a different
+pitch per axis (an anisotropic scaled frame), takes the same path.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>field</strong> (<em>np.ndarray</em>) – Complex field <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">n)</span></code> (square), pitch <code class="docutils literal notranslate"><span class="pre">d_in</span></code>.</p></li>
-<li><p><strong>d_in</strong> (<em>float</em>) – Input sample spacing.</p></li>
-<li><p><strong>n_out</strong> (<em>int</em>) – Output samples per side.</p></li>
-<li><p><strong>d_out</strong> (<em>float</em>) – Output sample spacing (delivered exactly).</p></li>
+<li><p><strong>field</strong> (<em>np.ndarray</em>) – Complex field <code class="docutils literal notranslate"><span class="pre">(ny,</span> <span class="pre">nx)</span></code>, pitch <code class="docutils literal notranslate"><span class="pre">d_in</span></code>.</p></li>
+<li><p><strong>d_in</strong> (<em>float</em><em> or </em><em>Sequence</em><em>[</em><em>float</em><em>]</em>) – Input sample spacing, or <code class="docutils literal notranslate"><span class="pre">(d_y,</span> <span class="pre">d_x)</span></code>.</p></li>
+<li><p><strong>n_out</strong> (<em>int</em><em> or </em><em>Sequence</em><em>[</em><em>int</em><em>]</em>) – Output samples per side, or <code class="docutils literal notranslate"><span class="pre">(ny_out,</span> <span class="pre">nx_out)</span></code>.</p></li>
+<li><p><strong>d_out</strong> (<em>float</em><em> or </em><em>Sequence</em><em>[</em><em>float</em><em>]</em>) – Output sample spacing (delivered exactly), or <code class="docutils literal notranslate"><span class="pre">(d_y,</span> <span class="pre">d_x)</span></code>.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Resampled complex field <code class="docutils literal notranslate"><span class="pre">(n_out,</span> <span class="pre">n_out)</span></code>.</p>
+<dd class="field-even"><p>Resampled complex field <code class="docutils literal notranslate"><span class="pre">(ny_out,</span> <span class="pre">nx_out)</span></code>.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>np.ndarray</p>
 </dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>None</strong> – </p>
+</dd>
 </dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fourier_resample</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)),</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(2, 2)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fourier_resample</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">)),</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">))</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(3, 5)</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="py function">
@@ -7642,9 +7727,9 @@ native grid <code class="docutils literal notranslate"><span class="pre">Δx</sp
 <dd class="field-odd"><p>tuple</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>NotImplementedError</strong> – If a <code class="docutils literal notranslate"><span class="pre">target_dx</span></code> grid is requested on an anisotropic frame — the
-    band-limited resampler is square-grid only; reconstruct on the native
-    (rectangular-pixel) grid instead.</p>
+<dd class="field-even"><p><strong>None</strong> – A <code class="docutils literal notranslate"><span class="pre">target_dx</span></code> grid on an anisotropic frame resamples each axis at
+    its own scaled pitch (<code class="docutils literal notranslate"><span class="pre">target_dx/|s_x|</span></code>, <code class="docutils literal notranslate"><span class="pre">target_dx/|s_y|</span></code>), so
+    the output pixels are square either way.</p>
 </dd>
 </dl>
 <div class="admonition seealso">
@@ -9255,6 +9340,14 @@ if sea_eco IS installed, the SEASerializable object is wrapped, enabling direct 
 to wrap a function, we simply define it, do our custom stuff, then call super().funcname to call up to SEASerializable’s version, and do more custom stuff after
 if sea_eco is NOT installed, we create a dummy SEASerializable object, with dummy functions (which raise warnings) for the functions we expect to use
 All objects we then expect to integrate with sea_eco then inherit the SEASerializable class from here (whether it is wrapping sea_eco’s SEASerializable, or using the dummy version)</p>
+<dl class="py data">
+<dt class="sig sig-object py" id="pySEA.rayTEM.seashells.DEFAULT_PHYSICAL_DETECTOR">
+<span class="sig-prename descclassname"><span class="pre">pySEA.rayTEM.seashells.</span></span><span class="sig-name descname"><span class="pre">DEFAULT_PHYSICAL_DETECTOR</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'pixel_size':</span> <span class="pre">2e-06,</span> <span class="pre">'pixels':</span> <span class="pre">256}</span></span><a class="headerlink" href="#pySEA.rayTEM.seashells.DEFAULT_PHYSICAL_DETECTOR" title="Link to this definition"></a></dt>
+<dd><p>The virtual detector <a class="reference internal" href="#pySEA.rayTEM.seashells.scaled_wave_physical" title="pySEA.rayTEM.seashells.scaled_wave_physical"><code class="xref py py-func docutils literal notranslate"><span class="pre">scaled_wave_physical()</span></code></a> puts every plane on when
+none is named: 256 x 256 pixels of 2 µm, a camera-like grid (Eric,
+2026-12-17: 256 or 512 square, pixels of 1 to 3 µm).</p>
+</dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="pySEA.rayTEM.seashells.SEASerializable">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pySEA.rayTEM.seashells.</span></span><span class="sig-name descname"><span class="pre">SEASerializable</span></span><a class="reference internal" href="_modules/pySEA/rayTEM/seashells.html#SEASerializable"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.seashells.SEASerializable" title="Link to this definition"></a></dt>
@@ -9594,7 +9687,7 @@ listed in metadata). Returns <code class="docutils literal notranslate"><span cl
 
 <dl class="py function">
 <dt class="sig sig-object py" id="pySEA.rayTEM.seashells.make_scaled_wave_signalset">
-<span class="sig-prename descclassname"><span class="pre">pySEA.rayTEM.seashells.</span></span><span class="sig-name descname"><span class="pre">make_scaled_wave_signalset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">U</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dxi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">R</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tags</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'scaled</span> <span class="pre">wave'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">markers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pySEA/rayTEM/seashells.html#make_scaled_wave_signalset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.seashells.make_scaled_wave_signalset" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">pySEA.rayTEM.seashells.</span></span><span class="sig-name descname"><span class="pre">make_scaled_wave_signalset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">U</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dxi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">R</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tags</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'scaled</span> <span class="pre">wave'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">markers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pySEA/rayTEM/seashells.html#make_scaled_wave_signalset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.seashells.make_scaled_wave_signalset" title="Link to this definition"></a></dt>
 <dd><p>Wrap a stack of reduced fields and their frame state as a sea_eco <code class="docutils literal notranslate"><span class="pre">SignalSet</span></code>.</p>
 <p>Assembles the stacked result of a scaled-Fresnel run: the reduced field
 <code class="docutils literal notranslate"><span class="pre">U(z,</span> <span class="pre">η,</span> <span class="pre">ξ)</span></code> on an unstructured plane-<code class="docutils literal notranslate"><span class="pre">z</span></code> axis plus the ξ/η axes
@@ -9644,6 +9737,9 @@ metadata as the comma-joined string <code class="docutils literal notranslate"><
 <li><p><strong>markers</strong> (<em>Sequence</em><em>[</em><em>Mapping</em><em>] or </em><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><em>None</em></a><em>, </em><em>optional</em>) – The column’s <code class="docutils literal notranslate"><span class="pre">{&quot;kind&quot;,</span> <span class="pre">&quot;label&quot;,</span> <span class="pre">&quot;z&quot;}</span></code> lines and <code class="docutils literal notranslate"><span class="pre">{&quot;kind&quot;,</span> <span class="pre">&quot;label&quot;,</span>
 <span class="pre">&quot;z0&quot;,</span> <span class="pre">&quot;z1&quot;}</span></code> spans (metres), stored on U as PLOT-8 overlays bound to
 <code class="docutils literal notranslate"><span class="pre">plane_z</span></code>. By default <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>mode</strong> (<em>{&quot;scaled&quot;</em><em>, </em><em>&quot;hybrid&quot;}</em><em> or </em><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><em>None</em></a><em>, </em><em>optional</em>) – The propagation that produced the set, stored on U’s metadata as
+<code class="docutils literal notranslate"><span class="pre">propagation_mode</span></code> so a reader can tell a plain scaled run from a
+hybrid one. By default <code class="docutils literal notranslate"><span class="pre">None</span></code> (not recorded).</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -9934,6 +10030,21 @@ from the first Dimension’s <code class="docutils literal notranslate"><span cl
 </dl>
 </dd></dl>
 
+<dl class="py data">
+<dt class="sig sig-object py" id="pySEA.rayTEM.seashells.physical_wave_node">
+<span class="sig-prename descclassname"><span class="pre">pySEA.rayTEM.seashells.</span></span><span class="sig-name descname"><span class="pre">physical_wave_node</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#pySEA.rayTEM.seashells.physical_wave_node" title="Link to this definition"></a></dt>
+<dd><p>the scaled-wave SignalSet in,
+the fixed-detector wavefield out, recorded in the set’s Analysis like any
+other node call. The node consumes the set whole (it needs U and its frame
+companions together), so its callable builds the output Signal and its
+dimensions itself; <code class="docutils literal notranslate"><span class="pre">None</span></code> when sea_eco is absent.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The physical wave as a sea-eco pipeline node</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="pySEA.rayTEM.seashells.read_collins_wavefield">
 <span class="sig-prename descclassname"><span class="pre">pySEA.rayTEM.seashells.</span></span><span class="sig-name descname"><span class="pre">read_collins_wavefield</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pySEA/rayTEM/seashells.html#read_collins_wavefield"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.seashells.read_collins_wavefield" title="Link to this definition"></a></dt>
@@ -10104,6 +10215,74 @@ planes carry none. Works for both a real sea_eco <code class="docutils literal n
 <dt><a class="reference internal" href="#pySEA.rayTEM.seashells.make_scaled_wavefield_signal" title="pySEA.rayTEM.seashells.make_scaled_wavefield_signal"><code class="xref py py-obj docutils literal notranslate"><span class="pre">make_scaled_wavefield_signal</span></code></a></dt><dd><p>Stores the tag.</p>
 </dd>
 </dl>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pySEA.rayTEM.seashells.scaled_wave_physical">
+<span class="sig-prename descclassname"><span class="pre">pySEA.rayTEM.seashells.</span></span><span class="sig-name descname"><span class="pre">scaled_wave_physical</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scaled_wave</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pixels</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">256</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pixel_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">markers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pySEA/rayTEM/seashells.html#scaled_wave_physical"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.seashells.scaled_wave_physical" title="Link to this definition"></a></dt>
+<dd><p>Put every plane of a scaled wave on one fixed physical grid.</p>
+<p>The scaled-Fresnel result rides the beam: every plane has the same ξ/η
+samples while the physical size they cover changes with z. A camera does
+the opposite: fixed pixels, a fixed pixel count, whatever the beam does.
+This puts a <strong>virtual detector</strong> of <code class="docutils literal notranslate"><span class="pre">pixels</span></code> pixels of <code class="docutils literal notranslate"><span class="pre">pixel_size</span></code> at
+every logged plane and asks what the beam looks like on it: each plane is
+reconstructed as <a class="reference internal" href="#pySEA.rayTEM.seashells.scaled_wave_physical_plane" title="pySEA.rayTEM.seashells.scaled_wave_physical_plane"><code class="xref py py-func docutils literal notranslate"><span class="pre">scaled_wave_physical_plane()</span></code></a> does
+(<code class="docutils literal notranslate"><span class="pre">psi</span> <span class="pre">=</span> <span class="pre">(1/s)·U(x/s,</span> <span class="pre">y/s)·exp(ik</span> <span class="pre">r²/2R)</span></code>, handoff Eq 37), band-limited
+resampled onto that grid (Eq 44). One grid for every plane makes the
+result an ordinary wavefield stack, the same <code class="docutils literal notranslate"><span class="pre">(z,</span> <span class="pre">y,</span> <span class="pre">x)</span></code> Signal in metres
+the fixed-grid wave is, so any viewer draws it, through z included.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>scaled_wave</strong> (<em>SignalSet</em>) – A scaled-wave SignalSet as <a class="reference internal" href="#pySEA.rayTEM.seashells.make_scaled_wave_signalset" title="pySEA.rayTEM.seashells.make_scaled_wave_signalset"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_scaled_wave_signalset()</span></code></a> builds it,
+from a scaled or a hybrid run, in memory or read back from <code class="docutils literal notranslate"><span class="pre">.sea</span></code>.</p></li>
+<li><p><strong>pixels</strong> (<em>int</em><em> or </em><em>Sequence</em><em>[</em><em>int</em><em>]</em><em>, </em><em>optional</em>) – Detector pixels per side, or <code class="docutils literal notranslate"><span class="pre">(ny,</span> <span class="pre">nx)</span></code>. By default 256.</p></li>
+<li><p><strong>pixel_size</strong> (<em>float</em><em>, </em><em>optional</em>) – Detector pixel size (metres), the same on both axes. By default 2 µm.</p></li>
+<li><p><strong>markers</strong> (<em>Sequence</em><em>[</em><em>Mapping</em><em>] or </em><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><em>None</em></a><em>, </em><em>optional</em>) – The column’s marks, as <a class="reference internal" href="#pySEA.rayTEM.seashells.make_wavefield_signal" title="pySEA.rayTEM.seashells.make_wavefield_signal"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_wavefield_signal()</span></code></a> takes them, bound
+to the result’s <code class="docutils literal notranslate"><span class="pre">z</span></code> axis. By default <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>name</strong> (<em>str</em><em> or </em><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><em>None</em></a><em>, </em><em>optional</em>) – Name of the result; by default <code class="docutils literal notranslate"><span class="pre">&quot;&lt;set</span> <span class="pre">name&gt;</span> <span class="pre">physical&quot;</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The complex physical wavefield <code class="docutils literal notranslate"><span class="pre">(z,</span> <span class="pre">y,</span> <span class="pre">x)</span></code>, <code class="docutils literal notranslate"><span class="pre">z</span></code> the logged planes’
+positions, <code class="docutils literal notranslate"><span class="pre">x</span></code>/<code class="docutils literal notranslate"><span class="pre">y</span></code> the detector’s pixels, all in metres. Its
+metadata records the detector (<code class="docutils literal notranslate"><span class="pre">detector_pixels</span></code>,
+<code class="docutils literal notranslate"><span class="pre">detector_pixel_size_m</span></code>) and the scaled run’s <code class="docutils literal notranslate"><span class="pre">propagation_mode</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Signal</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">scaled_wave</span></code> is not a scaled-wave SignalSet, <code class="docutils literal notranslate"><span class="pre">pixels</span></code> is not
+    positive, or <code class="docutils literal notranslate"><span class="pre">pixel_size</span></code> is not a positive finite length.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>A plane whose beam is far smaller than a pixel (a crossover, the
+specimen) falls in a pixel or two; a plane wider than the detector is cut
+at its edge; outside the modelled field the detector reads zero, never a
+periodic replica (<code class="xref py py-func docutils literal notranslate"><span class="pre">waveoptics.reconstruct_physical_wave()</span></code>). That is
+the physics of one fixed grid, and why the scaled frame exists.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#pySEA.rayTEM.seashells.scaled_wave_physical_plane" title="pySEA.rayTEM.seashells.scaled_wave_physical_plane"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scaled_wave_physical_plane</span></code></a></dt><dd><p>One plane on its own native grid.</p>
+</dd>
+<dt><a class="reference internal" href="#pySEA.rayTEM.seashells.physical_wave_node" title="pySEA.rayTEM.seashells.physical_wave_node"><code class="xref py py-obj docutils literal notranslate"><span class="pre">physical_wave_node</span></code></a></dt><dd><p>This, as a recorded pipeline node.</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">assemblies.Microscope.physical_wave</span></code></dt><dd><p>Runs that node on a column’s result.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">stack</span> <span class="o">=</span> <span class="n">make_scaled_wave_signalset</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="nb">complex</span><span class="p">),</span> <span class="mf">1e-9</span><span class="p">,</span> <span class="mf">1e-9</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="mf">2.5e-12</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="p">[</span><span class="mf">4e-9</span><span class="p">,</span> <span class="mf">2e-9</span><span class="p">],</span> <span class="n">R</span><span class="o">=</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">],</span> <span class="n">tau</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">z</span><span class="o">=</span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">wave</span> <span class="o">=</span> <span class="n">scaled_wave_physical</span><span class="p">(</span><span class="n">stack</span><span class="p">,</span> <span class="n">pixels</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">pixel_size</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">d</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">wave</span><span class="o">.</span><span class="n">dimensions</span><span class="p">],</span> <span class="n">wave</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(['z', 'y', 'x'], (2, 4, 4))</span>
+</pre></div>
 </div>
 </dd></dl>
 
