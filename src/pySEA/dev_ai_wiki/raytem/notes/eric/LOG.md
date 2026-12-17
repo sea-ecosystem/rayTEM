@@ -2,6 +2,15 @@
 
 Newest entries at top.
 
+## 2026-12-17 — [Done] Scaled, hybrid and physical wavefields
+**Goal:** the physical wave is a default analysis of the scaled wave (fixed virtual-detector grid), and Poseidon offers scaled, hybrid and physical waves.
+**Why:** the physical view existed only inside Poseidon's Instrument window, and its section scoping cropped xi to a z span.
+TODO: [TODO_DONE_2026-12-17_physical-wave-analysis.md](TODO_DONE_2026-12-17_physical-wave-analysis.md) · Plan: [PLAN_2026-12-17_physical-wave-analysis.md](PLAN_2026-12-17_physical-wave-analysis.md)
+- [x] rayTEM machinery
+- [x] sea-pearl kinds
+- [x] Poseidon kinds and scoping fix
+**Outcome:** done in rayTEM, sea-pearl and Poseidon on `claude/funny-mccarthy-u7vzdv`. The physical wave is a recorded node in the scaled result's Analysis; sea-pearl ships it unrecorded because a recorded analysis is saved with the scaled set. Open items in the TODO.
+
 ## 2026-12-17 — [Done] Multipoles (6, 8, 12 pole) and compound windings
 **Goal:** a `Multipole` element for one physical body carrying several winding sets, on every propagation mode, with sea-pearl parts and controls to match.
 **Why:** sea-prism's spectrometer lenses (and our a/b dipoles and quads) are several windings on one 12-pole; today each winding is its own element and there is no element above order 2.

@@ -1585,7 +1585,7 @@ def factor_wave(psi: np.ndarray, dx: float, dy: float, wavelength: float,
 	return U, dx / s_x, dy / s_y
 
 
-def fourier_resample(field: np.ndarray, d_in: float, n_out: int, d_out: float) -> np.ndarray:
+def fourier_resample(field: np.ndarray, d_in, n_out, d_out) -> np.ndarray:
 	r"""Band-limited (Fourier-domain) resampling of a 2D field.
 
 	Exact evaluation of the field's trigonometric (sinc) interpolant on the
@@ -1595,30 +1595,51 @@ def fourier_resample(field: np.ndarray, d_in: float, n_out: int, d_out: float) -
 	ratio, not just commensurate grids. Values (not sums) are preserved; grids
 	are centred per :func:`transverse_coordinates` (sample ``n//2`` at 0).
 
+	Each of ``d_in``, ``n_out`` and ``d_out`` is one value for both axes or a
+	``(y, x)`` pair, so a rectangular field, or one resampled to a different
+	pitch per axis (an anisotropic scaled frame), takes the same path.
+
 	Parameters
 	----------
 	field : np.ndarray
-		Complex field ``(n, n)`` (square), pitch ``d_in``.
-	d_in : float
-		Input sample spacing.
-	n_out : int
-		Output samples per side.
-	d_out : float
-		Output sample spacing (delivered exactly).
+		Complex field ``(ny, nx)``, pitch ``d_in``.
+	d_in : float or Sequence[float]
+		Input sample spacing, or ``(d_y, d_x)``.
+	n_out : int or Sequence[int]
+		Output samples per side, or ``(ny_out, nx_out)``.
+	d_out : float or Sequence[float]
+		Output sample spacing (delivered exactly), or ``(d_y, d_x)``.
 
 	Returns
 	-------
 	np.ndarray
-		Resampled complex field ``(n_out, n_out)``.
+		Resampled complex field ``(ny_out, nx_out)``.
+
+	Raises
+	------
+	None
+
+	Examples
+	--------
+	>>> import numpy as np
+	>>> fourier_resample(np.ones((4, 4)), 1.0, 2, 0.5).shape
+	(2, 2)
+	>>> fourier_resample(np.ones((4, 6)), (1.0, 1.0), (3, 5), (0.5, 2.0)).shape
+	(3, 5)
 	"""
-	n = field.shape[0]
+	def pair(value):
+		return (value, value) if np.ndim(value) == 0 else (value[0], value[1])
+
+	(d_in_y, d_in_x), (n_out_y, n_out_x), (d_out_y, d_out_x) = pair(d_in), pair(n_out), pair(d_out)
+	n_y, n_x = field.shape[0], field.shape[1]
 	# spectrum referenced to the centre sample (index n//2 -> 0)
 	F = np.fft.fft2(np.fft.ifftshift(field))
-	freqs = np.fft.fftfreq(n, d_in)
-	x_out = (np.arange(n_out) - n_out // 2) * d_out
-	# nonuniform inverse-DFT matrix per axis: field(x) = (1/n^2) sum F e^{2*pi*i f x}
-	A = np.exp(2j * np.pi * np.outer(x_out, freqs))
-	return (A @ F @ A.T) / n**2
+	# nonuniform inverse-DFT matrix per axis: field(x) = (1/(ny nx)) sum F e^{2*pi*i f x}
+	A_y = np.exp(2j * np.pi * np.outer((np.arange(int(n_out_y)) - int(n_out_y) // 2) * d_out_y,
+									   np.fft.fftfreq(n_y, d_in_y)))
+	A_x = np.exp(2j * np.pi * np.outer((np.arange(int(n_out_x)) - int(n_out_x) // 2) * d_out_x,
+									   np.fft.fftfreq(n_x, d_in_x)))
+	return (A_y @ F @ A_x.T) / (n_y * n_x)
 
 
 def reconstruct_physical_wave(U: np.ndarray, dxi: float, deta: float,
@@ -1667,10 +1688,10 @@ def reconstruct_physical_wave(U: np.ndarray, dxi: float, deta: float,
 
 	Raises
 	------
-	NotImplementedError
-		If a ``target_dx`` grid is requested on an anisotropic frame — the
-		band-limited resampler is square-grid only; reconstruct on the native
-		(rectangular-pixel) grid instead.
+	None
+		A ``target_dx`` grid on an anisotropic frame resamples each axis at
+		its own scaled pitch (``target_dx/|s_x|``, ``target_dx/|s_y|``), so
+		the output pixels are square either way.
 
 	Related
 	-------
@@ -1689,24 +1710,25 @@ def reconstruct_physical_wave(U: np.ndarray, dxi: float, deta: float,
 	s_x, s_y = axis_components(s)
 	R_x, R_y = axis_components(R)
 	if target_dx is not None:
-		if s_x != s_y:
-			raise NotImplementedError("target_dx resampling is square-grid only; an anisotropic "
-									  "frame (s_x != s_y) reconstructs on its native rectangular "
-									  "pixels (dx = |s_x| dxi, dy = |s_y| deta). Omit target_dx.")
-		n_out = target_shape[0]
-		n_in = U.shape[0]
+		# Each axis is resampled at its own scaled pitch, so an anisotropic
+		# frame (s_x != s_y) lands on the same square physical pixels.
+		n_out_y, n_out_x = int(target_shape[0]), int(target_shape[1])
+		n_in_y, n_in_x = U.shape[0], U.shape[1]
 		dxi_out = target_dx / abs(s_x)
-		U = fourier_resample(U, dxi, n_out, dxi_out)
+		deta_out = target_dx / abs(s_y)
+		U = fourier_resample(U, (deta, dxi), (n_out_y, n_out_x), (deta_out, dxi_out))
 		# Band-limited resampling is PERIODIC, so a requested grid wider than the
 		# modelled one is filled with replicas of the beam -- a bright false peak
 		# where there is in fact no field. Outside the modelled field of view
 		# nothing was propagated, so zero it and say so.
-		half_in = 0.5 * n_in * abs(dxi)
-		if 0.5 * n_out * abs(dxi_out) > half_in + 1e-12 * half_in:
-			xi_out, eta_out = transverse_coordinates((n_out, n_out), dxi_out, dxi_out)
-			U = np.where((np.abs(xi_out) <= half_in) & (np.abs(eta_out) <= half_in),
-						 U, 0.0)
-		dxi = deta = dxi_out
+		half_xi = 0.5 * n_in_x * abs(dxi)
+		half_eta = 0.5 * n_in_y * abs(deta)
+		wider_x = 0.5 * n_out_x * abs(dxi_out) > half_xi + 1e-12 * half_xi
+		wider_y = 0.5 * n_out_y * abs(deta_out) > half_eta + 1e-12 * half_eta
+		if wider_x or wider_y:
+			xi_out, eta_out = transverse_coordinates((n_out_y, n_out_x), dxi_out, deta_out)
+			U = np.where((np.abs(xi_out) <= half_xi) & (np.abs(eta_out) <= half_eta), U, 0.0)
+		dxi, deta = dxi_out, deta_out
 	dx = abs(s_x) * dxi
 	dy = abs(s_y) * deta
 	if s_x == s_y:
