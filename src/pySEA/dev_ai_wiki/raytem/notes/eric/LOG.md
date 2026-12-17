@@ -2,6 +2,14 @@
 
 Newest entries at top.
 
+## 2026-12-17 — [Under Construction] Scaled, hybrid and physical wavefields
+**Goal:** the physical wave is a default analysis of the scaled wave (fixed virtual-detector grid), and Poseidon offers scaled, hybrid and physical waves.
+**Why:** the physical view existed only inside Poseidon's Instrument window, and its section scoping cropped xi to a z span.
+TODO: [TODO_ACTIVE_2026-12-17_physical-wave-analysis.md](TODO_ACTIVE_2026-12-17_physical-wave-analysis.md) · Plan: [PLAN_2026-12-17_physical-wave-analysis.md](PLAN_2026-12-17_physical-wave-analysis.md)
+- [ ] rayTEM machinery
+- [ ] sea-pearl kinds
+- [ ] Poseidon kinds and scoping fix
+
 ## 2026-12-05 — [Done] Aberration components read as `.ax`/`.ay`
 **Goal:** `Aberrations.from_metadata` reads `C12.ax`/`C12.ay` and refuses other suffixes.
 **Why:** sea-eco now writes our names (INST-6, Eric: "I should be using our convention"), and any suffix but `b` was read as the cosine part.
