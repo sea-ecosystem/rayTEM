@@ -85,7 +85,7 @@
     "name": "aperture_mask",
     "qualname": "aperture_mask",
     "path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 2318,
+    "source_lineno": 2296,
     "signature": "aperture_mask(field, dx, dy, radius, antialias)",
     "doc": "Apply a hard circular aperture to a field."
   },
@@ -94,7 +94,7 @@
     "name": "aperture_transmission",
     "qualname": "aperture_transmission",
     "path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 2353,
+    "source_lineno": 2331,
     "signature": "aperture_transmission(shape, dx, dy, radius, antialias)",
     "doc": "The aperture's transmission :math:`|T| \\in [0, 1]`, without applying it."
   },
@@ -112,7 +112,7 @@
     "name": "apply_thin_lens_scaled",
     "qualname": "apply_thin_lens_scaled",
     "path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 1748,
+    "source_lineno": 1726,
     "signature": "apply_thin_lens_scaled(s, R, power)",
     "doc": "Absorb a thin-lens focusing power into the scaled curvature state."
   },
@@ -130,7 +130,7 @@
     "name": "as_collins_wavefield",
     "qualname": "as_collins_wavefield",
     "path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 2150,
+    "source_lineno": 1951,
     "signature": "as_collins_wavefield(signal)",
     "doc": "Return any rayTEM wavefield as a Collins wavefield, without resampling."
   },
@@ -175,7 +175,7 @@
     "name": "bandlimited_disk",
     "qualname": "bandlimited_disk",
     "path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 2489,
+    "source_lineno": 2467,
     "signature": "bandlimited_disk(shape, dx, dy, radius)",
     "doc": "Exactly alias-free sampling of the sharp disk :math:`\\Theta(a - r)`."
   },
@@ -220,7 +220,7 @@
     "name": "boundary_window",
     "qualname": "boundary_window",
     "path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 1787,
+    "source_lineno": 1765,
     "signature": "boundary_window(shape, margin)",
     "doc": "Absorbing-boundary window: 1 in the interior, radial cosine \u2192 0 at the edge."
   },
@@ -274,7 +274,7 @@
     "name": "check_lengths",
     "qualname": "check_lengths",
     "path": "src/pySEA/rayTEM/assemblies.py",
-    "source_lineno": 4685,
+    "source_lineno": 4584,
     "signature": "check_lengths(section)",
     "doc": ""
   },
@@ -310,7 +310,7 @@
     "name": "collins_blocks",
     "qualname": "collins_blocks",
     "path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 2568,
+    "source_lineno": 2546,
     "signature": "collins_blocks(matrix)",
     "doc": "Split a 4 \u00d7 4 paraxial ray map into its 2 \u00d7 2 Collins blocks."
   },
@@ -319,7 +319,7 @@
     "name": "collins_field_at",
     "qualname": "collins_field_at",
     "path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 3028,
+    "source_lineno": 3006,
     "signature": "collins_field_at(field, lattice, center, tilt, curvature, wavelength, x, y)",
     "doc": "Evaluate a Collins-carried wave at physical points."
   },
@@ -328,7 +328,7 @@
     "name": "collins_intensity_on_grid",
     "qualname": "collins_intensity_on_grid",
     "path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 3085,
+    "source_lineno": 3063,
     "signature": "collins_intensity_on_grid(field, lattice, center, shape, dx, dy, grid_center)",
     "doc": "Integrate a Collins-carried wave's intensity over the pixels of a detector grid."
   },
@@ -337,7 +337,7 @@
     "name": "collins_propagate",
     "qualname": "collins_propagate",
     "path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 2982,
+    "source_lineno": 2960,
     "signature": "collins_propagate(field, lattice, curvature, wavelength, matrix)",
     "doc": "Carry a field through a linear paraxial map in one Collins step."
   },
@@ -346,7 +346,7 @@
     "name": "CollinsPlan",
     "qualname": "CollinsPlan",
     "path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 2657,
+    "source_lineno": 2635,
     "signature": "class CollinsPlan",
     "doc": "One Collins step, planned for a given input grid: kernels precomputed, applied in O(N log N)."
   },
@@ -940,7 +940,7 @@
     "name": "load_microscope",
     "qualname": "load_microscope",
     "path": "src/pySEA/rayTEM/assemblies.py",
-    "source_lineno": 4784,
+    "source_lineno": 4683,
     "signature": "load_microscope(filename)",
     "doc": "Load a microscope from ``.sea`` or ``.json``."
   },
@@ -949,7 +949,7 @@
     "name": "load_section",
     "qualname": "load_section",
     "path": "src/pySEA/rayTEM/assemblies.py",
-    "source_lineno": 4614,
+    "source_lineno": 4513,
     "signature": "load_section(filename)",
     "doc": ""
   },
@@ -1039,7 +1039,7 @@
     "name": "make_collins_wavefield_signal",
     "qualname": "make_collins_wavefield_signal",
     "path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 2056,
+    "source_lineno": 1857,
     "signature": "make_collins_wavefield_signal(data, lattice, center, tilt, curvature, wavelength, z, name)",
     "doc": "Wrap a Collins-carried field as a wavefield ``Signal``."
   },
@@ -1057,7 +1057,7 @@
     "name": "make_envelope_signal",
     "qualname": "make_envelope_signal",
     "path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1762,
+    "source_lineno": 1563,
     "signature": "make_envelope_signal(widths, z, quantities, units, markers, name, source)",
     "doc": "Wrap per-plane RMS beam widths as a sea_eco Signal with column markers."
   },
@@ -1075,7 +1075,7 @@
     "name": "make_ray_diagram_signal",
     "qualname": "make_ray_diagram_signal",
     "path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1690,
+    "source_lineno": 1491,
     "signature": "make_ray_diagram_signal(positions, z, markers, axis, frame, name, source)",
     "doc": "Wrap a ray diagram -- every ray's transverse position per plane -- as a sea_eco Signal."
   },
@@ -1094,7 +1094,7 @@
     "qualname": "make_scaled_wave_signalset",
     "path": "src/pySEA/rayTEM/seashells.py",
     "source_lineno": 909,
-    "signature": "make_scaled_wave_signalset(U, dxi, deta, wavelength, s, R, tau, z, tags, name, markers, mode)",
+    "signature": "make_scaled_wave_signalset(U, dxi, deta, wavelength, s, R, tau, z, tags, name, markers)",
     "doc": "Wrap a stack of reduced fields and their frame state as a sea_eco ``SignalSet``."
   },
   {
@@ -1120,7 +1120,7 @@
     "name": "make_wave_cross_section_signal",
     "qualname": "make_wave_cross_section_signal",
     "path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1836,
+    "source_lineno": 1637,
     "signature": "make_wave_cross_section_signal(profile, z, x, markers, name, source)",
     "doc": "Wrap a scaled-wave ``|\u03c8(x, 0, z)|`` cross-section as a sea_eco image Signal."
   },
@@ -1165,7 +1165,7 @@
     "name": "Microscope",
     "qualname": "Microscope",
     "path": "src/pySEA/rayTEM/assemblies.py",
-    "source_lineno": 1491,
+    "source_lineno": 1488,
     "signature": "class Microscope",
     "doc": "Microscope class represents a whole microscope, and is comprised of multiple MicroscopeSections. propagation through a Microscope results in propagation through individual MicroscopeSections"
   },
@@ -1174,7 +1174,7 @@
     "name": "MicroscopeSection",
     "qualname": "MicroscopeSection",
     "path": "src/pySEA/rayTEM/assemblies.py",
-    "source_lineno": 460,
+    "source_lineno": 457,
     "signature": "class MicroscopeSection",
     "doc": "MicroscopeSection class represents a portion of a microscope, and contains multiple Elements. propagation through a Section results in propagation through individual Elements."
   },
@@ -1381,7 +1381,7 @@
     "name": "propagate_free_scaled",
     "qualname": "propagate_free_scaled",
     "path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 1831,
+    "source_lineno": 1809,
     "signature": "propagate_free_scaled(U, dxi, deta, wavelength, dz, s, R, s_min, absorb)",
     "doc": "Propagate the scaled field U through one free segment of length ``dz``."
   },
@@ -1390,7 +1390,7 @@
     "name": "propagate_free_scaled_hybrid",
     "qualname": "propagate_free_scaled_hybrid",
     "path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 1927,
+    "source_lineno": 1905,
     "signature": "propagate_free_scaled_hybrid(U, dxi, deta, wavelength, dz, s, R, z, z_cross, safety, s_min, absorb, crossover)",
     "doc": "Propagate one free segment with automatic frame switching at crossovers."
   },
@@ -1489,7 +1489,7 @@
     "name": "read_collins_wavefield",
     "qualname": "read_collins_wavefield",
     "path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 2117,
+    "source_lineno": 1918,
     "signature": "read_collins_wavefield(signal)",
     "doc": "Read ``(data, lattice, center, tilt, curvature, wavelength, z)`` from a Collins wavefield."
   },
@@ -1498,7 +1498,7 @@
     "name": "read_display_signal",
     "qualname": "read_display_signal",
     "path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1908,
+    "source_lineno": 1709,
     "signature": "read_display_signal(signal)",
     "doc": "Read ``(data, axes, markers, metadata)`` from a display Signal or its fallback."
   },
@@ -1534,7 +1534,7 @@
     "name": "reconstruct_physical_wave",
     "qualname": "reconstruct_physical_wave",
     "path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 1645,
+    "source_lineno": 1624,
     "signature": "reconstruct_physical_wave(U, dxi, deta, wavelength, s, R, target_dx, target_shape)",
     "doc": "Reconstruct the ordinary paraxial wave from the scaled representation."
   },
@@ -1570,7 +1570,7 @@
     "name": "repair",
     "qualname": "repair",
     "path": "src/pySEA/rayTEM/assemblies.py",
-    "source_lineno": 4699,
+    "source_lineno": 4598,
     "signature": "repair(section, combine_drifts)",
     "doc": "Close gaps and overlaps in a section's element list, in place."
   },
@@ -1579,7 +1579,7 @@
     "name": "resample_screen",
     "qualname": "resample_screen",
     "path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 2410,
+    "source_lineno": 2388,
     "signature": "resample_screen(data, dx_src, dy_src, shape, dx, dy)",
     "doc": "Resample a supplied screen onto the grid actually being propagated."
   },
@@ -1633,7 +1633,7 @@
     "name": "roundjson",
     "qualname": "roundjson",
     "path": "src/pySEA/rayTEM/assemblies.py",
-    "source_lineno": 4596,
+    "source_lineno": 4495,
     "signature": "roundjson(jdict)",
     "doc": ""
   },
@@ -1642,7 +1642,7 @@
     "name": "safeReinstantiate",
     "qualname": "safeReinstantiate",
     "path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1970,
+    "source_lineno": 1771,
     "signature": "safeReinstantiate(source, cls)",
     "doc": ""
   },
@@ -1684,19 +1684,10 @@
   },
   {
     "kind": "function",
-    "name": "scaled_wave_physical",
-    "qualname": "scaled_wave_physical",
-    "path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1112,
-    "signature": "scaled_wave_physical(scaled_wave, pixels, pixel_size, markers, name)",
-    "doc": "Put every plane of a scaled wave on one fixed physical grid."
-  },
-  {
-    "kind": "function",
     "name": "scaled_wave_physical_plane",
     "qualname": "scaled_wave_physical_plane",
     "path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1255,
+    "source_lineno": 1029,
     "signature": "scaled_wave_physical_plane(scaled_wave, plane, name)",
     "doc": "Reconstruct the physical wavefield of one plane of a stored scaled wave."
   },
@@ -1945,19 +1936,10 @@
   },
   {
     "kind": "function",
-    "name": "test_a_fixed_run_has_no_physical_wave",
-    "qualname": "test_a_fixed_run_has_no_physical_wave",
-    "path": "src/pySEA/rayTEM/tests/test_physical_wave.py",
-    "source_lineno": 110,
-    "signature": "test_a_fixed_run_has_no_physical_wave()",
-    "doc": "Only scaled and hybrid runs have a physical analysis."
-  },
-  {
-    "kind": "function",
     "name": "test_a_fresh_axes_holds_the_corrector_alone",
     "qualname": "test_a_fresh_axes_holds_the_corrector_alone",
     "path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 128,
+    "source_lineno": 130,
     "signature": "test_a_fresh_axes_holds_the_corrector_alone()",
     "doc": "Nothing is assumed: the primary is stated, every other axis has to be."
   },
@@ -2008,19 +1990,10 @@
   },
   {
     "kind": "function",
-    "name": "test_a_physical_plane_matches_the_native_reconstruction",
-    "qualname": "test_a_physical_plane_matches_the_native_reconstruction",
-    "path": "src/pySEA/rayTEM/tests/test_physical_wave.py",
-    "source_lineno": 75,
-    "signature": "test_a_physical_plane_matches_the_native_reconstruction()",
-    "doc": "Where the detector grid equals a plane's native grid, the two agree."
-  },
-  {
-    "kind": "function",
     "name": "test_a_primary_that_is_not_the_identity_is_refused",
     "qualname": "test_a_primary_that_is_not_the_identity_is_refused",
     "path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 137,
+    "source_lineno": 139,
     "signature": "test_a_primary_that_is_not_the_identity_is_refused()",
     "doc": "The primary is the reference; a turned primary would contradict every other statement."
   },
@@ -2128,7 +2101,7 @@
     "name": "test_a_stack_transforms_row_by_row",
     "qualname": "test_a_stack_transforms_row_by_row",
     "path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 152,
+    "source_lineno": 154,
     "signature": "test_a_stack_transforms_row_by_row()",
     "doc": "A stack of vectors is each vector transformed."
   },
@@ -2341,15 +2314,6 @@
   },
   {
     "kind": "function",
-    "name": "test_an_anisotropic_frame_resamples_to_square_pixels",
-    "qualname": "test_an_anisotropic_frame_resamples_to_square_pixels",
-    "path": "src/pySEA/rayTEM/tests/test_physical_wave.py",
-    "source_lineno": 51,
-    "signature": "test_an_anisotropic_frame_resamples_to_square_pixels()",
-    "doc": "s_x != s_y on a prescribed grid gives square output pixels and amplitude 1/sqrt(s_x s_y)."
-  },
-  {
-    "kind": "function",
     "name": "test_an_anisotropic_frame_uses_each_axis_scale",
     "qualname": "test_an_anisotropic_frame_uses_each_axis_scale",
     "path": "src/pySEA/rayTEM/tests/test_scaled_wave_physical_plane.py",
@@ -2383,15 +2347,6 @@
     "source_lineno": 396,
     "signature": "test_an_ideal_reference_run_is_achromatic()",
     "doc": ""
-  },
-  {
-    "kind": "function",
-    "name": "test_an_unrecorded_physical_wave_leaves_the_scaled_result_alone",
-    "qualname": "test_an_unrecorded_physical_wave_leaves_the_scaled_result_alone",
-    "path": "src/pySEA/rayTEM/tests/test_physical_wave.py",
-    "source_lineno": 99,
-    "signature": "test_an_unrecorded_physical_wave_leaves_the_scaled_result_alone()",
-    "doc": "record=False gives the same data without touching the scaled result's Analysis."
   },
   {
     "kind": "function",
@@ -3367,15 +3322,6 @@
   },
   {
     "kind": "function",
-    "name": "test_fourier_resample_keeps_a_band_limited_field_per_axis",
-    "qualname": "test_fourier_resample_keeps_a_band_limited_field_per_axis",
-    "path": "src/pySEA/rayTEM/tests/test_physical_wave.py",
-    "source_lineno": 37,
-    "signature": "test_fourier_resample_keeps_a_band_limited_field_per_axis()",
-    "doc": "A rectangular field resampled per axis keeps its band-limited content."
-  },
-  {
-    "kind": "function",
     "name": "test_frame_focal_surface",
     "qualname": "test_frame_focal_surface",
     "path": "src/pySEA/rayTEM/tests/test_elements_sections_microscopes.py",
@@ -3487,7 +3433,7 @@
     "name": "test_golden_case",
     "qualname": "test_golden_case",
     "path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 89,
+    "source_lineno": 91,
     "signature": "test_golden_case(case)",
     "doc": "Every golden case of the scope-map schema's axes holds here."
   },
@@ -3889,15 +3835,6 @@
   },
   {
     "kind": "function",
-    "name": "test_propagate_wave_applies_the_default_detector",
-    "qualname": "test_propagate_wave_applies_the_default_detector",
-    "path": "src/pySEA/rayTEM/tests/test_physical_wave.py",
-    "source_lineno": 86,
-    "signature": "test_propagate_wave_applies_the_default_detector(mode)",
-    "doc": "A scaled or hybrid run stores the physical wave, recorded in the result's Analysis."
-  },
-  {
-    "kind": "function",
     "name": "test_pseudo_isotropic_pair_matches_scalar_path",
     "qualname": "test_pseudo_isotropic_pair_matches_scalar_path",
     "path": "src/pySEA/rayTEM/tests/test_scaled_fresnel.py",
@@ -4156,15 +4093,6 @@
     "source_lineno": 661,
     "signature": "test_scaled_signal_carries_crossover_marker()",
     "doc": ""
-  },
-  {
-    "kind": "function",
-    "name": "test_scaled_wave_physical_puts_every_plane_on_one_grid",
-    "qualname": "test_scaled_wave_physical_puts_every_plane_on_one_grid",
-    "path": "src/pySEA/rayTEM/tests/test_physical_wave.py",
-    "source_lineno": 60,
-    "signature": "test_scaled_wave_physical_puts_every_plane_on_one_grid()",
-    "doc": "Every plane comes out on the same detector grid, in metres, with z kept."
   },
   {
     "kind": "function",
@@ -4513,7 +4441,7 @@
     "name": "test_the_primary_is_never_removed",
     "qualname": "test_the_primary_is_never_removed",
     "path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 143,
+    "source_lineno": 145,
     "signature": "test_the_primary_is_never_removed()",
     "doc": "Withdrawing the reference would leave every matrix stated against nothing."
   },
@@ -4549,7 +4477,7 @@
     "name": "test_the_twin_axes_survive_a_sea_round_trip",
     "qualname": "test_the_twin_axes_survive_a_sea_round_trip",
     "path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 169,
+    "source_lineno": 171,
     "signature": "test_the_twin_axes_survive_a_sea_round_trip(tmp_path)",
     "doc": "Matrices, components, descriptions and the primary come back as the classes that wrote them."
   },
@@ -4558,7 +4486,7 @@
     "name": "test_the_twin_axes_survive_the_flat_json_layout",
     "qualname": "test_the_twin_axes_survive_the_flat_json_layout",
     "path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 188,
+    "source_lineno": 190,
     "signature": "test_the_twin_axes_survive_the_flat_json_layout(tmp_path)",
     "doc": "``Microscope.save`` writes the axes as plain data and ``load_microscope`` reads them."
   },
@@ -4567,7 +4495,7 @@
     "name": "test_the_twin_carries_axes",
     "qualname": "test_the_twin_carries_axes",
     "path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 159,
+    "source_lineno": 161,
     "signature": "test_the_twin_carries_axes()",
     "doc": "A column starts with the corrector alone; a slice and a copy keep what it states."
   },

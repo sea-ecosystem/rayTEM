@@ -23,26 +23,26 @@
 |   `scaled_delta_tau(dz, s0, R0)` | 196 |
 |   `factor_wave(psi, dx, dy, wavelength, s, R)` | 201 |
 |   `fourier_resample(field, d_in, n_out, d_out)` | 205 |
-|   `reconstruct_physical_wave(U, dxi, deta, wavelength, s, R, target_dx=None, target_shape=None)` | 212 |
-|   `axis_components(value)` / `join_axes(vx, vy)` | 219 |
-|   `rotate_field(U, angle)` | 227 |
-|   `segment_block(dz, kappa)` / `_segment_slope(...)` / `segment_zero(...)` | 238 |
-|   `scaled_delta_tau_quadratic(dz, s0, R0, kappa)` | 259 |
-|   `propagate_quadratic_segment_scaled(U, dxi, deta, wavelength, dz, s, R, kappa, s_min=1e-3, absorb=0.0, rotate=0.0)` | 283 |
-|   `apply_thin_lens_scaled(s, R, power)` | 312 |
-|   `beam_support_radius(U, dxi, deta, threshold=1e-6)` / `beam_support_extents(...)` | 318 |
-|   `propagate_free_scaled(U, dxi, deta, wavelength, dz, s, R, s_min=1e-3, absorb=0.0)` | 326 |
-| Frame switching (crossover traversal) | 335 |
-|   `min_representable_curvature(n, dxi, wavelength, s, safety=0.5, x_max=None)` | 340 |
-|   `change_scaled_frame(U, dxi, deta, wavelength, s_old, R_old, R_new, s_new=None, safety=0.5)` | 347 |
-|   `propagate_free_scaled_hybrid(U, dxi, deta, wavelength, dz, s, R, z, z_cross=None, safety=0.5, s_min=1e-3, absorb=0.0, crossover='flat')` | 358 |
-|   `propagate_quadratic_segment_hybrid(U, dxi, deta, wavelength, dz, s, R, kappa, ...)` | 392 |
-| Collins (linear canonical) step — the fifth mode's numerics | 412 |
-|   `collins_blocks(matrix)` | 420 |
-|   `CollinsPlan(shape, lattice, curvature, wavelength, matrix)` | 423 |
-|   `collins_propagate(field, lattice, curvature, wavelength, matrix)` | 443 |
-|   `collins_field_at(field, lattice, center, tilt, curvature, wavelength, x, y)` | 446 |
-|   `collins_intensity_on_grid(field, lattice, center, shape, dx, dy, grid_center=(0,0))` | 449 |
+|   `reconstruct_physical_wave(U, dxi, deta, wavelength, s, R, target_dx=None, target_shape=None)` | 211 |
+|   `axis_components(value)` / `join_axes(vx, vy)` | 216 |
+|   `rotate_field(U, angle)` | 224 |
+|   `segment_block(dz, kappa)` / `_segment_slope(...)` / `segment_zero(...)` | 235 |
+|   `scaled_delta_tau_quadratic(dz, s0, R0, kappa)` | 256 |
+|   `propagate_quadratic_segment_scaled(U, dxi, deta, wavelength, dz, s, R, kappa, s_min=1e-3, absorb=0.0, rotate=0.0)` | 280 |
+|   `apply_thin_lens_scaled(s, R, power)` | 309 |
+|   `beam_support_radius(U, dxi, deta, threshold=1e-6)` / `beam_support_extents(...)` | 315 |
+|   `propagate_free_scaled(U, dxi, deta, wavelength, dz, s, R, s_min=1e-3, absorb=0.0)` | 323 |
+| Frame switching (crossover traversal) | 332 |
+|   `min_representable_curvature(n, dxi, wavelength, s, safety=0.5, x_max=None)` | 337 |
+|   `change_scaled_frame(U, dxi, deta, wavelength, s_old, R_old, R_new, s_new=None, safety=0.5)` | 344 |
+|   `propagate_free_scaled_hybrid(U, dxi, deta, wavelength, dz, s, R, z, z_cross=None, safety=0.5, s_min=1e-3, absorb=0.0, crossover='flat')` | 355 |
+|   `propagate_quadratic_segment_hybrid(U, dxi, deta, wavelength, dz, s, R, kappa, ...)` | 389 |
+| Collins (linear canonical) step — the fifth mode's numerics | 409 |
+|   `collins_blocks(matrix)` | 417 |
+|   `CollinsPlan(shape, lattice, curvature, wavelength, matrix)` | 420 |
+|   `collins_propagate(field, lattice, curvature, wavelength, matrix)` | 440 |
+|   `collins_field_at(field, lattice, center, tilt, curvature, wavelength, x, y)` | 443 |
+|   `collins_intensity_on_grid(field, lattice, center, shape, dx, dy, grid_center=(0,0))` | 446 |
 <!-- END AUTO-GENERATED TOC -->
 
 # waveoptics.py
@@ -206,15 +206,12 @@ frame (s, R). Inverse of `reconstruct_physical_wave`.
 Band-limited resampling by exact separable trigonometric (sinc) interpolation
 — two small nonuniform-inverse-DFT matrix products, exact at any pitch ratio.
 Used by Eq 44 target-grid reconstruction; value-preserving; grids centered per
-`transverse_coordinates`. `d_in`, `n_out` and `d_out` take a scalar or a
-`(y, x)` pair, so a rectangular field resamples with a pitch per axis.
+`transverse_coordinates`.
 
 ### `reconstruct_physical_wave(U, dxi, deta, wavelength, s, R, target_dx=None, target_shape=None)`
 Eq 37 (boxed): ψ = (1/s)·U(x/s, y/s)·exp[ik(x²+y²)/2R]. Native grid (Eq 41):
 no interpolation, Δx = |s|·Δξ. Prescribed grid (Eq 44): `fourier_resample` of
-U at ξ_p = x_p/s. The e^{ikz} carrier is NOT applied. An anisotropic frame
-(s_x ≠ s_y) on a prescribed grid resamples each axis by its own s, giving
-square output pixels of `target_dx` (it used to raise NotImplementedError).
+U at ξ_p = x_p/s. The e^{ikz} carrier is NOT applied.
 
 ### `axis_components(value)` / `join_axes(vx, vy)`
 The scalar-or-pair convention for **anisotropic frames**

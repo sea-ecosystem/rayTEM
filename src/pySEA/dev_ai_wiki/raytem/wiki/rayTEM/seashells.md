@@ -11,8 +11,8 @@
 | SEASerializable (sea_eco absent) | 92 |
 | Module-level functions | 98 |
 |   Signal factories and readers (the wave/rays/covariance seam) | 100 |
-|   Display-Signal factories (derived views with PLOT-8 markers) | 190 |
-|   `safeReinstantiate(source, cls)` | 235 |
+|   Display-Signal factories (derived views with PLOT-8 markers) | 168 |
+|   `safeReinstantiate(source, cls)` | 213 |
 <!-- END AUTO-GENERATED TOC -->
 
 # seashells.py
@@ -155,28 +155,6 @@ warning) when sea_eco is absent:
   Matches `Microscope.wavefield_at(z)` on every stored plane (tested).
   `IndexError` for a plane outside the stack; `ValueError` for a set with no
   `U` on `(plane_z, eta, xi)` or a companion missing.
-- `scaled_wave_physical(scaled_wave, pixels=256, pixel_size=2e-6, markers, name)`
-  — the **physical wave**: every stored plane reconstructed (ψ above) and
-  band-limited-resampled onto one fixed virtual detector of `pixels`
-  (`int` or `(ny, nx)`) pixels of `pixel_size` metres, as one complex
-  `(z, y, x)` Signal in metres (`detector_pixels`, `detector_pixel_size_m`,
-  `propagation_mode` in metadata). A plane whose modelled field is smaller
-  than the detector is zero-filled outside it; a beam narrower than a pixel
-  (a crossover) falls in one pixel, which is accepted (Eric, 2026-12-17).
-  Anisotropic frames resample per axis to square output pixels.
-  `ValueError` for a non-positive grid. `_scaled_wave_frames` is the shared
-  reader both this and `scaled_wave_physical_plane` use.
-- `physical_wave_node` — the same as a sea-eco `PipelineNode`
-  (`scaled_wave_to_physical_detector`, origin `raytem`,
-  `consume_collections=True`), so calling it on a scaled SignalSet is
-  recorded in that set's Analysis; `None` without sea_eco. The scaled set's
-  storage is unchanged: the physical wave is an analysis of it.
-  `make_scaled_wave_signalset(..., mode=)` records the run's
-  `propagation_mode` (`scaled`/`hybrid`) on U.
-  **Size:** a recorded call's output is a private Analysis item, and sea-eco
-  serializes the private pool, so saving the scaled set carries the physical
-  wave too (about 4× the bytes on a 64² test column). A consumer that ships
-  each result on its own uses `Microscope.physical_wave(record=False)`.
 - `make_rays_signalset(rays, I, R, components, name)` — rays + I + R on shared
   plane-z/ray axes.
 - `make_covariance_signal(covariance, z, components, name)` — per-plane Σ stack.
