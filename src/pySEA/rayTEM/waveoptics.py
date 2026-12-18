@@ -24,6 +24,7 @@ whole z-stack of wavefields share one calibrated ``(x, y)`` grid.
 from __future__ import annotations
 
 import numpy as np
+from collections.abc import Sequence
 
 
 def transverse_coordinates(shape: tuple, dx: float, dy: float) -> tuple:
@@ -2405,6 +2406,55 @@ def aperture_transmission(shape: tuple, dx: float, dy: float, radius: float,
 		return (r <= radius).astype(float)
 	px = max(abs(dx), abs(dy))
 	return np.clip(0.5 + (radius - r) / px, 0.0, 1.0)
+
+
+def slit_transmission(shape: tuple, dx: float, dy: float, half_widths: Sequence,
+					  antialias: bool = True) -> np.ndarray:
+	r"""A rectangular aperture's transmission :math:`|T| \in [0, 1]`: two blade pairs, either open.
+
+	The rectangular counterpart of :func:`aperture_transmission`, for a beam trap
+	or energy slit. Each axis gets the same one-pixel linear edge ramp, and the
+	two multiply; an axis whose half width is ``None`` is open (``T = 1``).
+
+	Parameters
+	----------
+	shape : tuple of int
+		Field shape ``(ny, nx)``.
+	dx, dy : float
+		Sample spacings (metres); physical spacings on the scaled path.
+	half_widths : Sequence[float or None]
+		``(half_width_x, half_width_y)`` in metres; ``None`` leaves an axis open.
+	antialias : bool, optional
+		Edge-coverage transmission, by default True; ``False`` is binary.
+
+	Returns
+	-------
+	np.ndarray
+		Real transmission in ``[0, 1]``, shape ``shape``.
+
+	Raises
+	------
+	None
+
+	See Also
+	--------
+	aperture_transmission : The round aperture.
+
+	Examples
+	--------
+	>>> slit_transmission((8, 8), 1e-6, 1e-6, (2e-6, None)).shape
+	(8, 8)
+	"""
+	X, Y = transverse_coordinates(shape, dx, dy)
+	T = np.ones(shape)
+	for coordinate, pitch, width in ((X, dx, half_widths[0]), (Y, dy, half_widths[1])):
+		if width is None or np.isinf(width):
+			continue
+		if antialias:
+			T = T * np.clip(0.5 + (float(width) - np.abs(coordinate)) / abs(pitch), 0.0, 1.0)
+		else:
+			T = T * (np.abs(coordinate) <= width)
+	return T
 
 
 def resample_screen(data: np.ndarray, dx_src: float, dy_src: float,
