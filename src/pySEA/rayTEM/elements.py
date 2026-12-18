@@ -5505,7 +5505,7 @@ class Prism(Element):
 			m[0,1] = self.radius * xp.sin(u)
 			m[1,0] = - xp.sin(u)/self.radius
 		else:
-			m = Drift.transfer_matrix(s)
+			m = Drift(length=s).transfer_matrix()
 
 		return fix_mat_dims(m,["x","xt","y","yt","z","E"])
 		

@@ -2,6 +2,12 @@
 
 Newest entries at top.
 
+## 2026-12-18 — [Done] An unpowered Prism transfers as a drift
+**Goal:** a column holding a `Prism` at `strength=0` (its default) traces.
+**Why:** `Prism.bending_matrix` called `Drift.transfer_matrix(s)` unbound with a float, so the sea-pearl emulator could not trace the U200 once sea-prism's section `E` (prism `EP1`) was inserted.
+- [x] `Drift(length=s).transfer_matrix()`; new test `tests/test_prism_unpowered.py`
+**Outcome:** the U200 with sea-prism's `E` traces over the emulator.
+
 ## 2026-12-17 — [Done] Scaled, hybrid and physical wavefields
 **Goal:** the physical wave is a default analysis of the scaled wave (fixed virtual-detector grid), and Poseidon offers scaled, hybrid and physical waves.
 **Why:** the physical view existed only inside Poseidon's Instrument window, and its section scoping cropped xi to a z span.
