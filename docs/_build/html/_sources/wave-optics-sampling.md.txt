@@ -541,3 +541,19 @@ the local ray height (`CollinsTransfer._walk`). Checked against the fixed path
   with flowing saturable gain. 2: Fast Fourier transform method,"
   *Appl. Opt.* **14**, 1874 (1975) (the coordinate-scaling transform behind
   `propagate_wave(mode='scaled'|'hybrid')`).
+
+## SEA Bloch exit waves and array backends
+
+sea-bloch supplies complex SEA wave channels on a physical lattice. Use the
+column's `collins_transfer("sample", "CCD").apply(wave)` for every channel and
+sum **intensities** after the optical transform. Each wave carries its outgoing
+wavelength, including energy gain/loss; the supplied ray maps stay the user's
+maps and do not acquire inferred magnetic chromatic corrections.
+
+Supported Collins FFT transforms, apertures and detector sampling preserve
+Torch complex fields through sea-eco's backend. Small geometry arrays remain
+CPU metadata. A mixed rotated transform requiring cubic resampling raises an
+explicit capability error on Torch. NumPy retains the established SciPy path.
+
+Column JSON saving accepts current flat sea-eco provenance and legacy
+payload-wrapped provenance. `.sea` remains the full scientific interchange.

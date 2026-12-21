@@ -104,12 +104,14 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayLike</span>
 
+<span class="n">array_backend</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="n">sea_available</span> <span class="o">=</span> <span class="kc">False</span>
 <span class="k">try</span><span class="p">:</span>
 	<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="s2">"../../"</span><span class="p">)</span>
 	<span class="kn">from</span><span class="w"> </span><span class="nn">pySEA.sea_eco.architecture.base_structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">SEASerializable</span> <span class="k">as</span> <span class="n">_SEASerializable</span>
 	<span class="kn">from</span><span class="w"> </span><span class="nn">pySEA.sea_eco.architecture.base_structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Signal</span> <span class="k">as</span> <span class="n">_Signal</span><span class="p">,</span> <span class="n">Dimension</span> <span class="k">as</span> <span class="n">_Dimension</span><span class="p">,</span> <span class="n">SignalSet</span> <span class="k">as</span> <span class="n">_SignalSet</span>
 	<span class="kn">from</span><span class="w"> </span><span class="nn">pySEA.sea_eco.architecture.base_structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Metadata</span> <span class="k">as</span> <span class="n">_Metadata</span>
+	<span class="kn">from</span><span class="w"> </span><span class="nn">pySEA.sea_eco</span><span class="w"> </span><span class="kn">import</span> <span class="n">backend</span> <span class="k">as</span> <span class="n">array_backend</span>
 	<span class="n">sea_available</span> <span class="o">=</span> <span class="kc">True</span>
 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
 	<span class="nb">print</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">+</span><span class="s2">". This is just a warning from rayTEM.seashells: rayTEM pySEA integration will not work."</span><span class="p">)</span>
@@ -420,7 +422,7 @@
 <span class="sd">	read_wavefield : Inverse accessor returning ``(data, dx, dy, wavelength, z)``.</span>
 <span class="sd">	"""</span>
 	<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_np</span>
-	<span class="n">data</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+	<span class="n">data</span> <span class="o">=</span> <span class="n">wave_array</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
 	<span class="k">if</span> <span class="ow">not</span> <span class="n">sea_available</span><span class="p">:</span>
 		<span class="n">warn</span><span class="p">(</span><span class="s2">"sea_eco is not installed; make_wavefield_signal returns a lightweight "</span>
 			 <span class="s2">"_Wavefield fallback (no .sea serialization)."</span><span class="p">)</span>
@@ -577,7 +579,7 @@
 <span class="sd">	phase_space_of : Reads the domain tag back.</span>
 <span class="sd">	"""</span>
 	<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_np</span>
-	<span class="n">data</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+	<span class="n">data</span> <span class="o">=</span> <span class="n">wave_array</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
 	<span class="k">if</span> <span class="ow">not</span> <span class="n">sea_available</span><span class="p">:</span>
 		<span class="k">return</span> <span class="n">_Phase</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">"position"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
 	<span class="n">ny</span><span class="p">,</span> <span class="n">nx</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:]</span>
@@ -624,7 +626,7 @@
 <span class="sd">	phase_space_of : Reads the domain tag back.</span>
 <span class="sd">	"""</span>
 	<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_np</span>
-	<span class="n">data</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+	<span class="n">data</span> <span class="o">=</span> <span class="n">wave_array</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
 	<span class="k">if</span> <span class="ow">not</span> <span class="n">sea_available</span><span class="p">:</span>
 		<span class="k">return</span> <span class="n">_Phase</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="s2">"scattering"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
 	<span class="n">fxdim</span> <span class="o">=</span> <span class="n">_Dimension</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"f_x"</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"scattering"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">fx</span><span class="p">),</span>
@@ -904,7 +906,7 @@
 <span class="sd">	make_wavefield_signal : The physical (unscaled) wavefield factory.</span>
 <span class="sd">	"""</span>
 	<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_np</span>
-	<span class="n">U</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">U</span><span class="p">)</span>
+	<span class="n">U</span> <span class="o">=</span> <span class="n">wave_array</span><span class="p">(</span><span class="n">U</span><span class="p">)</span>
 	<span class="k">if</span> <span class="ow">not</span> <span class="n">sea_available</span><span class="p">:</span>
 		<span class="n">warn</span><span class="p">(</span><span class="s2">"sea_eco is not installed; make_scaled_wavefield_signal returns a "</span>
 			 <span class="s2">"lightweight _ScaledWavefield fallback (no .sea serialization)."</span><span class="p">)</span>
@@ -1120,7 +1122,7 @@
 	<span class="k">if</span> <span class="ow">not</span> <span class="n">sea_available</span><span class="p">:</span>
 		<span class="n">warn</span><span class="p">(</span><span class="s2">"sea_eco is not installed; make_scaled_wave_signalset requires sea_eco and returns None."</span><span class="p">)</span>
 		<span class="k">return</span> <span class="kc">None</span>
-	<span class="n">U</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">U</span><span class="p">)</span>
+	<span class="n">U</span> <span class="o">=</span> <span class="n">wave_array</span><span class="p">(</span><span class="n">U</span><span class="p">)</span>
 	<span class="n">n_planes</span><span class="p">,</span> <span class="n">neta</span><span class="p">,</span> <span class="n">nxi</span> <span class="o">=</span> <span class="n">U</span><span class="o">.</span><span class="n">shape</span>
 	<span class="n">zvals</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
 	<span class="n">zscale</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">zvals</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">zvals</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">zvals</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="mf">1.0</span>
@@ -2065,7 +2067,7 @@
 <span class="sd">	as_collins_wavefield : Convert a fixed or scaled wavefield.</span>
 <span class="sd">	"""</span>
 	<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_np</span>
-	<span class="n">data</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+	<span class="n">data</span> <span class="o">=</span> <span class="n">wave_array</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
 	<span class="n">L</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">lattice</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
 	<span class="n">x0</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">center</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 	<span class="n">t0</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">tilt</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
@@ -2161,18 +2163,42 @@
 		<span class="n">U</span><span class="p">,</span> <span class="n">dxi</span><span class="p">,</span> <span class="n">deta</span><span class="p">,</span> <span class="n">wavelength</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">R</span><span class="p">,</span> <span class="n">_tau</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">read_scaled_wavefield</span><span class="p">(</span><span class="n">signal</span><span class="p">)</span>
 		<span class="n">s_x</span><span class="p">,</span> <span class="n">s_y</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="p">(</span><span class="nb">tuple</span><span class="p">,</span> <span class="nb">list</span><span class="p">))</span> <span class="k">else</span> <span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">s</span><span class="p">))</span>
 		<span class="n">R_x</span><span class="p">,</span> <span class="n">R_y</span> <span class="o">=</span> <span class="p">(</span><span class="n">R</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="p">(</span><span class="nb">tuple</span><span class="p">,</span> <span class="nb">list</span><span class="p">))</span> <span class="k">else</span> <span class="p">(</span><span class="n">R</span><span class="p">,</span> <span class="n">R</span><span class="p">))</span>
-		<span class="n">U</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">U</span><span class="p">)</span>
+		<span class="n">U</span> <span class="o">=</span> <span class="n">wave_array</span><span class="p">(</span><span class="n">U</span><span class="p">)</span>
 		<span class="k">if</span> <span class="n">U</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
 			<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"as_collins_wavefield converts one plane; got a stack."</span><span class="p">)</span>
 		<span class="n">Q</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">diag</span><span class="p">([</span><span class="mf">0.0</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">_np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">R_x</span><span class="p">)</span> <span class="k">else</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">R_x</span><span class="p">,</span> <span class="mf">0.0</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">_np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">R_y</span><span class="p">)</span> <span class="k">else</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">R_y</span><span class="p">])</span>
 		<span class="k">return</span> <span class="n">make_collins_wavefield_signal</span><span class="p">(</span><span class="n">U</span> <span class="o">/</span> <span class="n">_np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">s_x</span> <span class="o">*</span> <span class="n">s_y</span><span class="p">)),</span> <span class="n">_np</span><span class="o">.</span><span class="n">diag</span><span class="p">([</span><span class="n">s_x</span> <span class="o">*</span> <span class="n">dxi</span><span class="p">,</span> <span class="n">s_y</span> <span class="o">*</span> <span class="n">deta</span><span class="p">]),</span>
 											 <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">Q</span><span class="p">,</span> <span class="n">wavelength</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="n">z</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
 	<span class="n">data</span><span class="p">,</span> <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">wavelength</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">read_wavefield</span><span class="p">(</span><span class="n">signal</span><span class="p">)</span>
-	<span class="n">data</span> <span class="o">=</span> <span class="n">_np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+	<span class="n">data</span> <span class="o">=</span> <span class="n">wave_array</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
 	<span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
 		<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"as_collins_wavefield converts one plane; got a stack."</span><span class="p">)</span>
 	<span class="k">return</span> <span class="n">make_collins_wavefield_signal</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">_np</span><span class="o">.</span><span class="n">diag</span><span class="p">([</span><span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">]),</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
 										 <span class="n">_np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="n">wavelength</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="n">z</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="wave_array">
+<a class="viewcode-back" href="../../../api_reference.html#pySEA.rayTEM.seashells.wave_array">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">wave_array</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Read a wave's samples without moving tensors to the host.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    value : array-like</span>
+<span class="sd">        Wave samples or a SEA lazy array view.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    array-like</span>
+<span class="sd">        Existing NumPy/Torch samples. Metadata arrays remain host-side.</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="s1">'_read'</span><span class="p">):</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">_read</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">array_backend</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">array_backend</span><span class="o">.</span><span class="n">_is_tensor</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">value</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></div>
 
 </pre></div>
 

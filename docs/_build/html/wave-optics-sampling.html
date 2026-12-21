@@ -74,6 +74,7 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#other-remedies-roadmap">Other remedies (roadmap)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#references">References</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sea-bloch-exit-waves-and-array-backends">SEA Bloch exit waves and array backends</a></li>
 </ul>
 </li>
 </ul>
@@ -689,6 +690,20 @@ with flowing saturable gain. 2: Fast Fourier transform method,”
 <em>Appl. Opt.</em> <strong>14</strong>, 1874 (1975) (the coordinate-scaling transform behind
 <code class="docutils literal notranslate"><span class="pre">propagate_wave(mode='scaled'|'hybrid')</span></code>).</p></li>
 </ul>
+</section>
+<section id="sea-bloch-exit-waves-and-array-backends">
+<h2>SEA Bloch exit waves and array backends<a class="headerlink" href="#sea-bloch-exit-waves-and-array-backends" title="Link to this heading"></a></h2>
+<p>sea-bloch supplies complex SEA wave channels on a physical lattice. Use the
+column’s <code class="docutils literal notranslate"><span class="pre">collins_transfer(&quot;sample&quot;,</span> <span class="pre">&quot;CCD&quot;).apply(wave)</span></code> for every channel and
+sum <strong>intensities</strong> after the optical transform. Each wave carries its outgoing
+wavelength, including energy gain/loss; the supplied ray maps stay the user’s
+maps and do not acquire inferred magnetic chromatic corrections.</p>
+<p>Supported Collins FFT transforms, apertures and detector sampling preserve
+Torch complex fields through sea-eco’s backend. Small geometry arrays remain
+CPU metadata. A mixed rotated transform requiring cubic resampling raises an
+explicit capability error on Torch. NumPy retains the established SciPy path.</p>
+<p>Column JSON saving accepts current flat sea-eco provenance and legacy
+payload-wrapped provenance. <code class="docutils literal notranslate"><span class="pre">.sea</span></code> remains the full scientific interchange.</p>
 </section>
 </section>
 

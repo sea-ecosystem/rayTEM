@@ -481,6 +481,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.seashells.scaled_frame_crossover"><code class="docutils literal notranslate"><span class="pre">scaled_frame_crossover()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.seashells.scaled_frame_tag"><code class="docutils literal notranslate"><span class="pre">scaled_frame_tag()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.seashells.scaled_wave_physical_plane"><code class="docutils literal notranslate"><span class="pre">scaled_wave_physical_plane()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.seashells.wave_array"><code class="docutils literal notranslate"><span class="pre">wave_array()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -10177,6 +10178,23 @@ not applied.</p>
 <span class="go">(5e-10, (2+0j))</span>
 </pre></div>
 </div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pySEA.rayTEM.seashells.wave_array">
+<span class="sig-prename descclassname"><span class="pre">pySEA.rayTEM.seashells.</span></span><span class="sig-name descname"><span class="pre">wave_array</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pySEA/rayTEM/seashells.html#wave_array"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.seashells.wave_array" title="Link to this definition"></a></dt>
+<dd><p>Read a wave’s samples without moving tensors to the host.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<em>array-like</em>) – Wave samples or a SEA lazy array view.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Existing NumPy/Torch samples. Metadata arrays remain host-side.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>array-like</p>
+</dd>
+</dl>
 </dd></dl>
 
 </section>
