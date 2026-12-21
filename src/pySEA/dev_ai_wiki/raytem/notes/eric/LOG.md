@@ -1757,7 +1757,7 @@ Note: PLAN_2026-08-19_scaled-fresnel-wave.md was rewritten — the earlier pilot
 **Outcome:** 22 pages; every API object the Sphinx build documents is present, in the same order; no broken links. `.github/workflows/docs.yml` still rebuilds and commits the Sphinx HTML; untouched.
 **Note for Ondrej:** writing docs is unchanged (`docs/` + docstrings); the Sphinx setup is left in place. Board post: sea-ecosystem `notes/board/BOARD_OPEN_2026-11-13_eric-to-ondrej_docs-move-to-astro.md`.
 
-## 2026-12-21 — [Under Construction] DFT/Bloch integration
+## 2026-12-21 — [Done] DFT/Bloch integration
 
 **Goal:** Support sea-dft and sea-bloch through existing owner seams.
 **Why:** Backend portability, SEA artifacts and host integration.
@@ -1772,3 +1772,18 @@ checks additionally required accepting current flat sea-eco Provenance JSON.
 User guides and AI-wiki integration notes record ownership and limitations.
 Quantitative/excitonic hBN ELNES and real remote-cluster acceptance remain
 scientific follow-ups in sea-dft/sea-bloch; no such accuracy is inferred here.
+
+### Final local checks
+
+- Focused science/provider/backend/optics suite: **32 passed on NumPy and 32 passed on Torch**.
+- sea-eco existing backend/selection checks: **18 passed**.
+- rayTEM broad run: 380 passed, 2 skipped, 7 failures exposed an existing flat-Provenance JSON compatibility break. After fixing that seam, all affected round-trip modules passed (**80 passed, 1 skipped**); focused Collins backend/wave tests also passed.
+- Poseidon contract/registry/isolation tests: **154 passed**; scientific-workflow/PipelinesPanel renderer tests: **11 passed**; renderer TypeScript check passed. Poseidon TypeScript contract tests: **170 passed**.
+- Both quickstart scripts and notebooks executed; offline real-QE hBN response → Bloch core-loss → annular detector example executed. MCP servers listed tools and answered conventions.
+- Both wheels built. Shared Astro builds completed for sea-dft, sea-bloch, sea-eco, rayTEM, Poseidon and sea-ecosystem; each changed guide was served by `pysea-build-docs --preview` and returned HTTP 200. AI-wiki indexes refreshed.
+- Existing shared Astro i18n/404 warnings and existing sea-eco missing historical notebook/Plotly-render warnings remain outside the changed guides. No new guide conversion warnings were introduced.
+- Hosted Actions did not start: GitHub reported account payment/spending-limit failure, before any checkout/test step. Workflows use the standard `SEA_ECOSYSTEM_TOKEN` convention for private siblings. Local checks above are the validation authority.
+
+Commands: `PYSEA_BACKEND=numpy pytest ...`, `PYSEA_BACKEND=torch pytest ...`,
+`ruff check`, `python -m build --wheel`, `python examples/quickstart.py`,
+notebook execution with nbclient, `pysea-refresh-wiki`, `pysea-build-docs --preview`.
