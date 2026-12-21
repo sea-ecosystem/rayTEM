@@ -1756,3 +1756,10 @@ Note: PLAN_2026-08-19_scaled-fresnel-wave.md was rewritten — the earlier pilot
 - [x] `docs-astro/site.json` (+ README); build verified; merged to `dev`
 **Outcome:** 22 pages; every API object the Sphinx build documents is present, in the same order; no broken links. `.github/workflows/docs.yml` still rebuilds and commits the Sphinx HTML; untouched.
 **Note for Ondrej:** writing docs is unchanged (`docs/` + docstrings); the Sphinx setup is left in place. Board post: sea-ecosystem `notes/board/BOARD_OPEN_2026-11-13_eric-to-ondrej_docs-move-to-astro.md`.
+
+## 2026-12-21 — [Under Construction] DFT/Bloch integration
+
+**Goal:** Support sea-dft and sea-bloch through existing owner seams.
+**Why:** Backend portability, SEA artifacts and host integration.
+**Branch/worktree:** main (explicit user authorization).
+See TODO_ACTIVE_2026-12-21_dft-bloch-integration.md.
