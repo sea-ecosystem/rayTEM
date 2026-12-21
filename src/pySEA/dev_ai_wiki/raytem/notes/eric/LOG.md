@@ -1763,3 +1763,12 @@ Note: PLAN_2026-08-19_scaled-fresnel-wave.md was rewritten — the earlier pilot
 **Why:** Backend portability, SEA artifacts and host integration.
 **Branch/worktree:** main (explicit user authorization).
 See TODO_ACTIVE_2026-12-21_dft-bloch-integration.md.
+
+### DFT/Bloch integration implementation milestone
+
+Shared backend/optical/host integration is implemented. Complex NumPy/Torch
+propagation and calibrated SEA handoffs were checked. The rayTEM round-trip
+checks additionally required accepting current flat sea-eco Provenance JSON.
+User guides and AI-wiki integration notes record ownership and limitations.
+Quantitative/excitonic hBN ELNES and real remote-cluster acceptance remain
+scientific follow-ups in sea-dft/sea-bloch; no such accuracy is inferred here.

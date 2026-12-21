@@ -348,6 +348,7 @@ If `wiki_method_lineno` is non-null, use it instead for a tighter read.
 - `src/pySEA/rayTEM/tests/test_aberrations_from_metadata.py` — ``Aberrations.from_metadata`` reads our component names, ``C<nm>.ax``/``.ay``, and no other.
 - `src/pySEA/rayTEM/tests/test_aperture_transmission.py` — An aperture's ``transmission``: current the traced rays do not sample.
 - `src/pySEA/rayTEM/tests/test_axes.py` — A scope's axes (``pySEA.rayTEM.axes``): the golden cases, the twin's own, and a round trip.
+- `src/pySEA/rayTEM/tests/test_collins_backend.py` — Tensor wave transport agrees with the established NumPy Collins implementation.
 - `src/pySEA/rayTEM/tests/test_collins_wave.py` — Collins wave propagation (``propagate_wave_collins``) and its contracted transfers.
 - `src/pySEA/rayTEM/tests/test_covariance_propagation.py` — Tests for covariance propagation, moment closure, and examples/08.
 - `src/pySEA/rayTEM/tests/test_display_signals.py` — Tests for the derived display Signals: ray diagram, beam envelope, wave cross-section.

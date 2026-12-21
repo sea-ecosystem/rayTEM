@@ -258,7 +258,7 @@
     "signature": "roundjson(jdict)",
     "doc": "",
     "source_path": "src/pySEA/rayTEM/assemblies.py",
-    "source_lineno": 4495,
+    "source_lineno": 4496,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/assemblies.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -270,7 +270,7 @@
     "signature": "load_section(filename)",
     "doc": "",
     "source_path": "src/pySEA/rayTEM/assemblies.py",
-    "source_lineno": 4513,
+    "source_lineno": 4514,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/assemblies.md",
     "wiki_lineno": 80,
     "wiki_method_lineno": null
@@ -282,7 +282,7 @@
     "signature": "check_lengths(section)",
     "doc": "",
     "source_path": "src/pySEA/rayTEM/assemblies.py",
-    "source_lineno": 4584,
+    "source_lineno": 4585,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/assemblies.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -294,7 +294,7 @@
     "signature": "repair(section, combine_drifts)",
     "doc": "Close gaps and overlaps in a section's element list, in place.",
     "source_path": "src/pySEA/rayTEM/assemblies.py",
-    "source_lineno": 4598,
+    "source_lineno": 4599,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/assemblies.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -306,7 +306,7 @@
     "signature": "load_microscope(filename)",
     "doc": "Load a microscope from ``.sea`` or ``.json``.",
     "source_path": "src/pySEA/rayTEM/assemblies.py",
-    "source_lineno": 4683,
+    "source_lineno": 4684,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/assemblies.md",
     "wiki_lineno": 84,
     "wiki_method_lineno": null
@@ -822,7 +822,7 @@
     "signature": "copy(self)",
     "doc": "",
     "source_path": "src/pySEA/rayTEM/assemblies.py",
-    "source_lineno": 4416,
+    "source_lineno": 4417,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/assemblies.md",
     "wiki_lineno": 207,
     "wiki_method_lineno": null
@@ -834,7 +834,7 @@
     "signature": "save_as_setting(self, setting_name, keys, setting)",
     "doc": "",
     "source_path": "src/pySEA/rayTEM/assemblies.py",
-    "source_lineno": 4429,
+    "source_lineno": 4430,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/assemblies.md",
     "wiki_lineno": 207,
     "wiki_method_lineno": null
@@ -846,7 +846,7 @@
     "signature": "save_as_calibration(self, calibration_name, keys, setting)",
     "doc": "",
     "source_path": "src/pySEA/rayTEM/assemblies.py",
-    "source_lineno": 4433,
+    "source_lineno": 4434,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/assemblies.md",
     "wiki_lineno": 207,
     "wiki_method_lineno": null
@@ -858,7 +858,7 @@
     "signature": "save_subset(self, name, keys, kind, setting)",
     "doc": "",
     "source_path": "src/pySEA/rayTEM/assemblies.py",
-    "source_lineno": 4437,
+    "source_lineno": 4438,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/assemblies.md",
     "wiki_lineno": 207,
     "wiki_method_lineno": null
@@ -870,7 +870,7 @@
     "signature": "load_setting(self, setting_name, setting)",
     "doc": "",
     "source_path": "src/pySEA/rayTEM/assemblies.py",
-    "source_lineno": 4476,
+    "source_lineno": 4477,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/assemblies.md",
     "wiki_lineno": 207,
     "wiki_method_lineno": null
@@ -882,7 +882,7 @@
     "signature": "load_calibration(self, calibration_name, setting)",
     "doc": "",
     "source_path": "src/pySEA/rayTEM/assemblies.py",
-    "source_lineno": 4479,
+    "source_lineno": 4480,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/assemblies.md",
     "wiki_lineno": 207,
     "wiki_method_lineno": null
@@ -894,7 +894,7 @@
     "signature": "load_subset(self, name, kind, setting)",
     "doc": "",
     "source_path": "src/pySEA/rayTEM/assemblies.py",
-    "source_lineno": 4482,
+    "source_lineno": 4483,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/assemblies.md",
     "wiki_lineno": 207,
     "wiki_method_lineno": null
@@ -1542,7 +1542,7 @@
     "signature": "element_affine_map(element)",
     "doc": "Return an element's paraxial map on ``(x, xt, y, yt, 1)`` as a 5 x 5 homogeneous matrix.",
     "source_path": "src/pySEA/rayTEM/collins.py",
-    "source_lineno": 61,
+    "source_lineno": 63,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/collins.md",
     "wiki_lineno": 24,
     "wiki_method_lineno": null
@@ -1554,7 +1554,7 @@
     "signature": "contract_collins(elements)",
     "doc": "Contract a sequence of elements into a :class:`CollinsTransfer`.",
     "source_path": "src/pySEA/rayTEM/collins.py",
-    "source_lineno": 599,
+    "source_lineno": 607,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/collins.md",
     "wiki_lineno": 31,
     "wiki_method_lineno": null
@@ -1566,7 +1566,7 @@
     "signature": "__init__(self, elements)",
     "doc": "Contract the elements.",
     "source_path": "src/pySEA/rayTEM/collins.py",
-    "source_lineno": 288,
+    "source_lineno": 290,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/collins.md",
     "wiki_lineno": 38,
     "wiki_method_lineno": 50
@@ -1578,7 +1578,7 @@
     "signature": "is_current(self)",
     "doc": "Say whether every element still has the settings it was contracted with.",
     "source_path": "src/pySEA/rayTEM/collins.py",
-    "source_lineno": 335,
+    "source_lineno": 337,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/collins.md",
     "wiki_lineno": 38,
     "wiki_method_lineno": 55
@@ -1590,7 +1590,7 @@
     "signature": "affine_map(self)",
     "doc": "Return the whole transfer's ray map on ``(x, xt, y, yt, 1)``.",
     "source_path": "src/pySEA/rayTEM/collins.py",
-    "source_lineno": 349,
+    "source_lineno": 351,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/collins.md",
     "wiki_lineno": 38,
     "wiki_method_lineno": 60
@@ -1602,7 +1602,7 @@
     "signature": "apply(self, signal, log)",
     "doc": "Carry a wave through the transfer.",
     "source_path": "src/pySEA/rayTEM/collins.py",
-    "source_lineno": 397,
+    "source_lineno": 399,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/collins.md",
     "wiki_lineno": 38,
     "wiki_method_lineno": 65
@@ -4722,7 +4722,7 @@
     "signature": "new_provenance(clsid)",
     "doc": "Mint the identity of a rayTEM object, through the sea_eco seam.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 125,
+    "source_lineno": 127,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4734,7 +4734,7 @@
     "signature": "make_wavefield_signal(data, dx, dy, wavelength, z, name, markers, metadata)",
     "doc": "Wrap a complex field array as a calibrated sea_eco wavefield ``Signal``.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 276,
+    "source_lineno": 278,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4746,7 +4746,7 @@
     "signature": "make_rays_signalset(rays, I, R, components, name)",
     "doc": "Wrap traced rays and their intensity/rotation as a sea_eco ``SignalSet``.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 347,
+    "source_lineno": 349,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4758,7 +4758,7 @@
     "signature": "make_screen_phase_signal(data, dx, dy, name)",
     "doc": "Wrap a real-space screen as a space-tagged Signal.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 433,
+    "source_lineno": 435,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4770,7 +4770,7 @@
     "signature": "make_kernel_phase_signal(data, fx, fy, name)",
     "doc": "Wrap a reciprocal-space propagator phase \u03c7(f_x, f_y) as a space-tagged Signal.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 485,
+    "source_lineno": 487,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4782,7 +4782,7 @@
     "signature": "phase_space_of(phase)",
     "doc": "Return the application domain of a phase produced by the factories above.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 523,
+    "source_lineno": 525,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4794,7 +4794,7 @@
     "signature": "grid_of(dimensions)",
     "doc": "Normalize a transverse-grid description to ``(ny, nx, dy, dx)``.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 542,
+    "source_lineno": 544,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4806,7 +4806,7 @@
     "signature": "as_ndarray(x)",
     "doc": "Return the raw ndarray behind a sea_eco ``Signal`` (passthrough for arrays).",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 573,
+    "source_lineno": 575,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4818,7 +4818,7 @@
     "signature": "make_covariance_signal(covariance, z, components, name)",
     "doc": "Wrap a stack of per-plane covariance matrices as a calibrated sea_eco ``Signal``.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 593,
+    "source_lineno": 595,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4830,7 +4830,7 @@
     "signature": "read_wavefield(signal)",
     "doc": "Read ``(data, dx, dy, wavelength, z)`` from a wavefield Signal or fallback.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 639,
+    "source_lineno": 641,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4842,7 +4842,7 @@
     "signature": "make_scaled_wavefield_signal(U, dxi, deta, wavelength, s, R, tau, z, z_cross, tag, name)",
     "doc": "Wrap a reduced field ``U(\u03be, \u03b7)`` as a single-plane scaled-wavefield ``Signal``.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 719,
+    "source_lineno": 721,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4854,7 +4854,7 @@
     "signature": "read_scaled_wavefield(signal)",
     "doc": "Read ``(U, dxi, deta, wavelength, s, R, tau, z)`` from a scaled wavefield.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 812,
+    "source_lineno": 814,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4866,7 +4866,7 @@
     "signature": "scaled_frame_crossover(signal)",
     "doc": "Read the crossover marker of a scaled wavefield's flat frame, if any.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 848,
+    "source_lineno": 850,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4878,7 +4878,7 @@
     "signature": "scaled_frame_tag(signal)",
     "doc": "Read the frame-event tag of a scaled wavefield plane, if any.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 881,
+    "source_lineno": 883,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4890,7 +4890,7 @@
     "signature": "make_scaled_wave_signalset(U, dxi, deta, wavelength, s, R, tau, z, tags, name, markers)",
     "doc": "Wrap a stack of reduced fields and their frame state as a sea_eco ``SignalSet``.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 909,
+    "source_lineno": 911,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4902,7 +4902,7 @@
     "signature": "scaled_wave_physical_plane(scaled_wave, plane, name)",
     "doc": "Reconstruct the physical wavefield of one plane of a stored scaled wave.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1029,
+    "source_lineno": 1031,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4914,7 +4914,7 @@
     "signature": "make_ray_diagram_signal(positions, z, markers, axis, frame, name, source)",
     "doc": "Wrap a ray diagram -- every ray's transverse position per plane -- as a sea_eco Signal.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1491,
+    "source_lineno": 1493,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4926,7 +4926,7 @@
     "signature": "make_envelope_signal(widths, z, quantities, units, markers, name, source)",
     "doc": "Wrap per-plane RMS beam widths as a sea_eco Signal with column markers.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1563,
+    "source_lineno": 1565,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4938,7 +4938,7 @@
     "signature": "make_wave_cross_section_signal(profile, z, x, markers, name, source)",
     "doc": "Wrap a scaled-wave ``|\u03c8(x, 0, z)|`` cross-section as a sea_eco image Signal.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1637,
+    "source_lineno": 1639,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4950,7 +4950,7 @@
     "signature": "read_display_signal(signal)",
     "doc": "Read ``(data, axes, markers, metadata)`` from a display Signal or its fallback.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1709,
+    "source_lineno": 1711,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4962,7 +4962,7 @@
     "signature": "safeReinstantiate(source, cls)",
     "doc": "",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1771,
+    "source_lineno": 1773,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": 213,
     "wiki_method_lineno": null
@@ -4974,7 +4974,7 @@
     "signature": "make_collins_wavefield_signal(data, lattice, center, tilt, curvature, wavelength, z, name)",
     "doc": "Wrap a Collins-carried field as a wavefield ``Signal``.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1857,
+    "source_lineno": 1859,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4986,7 +4986,7 @@
     "signature": "read_collins_wavefield(signal)",
     "doc": "Read ``(data, lattice, center, tilt, curvature, wavelength, z)`` from a Collins wavefield.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1918,
+    "source_lineno": 1920,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -4998,7 +4998,19 @@
     "signature": "as_collins_wavefield(signal)",
     "doc": "Return any rayTEM wavefield as a Collins wavefield, without resampling.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1951,
+    "source_lineno": 1953,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
+    "wiki_lineno": null,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": null,
+    "method": "wave_array",
+    "kind": "method",
+    "signature": "wave_array(value)",
+    "doc": "Read a wave's samples without moving tensors to the host.",
+    "source_path": "src/pySEA/rayTEM/seashells.py",
+    "source_lineno": 2009,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -5010,7 +5022,7 @@
     "signature": "__init__(self)",
     "doc": "",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1251,
+    "source_lineno": 1253,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -5022,7 +5034,7 @@
     "signature": "__init__(self, data, lattice, center, tilt, curvature, wavelength, z)",
     "doc": "Store the state.",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1840,
+    "source_lineno": 1842,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -5034,7 +5046,7 @@
     "signature": "__init__(self, data, name, axes, markers, metadata)",
     "doc": "",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 1213,
+    "source_lineno": 1215,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -5046,7 +5058,7 @@
     "signature": "__init__(self, data, space, name)",
     "doc": "",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 427,
+    "source_lineno": 429,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -5058,7 +5070,7 @@
     "signature": "__init__(self, data, dxi, deta, wavelength, s, R, tau, z, z_cross)",
     "doc": "",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 707,
+    "source_lineno": 709,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -5070,7 +5082,7 @@
     "signature": "__init__(self, data, dx, dy, wavelength, z)",
     "doc": "",
     "source_path": "src/pySEA/rayTEM/seashells.py",
-    "source_lineno": 268,
+    "source_lineno": 270,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/seashells.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -5166,7 +5178,7 @@
     "signature": "test_golden_case(case)",
     "doc": "Every golden case of the scope-map schema's axes holds here.",
     "source_path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 91,
+    "source_lineno": 89,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_axes.md",
     "wiki_lineno": 24,
     "wiki_method_lineno": null
@@ -5178,7 +5190,7 @@
     "signature": "test_a_fresh_axes_holds_the_corrector_alone()",
     "doc": "Nothing is assumed: the primary is stated, every other axis has to be.",
     "source_path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 130,
+    "source_lineno": 128,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_axes.md",
     "wiki_lineno": 29,
     "wiki_method_lineno": null
@@ -5190,7 +5202,7 @@
     "signature": "test_a_primary_that_is_not_the_identity_is_refused()",
     "doc": "The primary is the reference; a turned primary would contradict every other statement.",
     "source_path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 139,
+    "source_lineno": 137,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_axes.md",
     "wiki_lineno": 34,
     "wiki_method_lineno": null
@@ -5202,7 +5214,7 @@
     "signature": "test_the_primary_is_never_removed()",
     "doc": "Withdrawing the reference would leave every matrix stated against nothing.",
     "source_path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 145,
+    "source_lineno": 143,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_axes.md",
     "wiki_lineno": 39,
     "wiki_method_lineno": null
@@ -5214,7 +5226,7 @@
     "signature": "test_a_stack_transforms_row_by_row()",
     "doc": "A stack of vectors is each vector transformed.",
     "source_path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 154,
+    "source_lineno": 152,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_axes.md",
     "wiki_lineno": 44,
     "wiki_method_lineno": null
@@ -5226,7 +5238,7 @@
     "signature": "test_the_twin_carries_axes()",
     "doc": "A column starts with the corrector alone; a slice and a copy keep what it states.",
     "source_path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 161,
+    "source_lineno": 159,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_axes.md",
     "wiki_lineno": 49,
     "wiki_method_lineno": null
@@ -5238,7 +5250,7 @@
     "signature": "test_the_twin_axes_survive_a_sea_round_trip(tmp_path)",
     "doc": "Matrices, components, descriptions and the primary come back as the classes that wrote them.",
     "source_path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 171,
+    "source_lineno": 169,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_axes.md",
     "wiki_lineno": 54,
     "wiki_method_lineno": null
@@ -5250,9 +5262,33 @@
     "signature": "test_the_twin_axes_survive_the_flat_json_layout(tmp_path)",
     "doc": "``Microscope.save`` writes the axes as plain data and ``load_microscope`` reads them.",
     "source_path": "src/pySEA/rayTEM/tests/test_axes.py",
-    "source_lineno": 190,
+    "source_lineno": 188,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_axes.md",
     "wiki_lineno": 59,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": null,
+    "method": "test_tensor_collins_near_far_and_detector_sampling",
+    "kind": "method",
+    "signature": "test_tensor_collins_near_far_and_detector_sampling()",
+    "doc": "",
+    "source_path": "src/pySEA/rayTEM/tests/test_collins_backend.py",
+    "source_lineno": 10,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_collins_backend.md",
+    "wiki_lineno": null,
+    "wiki_method_lineno": null
+  },
+  {
+    "class": null,
+    "method": "test_signal_handoff_keeps_tensor_wave",
+    "kind": "method",
+    "signature": "test_signal_handoff_keeps_tensor_wave()",
+    "doc": "",
+    "source_path": "src/pySEA/rayTEM/tests/test_collins_backend.py",
+    "source_lineno": 28,
+    "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/tests/test_collins_backend.md",
+    "wiki_lineno": null,
     "wiki_method_lineno": null
   },
   {
@@ -9066,7 +9102,7 @@
     "signature": "transverse_coordinates(shape, dx, dy)",
     "doc": "Centered real-space coordinate grids for a wavefield.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 29,
+    "source_lineno": 31,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 57,
     "wiki_method_lineno": null
@@ -9078,7 +9114,7 @@
     "signature": "plane_wave(shape)",
     "doc": "Build a unit-amplitude plane wave (uniform field).",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 53,
+    "source_lineno": 55,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 62,
     "wiki_method_lineno": null
@@ -9090,7 +9126,7 @@
     "signature": "gaussian_field(shape, dx, dy, sigma_x, sigma_y)",
     "doc": "Build a Gaussian amplitude field centered on the grid.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 69,
+    "source_lineno": 71,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 67,
     "wiki_method_lineno": null
@@ -9102,7 +9138,7 @@
     "signature": "point_source(shape)",
     "doc": "Build a discrete point source (single lit pixel at the grid center).",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 91,
+    "source_lineno": 93,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 72,
     "wiki_method_lineno": null
@@ -9114,7 +9150,7 @@
     "signature": "kernel_phase(shape, dx, dy, wavelength, dz, include_carrier)",
     "doc": "Reciprocal-space phase of the paraxial free-space transfer function.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 111,
+    "source_lineno": 113,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 77,
     "wiki_method_lineno": null
@@ -9126,7 +9162,7 @@
     "signature": "apply_phase(field, screen, space)",
     "doc": "Multiply a field by a screen, in the screen's own domain.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 163,
+    "source_lineno": 165,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 82,
     "wiki_method_lineno": null
@@ -9138,7 +9174,7 @@
     "signature": "angular_spectrum_propagate(field, dx, dy, wavelength, dz, include_carrier)",
     "doc": "Propagate a scalar field a distance ``dz`` in free space (paraxial).",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 240,
+    "source_lineno": 242,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 129,
     "wiki_method_lineno": null
@@ -9150,7 +9186,7 @@
     "signature": "quadratic_phase(shape, dx, dy, wavelength, power_x, power_y)",
     "doc": "Real-space quadratic (focusing) phase screen.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 284,
+    "source_lineno": 286,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 116,
     "wiki_method_lineno": null
@@ -9162,7 +9198,7 @@
     "signature": "linear_phase(shape, dx, dy, wavelength, tilt_x, tilt_y)",
     "doc": "Real-space linear phase ramp (wavefront tilt / dipole steering).",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 318,
+    "source_lineno": 320,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 120,
     "wiki_method_lineno": null
@@ -9174,7 +9210,7 @@
     "signature": "shift_phase(shape, dx, dy, shift_x, shift_y)",
     "doc": "Reciprocal-space phase that translates a field by ``(shift_x, shift_y)``.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 349,
+    "source_lineno": 351,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 123,
     "wiki_method_lineno": null
@@ -9186,7 +9222,7 @@
     "signature": "focal_phase(field, dx, dy, wavelength, power_x, power_y)",
     "doc": "Apply a (possibly astigmatic) thin focusing phase.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 391,
+    "source_lineno": 393,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 134,
     "wiki_method_lineno": null
@@ -9198,7 +9234,7 @@
     "signature": "tilt_phase(field, dx, dy, wavelength, tilt_x, tilt_y)",
     "doc": "Apply a linear phase ramp that tilts the wavefront (dipole steering).",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 419,
+    "source_lineno": 421,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 138,
     "wiki_method_lineno": null
@@ -9210,7 +9246,7 @@
     "signature": "axis_components(value)",
     "doc": "Split a scalar-or-pair frame quantity into its (x, y) components.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 446,
+    "source_lineno": 448,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 216,
     "wiki_method_lineno": null
@@ -9222,7 +9258,7 @@
     "signature": "join_axes(vx, vy)",
     "doc": "Join per-axis frame components, collapsing to a scalar when equal.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 474,
+    "source_lineno": 476,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -9234,7 +9270,7 @@
     "signature": "scaled_delta_tau(dz, s0, R0)",
     "doc": "Scaled propagation increment \u0394\u03c4 for a linear-s free segment.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 499,
+    "source_lineno": 501,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 196,
     "wiki_method_lineno": null
@@ -9246,7 +9282,7 @@
     "signature": "rotate_field(U, angle)",
     "doc": "Rotate a sampled complex field about the optical axis, band-limited-exactly.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 544,
+    "source_lineno": 546,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 224,
     "wiki_method_lineno": null
@@ -9258,7 +9294,7 @@
     "signature": "segment_block(dz, kappa)",
     "doc": "The ``(A, B)`` row of a constant-curvature segment's transfer block.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 628,
+    "source_lineno": 630,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 235,
     "wiki_method_lineno": null
@@ -9270,7 +9306,7 @@
     "signature": "segment_zero(dz, s0, u0, kappa)",
     "doc": "First zero of the reference scale strictly inside a segment, if any.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 679,
+    "source_lineno": 681,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -9282,7 +9318,7 @@
     "signature": "scaled_delta_tau_quadratic(dz, s0, R0, kappa)",
     "doc": "Scaled increment \u0394\u03c4 across a constant-curvature segment.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 739,
+    "source_lineno": 741,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 256,
     "wiki_method_lineno": null
@@ -9294,7 +9330,7 @@
     "signature": "propagate_quadratic_segment_scaled(U, dxi, deta, wavelength, dz, s, R, kappa, s_min, absorb, rotate)",
     "doc": "Propagate the scaled field through a constant-curvature segment.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 823,
+    "source_lineno": 825,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 280,
     "wiki_method_lineno": null
@@ -9306,7 +9342,7 @@
     "signature": "propagate_quadratic_segment_hybrid(U, dxi, deta, wavelength, dz, s, R, kappa, z, z_cross, safety, s_min, absorb, crossover, rotate)",
     "doc": "A segment traversal that can switch frames **inside** the body.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 1043,
+    "source_lineno": 1045,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 389,
     "wiki_method_lineno": null
@@ -9318,7 +9354,7 @@
     "signature": "beam_support_radius(U, dxi, deta, threshold)",
     "doc": "Per-axis half-width of the beam's support on the \u03be grid.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 1285,
+    "source_lineno": 1287,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 315,
     "wiki_method_lineno": null
@@ -9330,7 +9366,7 @@
     "signature": "beam_support_extents(U, dxi, deta, threshold)",
     "doc": "Per-axis half-widths of the beam's support on the \u03be/\u03b7 grid.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 1321,
+    "source_lineno": 1323,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": null,
     "wiki_method_lineno": null
@@ -9342,7 +9378,7 @@
     "signature": "min_representable_curvature(n, dxi, wavelength, s, safety, x_max)",
     "doc": "Smallest reference-curvature radius a scaled frame can absorb or release.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 1358,
+    "source_lineno": 1360,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 337,
     "wiki_method_lineno": null
@@ -9354,7 +9390,7 @@
     "signature": "change_scaled_frame(U, dxi, deta, wavelength, s_old, R_old, R_new, s_new, safety)",
     "doc": "Re-express the same physical wave in a different scaled frame (Eq 5).",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 1415,
+    "source_lineno": 1417,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 344,
     "wiki_method_lineno": null
@@ -9366,7 +9402,7 @@
     "signature": "factor_wave(psi, dx, dy, wavelength, s, R)",
     "doc": "Factor an ordinary paraxial wave into the scaled representation (handoff Eq 55).",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 1538,
+    "source_lineno": 1540,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 201,
     "wiki_method_lineno": null
@@ -9378,7 +9414,7 @@
     "signature": "fourier_resample(field, d_in, n_out, d_out)",
     "doc": "Band-limited (Fourier-domain) resampling of a 2D field.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 1588,
+    "source_lineno": 1590,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 205,
     "wiki_method_lineno": null
@@ -9390,7 +9426,7 @@
     "signature": "reconstruct_physical_wave(U, dxi, deta, wavelength, s, R, target_dx, target_shape)",
     "doc": "Reconstruct the ordinary paraxial wave from the scaled representation.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 1624,
+    "source_lineno": 1626,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 211,
     "wiki_method_lineno": null
@@ -9402,7 +9438,7 @@
     "signature": "apply_thin_lens_scaled(s, R, power)",
     "doc": "Absorb a thin-lens focusing power into the scaled curvature state.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 1726,
+    "source_lineno": 1728,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 309,
     "wiki_method_lineno": null
@@ -9414,7 +9450,7 @@
     "signature": "boundary_window(shape, margin)",
     "doc": "Absorbing-boundary window: 1 in the interior, radial cosine \u2192 0 at the edge.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 1765,
+    "source_lineno": 1767,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 179,
     "wiki_method_lineno": null
@@ -9426,7 +9462,7 @@
     "signature": "propagate_free_scaled(U, dxi, deta, wavelength, dz, s, R, s_min, absorb)",
     "doc": "Propagate the scaled field U through one free segment of length ``dz``.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 1809,
+    "source_lineno": 1811,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 323,
     "wiki_method_lineno": null
@@ -9438,7 +9474,7 @@
     "signature": "propagate_free_scaled_hybrid(U, dxi, deta, wavelength, dz, s, R, z, z_cross, safety, s_min, absorb, crossover)",
     "doc": "Propagate one free segment with automatic frame switching at crossovers.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 1905,
+    "source_lineno": 1907,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 355,
     "wiki_method_lineno": null
@@ -9450,7 +9486,7 @@
     "signature": "aperture_mask(field, dx, dy, radius, antialias)",
     "doc": "Apply a hard circular aperture to a field.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 2296,
+    "source_lineno": 2298,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 142,
     "wiki_method_lineno": null
@@ -9462,7 +9498,7 @@
     "signature": "aperture_transmission(shape, dx, dy, radius, antialias)",
     "doc": "The aperture's transmission :math:`|T| \\in [0, 1]`, without applying it.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 2331,
+    "source_lineno": 2333,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 157,
     "wiki_method_lineno": null
@@ -9474,7 +9510,7 @@
     "signature": "resample_screen(data, dx_src, dy_src, shape, dx, dy)",
     "doc": "Resample a supplied screen onto the grid actually being propagated.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 2388,
+    "source_lineno": 2390,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 162,
     "wiki_method_lineno": null
@@ -9486,7 +9522,7 @@
     "signature": "bandlimited_disk(shape, dx, dy, radius)",
     "doc": "Exactly alias-free sampling of the sharp disk :math:`\\Theta(a - r)`.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 2467,
+    "source_lineno": 2469,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 172,
     "wiki_method_lineno": null
@@ -9498,7 +9534,7 @@
     "signature": "collins_blocks(matrix)",
     "doc": "Split a 4 \u00d7 4 paraxial ray map into its 2 \u00d7 2 Collins blocks.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 2546,
+    "source_lineno": 2548,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 417,
     "wiki_method_lineno": null
@@ -9510,7 +9546,7 @@
     "signature": "collins_propagate(field, lattice, curvature, wavelength, matrix)",
     "doc": "Carry a field through a linear paraxial map in one Collins step.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 2960,
+    "source_lineno": 3007,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 440,
     "wiki_method_lineno": null
@@ -9522,7 +9558,7 @@
     "signature": "collins_field_at(field, lattice, center, tilt, curvature, wavelength, x, y)",
     "doc": "Evaluate a Collins-carried wave at physical points.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 3006,
+    "source_lineno": 3053,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 443,
     "wiki_method_lineno": null
@@ -9534,7 +9570,7 @@
     "signature": "collins_intensity_on_grid(field, lattice, center, shape, dx, dy, grid_center)",
     "doc": "Integrate a Collins-carried wave's intensity over the pixels of a detector grid.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 3063,
+    "source_lineno": 3110,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 446,
     "wiki_method_lineno": null
@@ -9546,7 +9582,7 @@
     "signature": "__init__(self, shape, lattice, curvature, wavelength, matrix)",
     "doc": "Plan the step: choose its form and precompute its kernels.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 2731,
+    "source_lineno": 2733,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 420,
     "wiki_method_lineno": null
@@ -9558,7 +9594,7 @@
     "signature": "apply(self, field)",
     "doc": "Carry one input field through the planned step.",
     "source_path": "src/pySEA/rayTEM/waveoptics.py",
-    "source_lineno": 2911,
+    "source_lineno": 2913,
     "wiki_path": "src/pySEA/dev_ai_wiki/raytem/wiki/rayTEM/waveoptics.md",
     "wiki_lineno": 420,
     "wiki_method_lineno": null

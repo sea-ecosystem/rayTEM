@@ -38,6 +38,8 @@ from typing import Any, Sequence
 
 import numpy as np
 
+from .seashells import array_backend, wave_array
+
 from .seashells import as_collins_wavefield, make_collins_wavefield_signal, read_collins_wavefield
 from .waveoptics import CollinsPlan
 
@@ -421,12 +423,15 @@ class CollinsTransfer:
 		"""
 		wave = as_collins_wavefield(signal)
 		f, L, x0, t0, Q, wavelength, z = read_collins_wavefield(wave)
-		f = np.asarray(f)
+		f = wave_array(f)
 		z = 0.0 if z is None else float(z)
 		name = getattr(wave, "name", "collins wavefield") or "collins wavefield"
 		for index, (kind, item, length) in enumerate(self.steps):
 			if kind == "aperture":
-				f = f * _aperture_transmission(item, f.shape, L, x0)
+				mask = _aperture_transmission(item, f.shape, L, x0)
+				if array_backend is not None and array_backend._is_tensor(f):
+					mask = array_backend.asarray_like(mask, f)
+				f = f * mask
 			elif kind == "walk":
 				f, L, Q, x0, t0 = self._walk(index, item, f, L, Q, x0, t0, wavelength)
 				z += length
@@ -542,7 +547,10 @@ class CollinsTransfer:
 			Y = L[1, 0] * UX + L[1, 1] * UY + x0[1]
 			chi = fraction * element.aberrations.phase_at(X, Y, wavelength, power)
 			_check_screen_sampling(chi, name, field=f)
-			return f * np.exp(1j * chi)
+			phase = np.exp(1j * chi)
+			if array_backend is not None and array_backend._is_tensor(f):
+				phase = array_backend.asarray_like(phase, f)
+			return f * phase
 
 		slab = self._slabs.get(id(element))
 		if slab is None:

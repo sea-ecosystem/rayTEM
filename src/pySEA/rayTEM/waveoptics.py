@@ -25,6 +25,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from .seashells import array_backend, wave_array
+
 
 def transverse_coordinates(shape: tuple, dx: float, dy: float) -> tuple:
 	"""Centered real-space coordinate grids for a wavefield.
@@ -2927,6 +2929,8 @@ class CollinsPlan:
 		ValueError
 			If ``field`` does not have the planned shape.
 		"""
+		if array_backend is not None and array_backend._is_tensor(wave_array(field)):
+			return self._apply_backend(wave_array(field))
 		f = np.asarray(field)
 		if f.shape != self.shape:
 			raise ValueError(f"CollinsPlan was planned for shape {self.shape}; got {f.shape}.")
@@ -2955,6 +2959,49 @@ class CollinsPlan:
 				f = (map_coordinates(f.real, coords, order=3, mode="constant", cval=0.0)
 					 + 1j * map_coordinates(f.imag, coords, order=3, mode="constant", cval=0.0))
 		return f * self._scale if self._scale != 1.0 else f
+
+
+	def _apply_backend(self, field):
+		"""Apply the same planned optical steps using SEA's numerical adapters.
+
+		Parameters
+		----------
+		field : array-like
+			Complex field on the requested device.
+
+		Returns
+		-------
+		array-like
+			Propagated field, preserving backend and device.
+
+		Raises
+		------
+		NotImplementedError
+			If a planned rotated mixed step needs unsupported cubic interpolation.
+		"""
+		b = array_backend
+		if field.shape != self.shape:
+			raise ValueError(f'CollinsPlan expected {self.shape}; got {field.shape}.')
+		if any(step[0] == 'resample' for step in self._steps):
+			raise NotImplementedError('Torch rotated mixed Collins resampling needs cubic B-spline support.')
+		f = b.copy(field)
+		for step in self._steps:
+			kind = step[0]
+			if kind == 'kspace':
+				_, kernel, axes = step
+				f = b.fftn(b.fftn(f, axes=axes) * b.asarray_like(kernel, f), axes=axes, inverse=True)
+			elif kind == 'multiply':
+				f = f * b.asarray_like(step[1], f)
+			elif kind == 'fft2_raw':
+				f = b.fftn(f, axes=(0, 1))
+			elif kind == 'multiply_axis':
+				_, chirp, axis = step
+				kernel = chirp[:, None] if axis == 0 else chirp[None, :]
+				f = f * b.asarray_like(kernel, f)
+			elif kind in ('fft2', 'fft1'):
+				axes = (0, 1) if kind == 'fft2' else (step[1],)
+				f = b.fftshift(b.fftn(b.ifftshift(f, axes=axes), axes=axes), axes=axes)
+		return f * self._scale
 
 
 def collins_propagate(field: np.ndarray, lattice, curvature, wavelength: float, matrix) -> tuple:
@@ -3102,6 +3149,8 @@ def collins_intensity_on_grid(field: np.ndarray, lattice, center, shape: tuple, 
 	--------
 	collins_field_at : The complex field at points.
 	"""
+	if array_backend is not None and array_backend._is_tensor(wave_array(field)):
+		return _collins_backend_intensity(wave_array(field), lattice, center, shape, dx, dy, grid_center)
 	f = np.asarray(field)
 	ny, nx = f.shape
 	rows, cols = int(shape[0]), int(shape[1])
@@ -3137,3 +3186,47 @@ def collins_intensity_on_grid(field: np.ndarray, lattice, center, shape: tuple, 
 	density = map_coordinates(power, np.array([uy + ny // 2, ux + nx // 2]), order=1,
 							  mode="constant", cval=0.0)
 	return density * abs(dx * dy)
+
+
+def _collins_backend_intensity(field, lattice, center, shape, dx, dy, grid_center):
+    """Integrate detector pixels on a tensor's device using SEA adapters.
+
+    Parameters
+    ----------
+    field : array-like
+        Backend-native complex wave.
+    lattice, center, shape, dx, dy, grid_center : object
+        Calibrated optical frame and detector geometry, as in collins_intensity_on_grid.
+
+    Returns
+    -------
+    array-like
+        Integrated pixel powers on the input backend.
+    """
+    b = array_backend
+    ny, nx = field.shape
+    rows, cols = map(int, shape)
+    L = np.asarray(lattice, dtype=float).reshape(2, 2)
+    cell = abs(np.linalg.det(L))
+    power = b.absolute(field)**2
+    if cell <= abs(dx*dy):
+        UX, UY = _index_grid((ny,nx))
+        X = L[0,0]*UX+L[0,1]*UY+float(center[0])-float(grid_center[0])
+        Y = L[1,0]*UX+L[1,1]*UY+float(center[1])-float(grid_center[1])
+        cx, cy = (X/dx+cols//2).ravel(), (Y/dy+rows//2).ravel()
+        c0, r0 = np.floor(cx).astype(np.int64), np.floor(cy).astype(np.int64)
+        fx, fy = cx-c0, cy-r0
+        weights = (power*cell).reshape(-1)
+        out = b.zeros_like_shape((rows*cols,), weights)
+        for dc,dr,w in ((0,0,(1-fx)*(1-fy)),(1,0,fx*(1-fy)),(0,1,(1-fx)*fy),(1,1,fx*fy)):
+            c,r = c0+dc,r0+dr
+            inside = (c>=0)&(c<cols)&(r>=0)&(r<rows)
+            mask = b.asarray_like(inside, weights, bool)
+            out = out+b.scatter_sum(r[inside]*cols+c[inside], weights[mask]*b.asarray_like(w[inside],weights),rows*cols)
+        return out.reshape(rows,cols)
+    PX,PY = np.meshgrid((np.arange(cols)-cols//2)*dx+float(grid_center[0])-float(center[0]),
+                       (np.arange(rows)-rows//2)*dy+float(grid_center[1])-float(center[1]))
+    inverse = np.linalg.inv(L)
+    ux,uy = inverse[0,0]*PX+inverse[0,1]*PY,inverse[1,0]*PX+inverse[1,1]*PY
+    density = b.sample_coordinates2d(power, np.array([uy+ny//2,ux+nx//2]), order=1)
+    return density*abs(dx*dy)

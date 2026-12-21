@@ -4409,7 +4409,8 @@ class Microscope(SealedAttributes, SEASerializable):
 			jdict["Sections"].append(sdict)
 		jdict = clean(jdict)
 		if identity is not None:
-			jdict["Provenance"] = json.loads(identity.to_json())["payload"]
+			identity_json = json.loads(identity.to_json())
+			jdict["Provenance"] = identity_json.get("payload", identity_json)
 		with open(filename + '.json', 'w') as f:
 			json.dump(jdict,f,indent=4)
 
