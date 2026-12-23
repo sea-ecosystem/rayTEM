@@ -175,7 +175,8 @@ def _element_signature(element: Any) -> tuple:
 		for an aperture its radius, transmission and alignment.
 	"""
 	if _is_aperture(element):
-		return ("aperture", float(element.radius), float(getattr(element, "transmission", 1.0)),
+		return ("aperture", float(element.radius), repr(getattr(element, "half_widths", None)),
+				float(getattr(element, "transmission", 1.0)),
 				repr(getattr(element, "alignment", None)), element_affine_map(element).tobytes())
 	aberrations = getattr(element, "aberrations", None)
 	coefficients = repr(sorted(aberrations.items())) if aberrations else ""
@@ -592,7 +593,14 @@ def _aperture_transmission(aperture: Any, shape: tuple, lattice: np.ndarray, cen
 	X = lattice[0, 0] * UX + lattice[0, 1] * UY + center[0] - axis[0]
 	Y = lattice[1, 0] * UX + lattice[1, 1] * UY + center[1] - axis[1]
 	pixel = float(np.sqrt(abs(np.linalg.det(lattice))))
-	T = np.clip(0.5 + (float(aperture.radius) - np.hypot(X, Y)) / pixel, 0.0, 1.0)
+	widths = getattr(aperture, "half_widths", None)
+	if widths is None:
+		T = np.clip(0.5 + (float(aperture.radius) - np.hypot(X, Y)) / pixel, 0.0, 1.0)
+	else:  # a rectangular aperture: each closed axis its own edge ramp
+		T = np.ones(np.shape(X))
+		for coordinate, width in ((X, widths[0]), (Y, widths[1])):
+			if width is not None:
+				T = T * np.clip(0.5 + (float(width) - np.abs(coordinate)) / pixel, 0.0, 1.0)
 	return T * float(getattr(aperture, "transmission", 1.0)) ** 0.5
 
 

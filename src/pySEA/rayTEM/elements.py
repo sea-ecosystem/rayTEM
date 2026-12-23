@@ -3528,6 +3528,11 @@ class Aperture(Element):
 			Name of the Aperture, by default ''
 		radius : float, optional
 			radius of the round aperture
+		half_widths : Sequence[float or None], optional
+			``(half_width_x, half_width_y)`` in metres: a **rectangular** aperture,
+			such as a spectrometer's beam trap (two-sided slit). ``None`` for an
+			axis leaves that axis open, so ``(5e-6, None)`` is two blades closing
+			in x only; an open axis is kept as ``inf``. Given, it replaces ``radius``; by default None (round).
 		calibration : float, optional
 			linear scaling factor applied to the radius. e.g. nominally 2mm aperture but fitting tells us it is actually 1.95
 		position : float, optional
@@ -3551,13 +3556,21 @@ class Aperture(Element):
 		--------
 		>>> Aperture(name="GA1", radius=1e-4, transmission=1/3000).transmission  # doctest: +ELLIPSIS
 		0.000333...
+		>>> Aperture(name="EA2", half_widths=(5e-6, None)).is_rectangular
+		True
 		"""
 
 	def __init__(self, name:str='', radius:float=0., calibration:float=None, position:float=None,
-				 transmission:float=1.0) -> SEASerializable:
+				 transmission:float=1.0, half_widths=None) -> SEASerializable:
 		super().__init__(name=name, kind='Aperture')
 		self._position = position
 		self.radius = radius
+		if half_widths is not None:
+			# An open axis is stored as inf, so the widths save as plain floats.
+			half_widths = [float("inf") if w is None else float(w) for w in half_widths]
+			if len(half_widths) != 2 or all(xp.isinf(w) for w in half_widths) or any(w <= 0 for w in half_widths):
+				raise ValueError(f"Aperture {name!r}: half_widths is (x, y), each positive or None, not both None; got {half_widths}.")
+		self.half_widths = half_widths
 		self.calibration = calibration
 		transmission = float(transmission)
 		if not 0.0 < transmission <= 1.0:
@@ -3644,6 +3657,61 @@ class Aperture(Element):
 	#		# 	def __init__(self, rays:xp.ndarray, R:float, I_per_ray:float,reference_frame:str="stationary",I_at_planes:float=1):
 	#	return rf
 
+	@property
+	def is_rectangular(self) -> bool:
+		"""Whether this aperture is rectangular (:attr:`half_widths` given) rather than round.
+
+		Returns
+		-------
+		bool
+		"""
+		return getattr(self, "half_widths", None) is not None
+
+	def open_extent(self, axis:int) -> float:
+		"""How far from the axis a ray may be along ``axis`` (0 x, 1 y) and pass.
+
+		A round aperture's is its radius on both axes; a rectangular one's is
+		that axis's half width, infinite for an open axis.
+
+		Parameters
+		----------
+		axis : int
+			0 for x, 1 for y.
+
+		Returns
+		-------
+		float
+			Metres; ``inf`` for an open axis.
+
+		Raises
+		------
+		None
+		"""
+		if not self.is_rectangular:
+			return float(self.radius)
+		return float(self.half_widths[axis])
+
+	def passes(self, x:xp.ndarray, y:xp.ndarray) -> xp.ndarray:
+		"""Which points ``(x, y)`` at the aperture plane are inside the opening.
+
+		Parameters
+		----------
+		x, y : xp.ndarray
+			Lab-frame positions (metres).
+
+		Returns
+		-------
+		xp.ndarray
+			Boolean, broadcast of ``x`` and ``y``.
+
+		Raises
+		------
+		None
+		"""
+		if not self.is_rectangular:
+			return x**2 + y**2 <= self.radius**2
+		return (xp.abs(x) <= self.open_extent(0)) & (xp.abs(y) <= self.open_extent(1))
+
 	def apply_intensity(self, I:xp.ndarray, r0:xp.ndarray) -> xp.ndarray:
 		"""Zero the intensity of rays outside the aperture radius (the MASK).
 
@@ -3683,7 +3751,7 @@ class Aperture(Element):
 		"""
 		x = r0[:,columnByName("x")]
 		y = r0[:,columnByName("y")]
-		return I * (x**2 + y**2 <= self.radius**2) * getattr(self, "transmission", 1.0)
+		return I * self.passes(x, y) * getattr(self, "transmission", 1.0)
 
 	def transmitted_fraction(self, r0:xp.ndarray) -> float:
 		"""Smooth continuum estimate of the fraction of current this passes.
@@ -3723,9 +3791,11 @@ class Aperture(Element):
 			r0 = xp.asarray(r0) - offsets[0]
 		xmax = xp.amax(xp.abs(r0[:,columnByName("x")]))
 		ymax = xp.amax(xp.abs(r0[:,columnByName("y")]))
-		scale_x = 1.0 if xmax < self.radius else self.radius / xmax
-		scale_y = 1.0 if ymax < self.radius else self.radius / ymax
-		return float(scale_x * scale_y)*self.shape_factor
+		hx, hy = self.open_extent(0), self.open_extent(1)
+		scale_x = 1.0 if xmax < hx else hx / xmax
+		scale_y = 1.0 if ymax < hy else hy / ymax
+		# pi/4 turns a square grid of rays round; a rectangle needs no such factor.
+		return float(scale_x * scale_y) * (1.0 if self.is_rectangular else self.shape_factor)
 
 	def propagate_moments(self, mu:xp.ndarray, Sigma:xp.ndarray, closure=None) -> tuple:
 		"""Pass moments through unchanged (aperture is treated as non-truncating here).
@@ -3822,7 +3892,11 @@ class Aperture(Element):
 		if scaled:
 			s_x, s_y = axis_components(s)
 			px, py = s_x * dx, s_y * dy
-		T = aperture_transmission((ny, nx), px, py, self.radius).astype(complex)
+		if self.is_rectangular:
+			from .waveoptics import slit_transmission
+			T = slit_transmission((ny, nx), px, py, self.half_widths).astype(complex)
+		else:
+			T = aperture_transmission((ny, nx), px, py, self.radius).astype(complex)
 		# A transmission below 1 scales the passed flux, so the amplitude by its root.
 		T = T * float(getattr(self, "transmission", 1.0)) ** 0.5
 		if scaled:
@@ -5505,7 +5579,7 @@ class Prism(Element):
 			m[0,1] = self.radius * xp.sin(u)
 			m[1,0] = - xp.sin(u)/self.radius
 		else:
-			m = Drift.transfer_matrix(s)
+			m = Drift(length=s).transfer_matrix()
 
 		return fix_mat_dims(m,["x","xt","y","yt","z","E"])
 		

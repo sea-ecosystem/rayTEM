@@ -966,8 +966,9 @@ class MicroscopeSection(SealedAttributes, SEASerializable):
 				ix,ixt,iy,iyt = (columnByName(k) for k in ("x","xt","y","yt"))
 				for r,k in enumerate((ix,iy)):
 					extent = xp.abs(result.boundary_ray[r,k])
-					if extent > ele.radius:
-						result.boundary_ray[r,[ix,ixt,iy,iyt]] *= ele.radius/extent
+					limit = ele.open_extent(r) if hasattr(ele, "open_extent") else ele.radius
+					if extent > limit:
+						result.boundary_ray[r,[ix,ixt,iy,iyt]] *= limit/extent
 				# An aperture's transmission is current the rays do not sample; it
 				# scales what every later aperture's smooth fraction applies to.
 				I_initial = I_initial * float(getattr(ele, "transmission", 1.0))
