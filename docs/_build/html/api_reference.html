@@ -76,6 +76,9 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.elements.Aperture"><code class="docutils literal notranslate"><span class="pre">Aperture</span></code></a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.Aperture.apply_intensity"><code class="docutils literal notranslate"><span class="pre">Aperture.apply_intensity()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.Aperture.is_rectangular"><code class="docutils literal notranslate"><span class="pre">Aperture.is_rectangular</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.Aperture.open_extent"><code class="docutils literal notranslate"><span class="pre">Aperture.open_extent()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.Aperture.passes"><code class="docutils literal notranslate"><span class="pre">Aperture.passes()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.Aperture.phase_shift"><code class="docutils literal notranslate"><span class="pre">Aperture.phase_shift()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.Aperture.propagate_moments"><code class="docutils literal notranslate"><span class="pre">Aperture.propagate_moments()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#pySEA.rayTEM.elements.Aperture.transmitted_fraction"><code class="docutils literal notranslate"><span class="pre">Aperture.transmitted_fraction()</span></code></a></li>
@@ -390,6 +393,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.waveoptics.segment_block"><code class="docutils literal notranslate"><span class="pre">segment_block()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.waveoptics.segment_zero"><code class="docutils literal notranslate"><span class="pre">segment_zero()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.waveoptics.shift_phase"><code class="docutils literal notranslate"><span class="pre">shift_phase()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.waveoptics.slit_transmission"><code class="docutils literal notranslate"><span class="pre">slit_transmission()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.waveoptics.tilt_phase"><code class="docutils literal notranslate"><span class="pre">tilt_phase()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pySEA.rayTEM.waveoptics.transverse_coordinates"><code class="docutils literal notranslate"><span class="pre">transverse_coordinates()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#extended-summary">Extended summary</a></li>
@@ -710,7 +714,7 @@ aligned <code class="docutils literal notranslate"><span class="pre">C12</span><
 
 <dl class="py class">
 <dt class="sig sig-object py" id="pySEA.rayTEM.elements.Aperture">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pySEA.rayTEM.elements.</span></span><span class="sig-name descname"><span class="pre">Aperture</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calibration</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transmission</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pySEA/rayTEM/elements.html#Aperture"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.elements.Aperture" title="Link to this definition"></a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pySEA.rayTEM.elements.</span></span><span class="sig-name descname"><span class="pre">Aperture</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calibration</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transmission</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">half_widths</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pySEA/rayTEM/elements.html#Aperture"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.elements.Aperture" title="Link to this definition"></a></dt>
 <dd><p>Bases: <a class="reference internal" href="#pySEA.rayTEM.elements.Element" title="pySEA.rayTEM.elements.Element"><code class="xref py py-class docutils literal notranslate"><span class="pre">Element</span></code></a></p>
 <p>Aperture element class. An aperture MASKS the beam: rays outside the
 radius keep propagating geometrically but carry zero intensity from
@@ -722,6 +726,10 @@ field with the same transmission.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>name</strong> (<em>str</em><em>, </em><em>optional</em>) – Name of the Aperture, by default ‘’</p></li>
 <li><p><strong>radius</strong> (<em>float</em><em>, </em><em>optional</em>) – radius of the round aperture</p></li>
+<li><p><strong>half_widths</strong> (<em>Sequence</em><em>[</em><em>float</em><em> or </em><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><em>None</em></a><em>]</em><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">(half_width_x,</span> <span class="pre">half_width_y)</span></code> in metres: a <strong>rectangular</strong> aperture,
+such as a spectrometer’s beam trap (two-sided slit). <code class="docutils literal notranslate"><span class="pre">None</span></code> for an
+axis leaves that axis open, so <code class="docutils literal notranslate"><span class="pre">(5e-6,</span> <span class="pre">None)</span></code> is two blades closing
+in x only; an open axis is kept as <code class="docutils literal notranslate"><span class="pre">inf</span></code>. Given, it replaces <code class="docutils literal notranslate"><span class="pre">radius</span></code>; by default None (round).</p></li>
 <li><p><strong>calibration</strong> (<em>float</em><em>, </em><em>optional</em>) – linear scaling factor applied to the radius. e.g. nominally 2mm aperture but fitting tells us it is actually 1.95</p></li>
 <li><p><strong>position</strong> (<em>float</em><em>, </em><em>optional</em>) – The position of the element along the z-axis, by default 0</p></li>
 <li><p><strong>transmission</strong> (<em>float</em><em>, </em><em>optional</em>) – Fraction of the current inside the radius that the aperture passes,
@@ -741,6 +749,8 @@ later aperture’s smooth per-plane estimate applies to
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Aperture</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"GA1"</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">,</span> <span class="n">transmission</span><span class="o">=</span><span class="mi">1</span><span class="o">/</span><span class="mi">3000</span><span class="p">)</span><span class="o">.</span><span class="n">transmission</span>
 <span class="go">0.000333...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Aperture</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"EA2"</span><span class="p">,</span> <span class="n">half_widths</span><span class="o">=</span><span class="p">(</span><span class="mf">5e-6</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span><span class="o">.</span><span class="n">is_rectangular</span>
+<span class="go">True</span>
 </pre></div>
 </div>
 <dl class="py method">
@@ -784,6 +794,62 @@ in/out test.</p></li>
 </dd>
 </dl>
 </div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pySEA.rayTEM.elements.Aperture.is_rectangular">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_rectangular</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#pySEA.rayTEM.elements.Aperture.is_rectangular" title="Link to this definition"></a></dt>
+<dd><p>Whether this aperture is rectangular (<code class="xref py py-attr docutils literal notranslate"><span class="pre">half_widths</span></code> given) rather than round.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pySEA.rayTEM.elements.Aperture.open_extent">
+<span class="sig-name descname"><span class="pre">open_extent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/elements.html#Aperture.open_extent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.elements.Aperture.open_extent" title="Link to this definition"></a></dt>
+<dd><p>How far from the axis a ray may be along <code class="docutils literal notranslate"><span class="pre">axis</span></code> (0 x, 1 y) and pass.</p>
+<p>A round aperture’s is its radius on both axes; a rectangular one’s is
+that axis’s half width, infinite for an open axis.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>axis</strong> (<em>int</em>) – 0 for x, 1 for y.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Metres; <code class="docutils literal notranslate"><span class="pre">inf</span></code> for an open axis.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>None</strong> – </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pySEA.rayTEM.elements.Aperture.passes">
+<span class="sig-name descname"><span class="pre">passes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/elements.html#Aperture.passes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.elements.Aperture.passes" title="Link to this definition"></a></dt>
+<dd><p>Which points <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code> at the aperture plane are inside the opening.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>xp.ndarray</em>) – Lab-frame positions (metres).</p></li>
+<li><p><strong>y</strong> (<em>xp.ndarray</em>) – Lab-frame positions (metres).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Boolean, broadcast of <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>xp.ndarray</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>None</strong> – </p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -8603,6 +8669,47 @@ enters the other.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">moved</span> <span class="o">=</span> <span class="n">apply_phase</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">shift_phase</span><span class="p">((</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="s2">"scattering"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">np</span><span class="o">.</span><span class="n">unravel_index</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">moved</span><span class="p">))),</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
 <span class="go">(np.int64(4), np.int64(6))</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pySEA.rayTEM.waveoptics.slit_transmission">
+<span class="sig-prename descclassname"><span class="pre">pySEA.rayTEM.waveoptics.</span></span><span class="sig-name descname"><span class="pre">slit_transmission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shape</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">half_widths</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">antialias</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ndarray</span></span></span><a class="reference internal" href="_modules/pySEA/rayTEM/waveoptics.html#slit_transmission"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pySEA.rayTEM.waveoptics.slit_transmission" title="Link to this definition"></a></dt>
+<dd><p>A rectangular aperture’s transmission <span class="math notranslate nohighlight">\(|T| \in [0, 1]\)</span>: two blade pairs, either open.</p>
+<p>The rectangular counterpart of <a class="reference internal" href="#pySEA.rayTEM.waveoptics.aperture_transmission" title="pySEA.rayTEM.waveoptics.aperture_transmission"><code class="xref py py-func docutils literal notranslate"><span class="pre">aperture_transmission()</span></code></a>, for a beam trap
+or energy slit. Each axis gets the same one-pixel linear edge ramp, and the
+two multiply; an axis whose half width is <code class="docutils literal notranslate"><span class="pre">None</span></code> is open (<code class="docutils literal notranslate"><span class="pre">T</span> <span class="pre">=</span> <span class="pre">1</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>shape</strong> (<em>tuple</em><em> of </em><em>int</em>) – Field shape <code class="docutils literal notranslate"><span class="pre">(ny,</span> <span class="pre">nx)</span></code>.</p></li>
+<li><p><strong>dx</strong> (<em>float</em>) – Sample spacings (metres); physical spacings on the scaled path.</p></li>
+<li><p><strong>dy</strong> (<em>float</em>) – Sample spacings (metres); physical spacings on the scaled path.</p></li>
+<li><p><strong>half_widths</strong> (<em>Sequence</em><em>[</em><em>float</em><em> or </em><a class="reference internal" href="#pySEA.rayTEM.elements.SealedAttributes.None" title="pySEA.rayTEM.elements.SealedAttributes.None"><em>None</em></a><em>]</em>) – <code class="docutils literal notranslate"><span class="pre">(half_width_x,</span> <span class="pre">half_width_y)</span></code> in metres; <code class="docutils literal notranslate"><span class="pre">None</span></code> leaves an axis open.</p></li>
+<li><p><strong>antialias</strong> (<em>bool</em><em>, </em><em>optional</em>) – Edge-coverage transmission, by default True; <code class="docutils literal notranslate"><span class="pre">False</span></code> is binary.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Real transmission in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>, shape <code class="docutils literal notranslate"><span class="pre">shape</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>np.ndarray</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>None</strong> – </p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#pySEA.rayTEM.waveoptics.aperture_transmission" title="pySEA.rayTEM.waveoptics.aperture_transmission"><code class="xref py py-obj docutils literal notranslate"><span class="pre">aperture_transmission</span></code></a></dt><dd><p>The round aperture.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">slit_transmission</span><span class="p">((</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="mf">1e-6</span><span class="p">,</span> <span class="mf">1e-6</span><span class="p">,</span> <span class="p">(</span><span class="mf">2e-6</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(8, 8)</span>
 </pre></div>
 </div>
 </dd></dl>

@@ -115,6 +115,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
 
 
 <div class="viewcode-block" id="transverse_coordinates">
@@ -2597,6 +2598,58 @@
 		<span class="k">return</span> <span class="p">(</span><span class="n">r</span> <span class="o">&lt;=</span> <span class="n">radius</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
 	<span class="n">px</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">dx</span><span class="p">),</span> <span class="nb">abs</span><span class="p">(</span><span class="n">dy</span><span class="p">))</span>
 	<span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="mf">0.5</span> <span class="o">+</span> <span class="p">(</span><span class="n">radius</span> <span class="o">-</span> <span class="n">r</span><span class="p">)</span> <span class="o">/</span> <span class="n">px</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="slit_transmission">
+<a class="viewcode-back" href="../../../api_reference.html#pySEA.rayTEM.waveoptics.slit_transmission">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">slit_transmission</span><span class="p">(</span><span class="n">shape</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">,</span> <span class="n">dx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">dy</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">half_widths</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span>
+					  <span class="n">antialias</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">	</span><span class="sa">r</span><span class="sd">"""A rectangular aperture's transmission :math:`|T| \in [0, 1]`: two blade pairs, either open.</span>
+
+<span class="sd">	The rectangular counterpart of :func:`aperture_transmission`, for a beam trap</span>
+<span class="sd">	or energy slit. Each axis gets the same one-pixel linear edge ramp, and the</span>
+<span class="sd">	two multiply; an axis whose half width is ``None`` is open (``T = 1``).</span>
+
+<span class="sd">	Parameters</span>
+<span class="sd">	----------</span>
+<span class="sd">	shape : tuple of int</span>
+<span class="sd">		Field shape ``(ny, nx)``.</span>
+<span class="sd">	dx, dy : float</span>
+<span class="sd">		Sample spacings (metres); physical spacings on the scaled path.</span>
+<span class="sd">	half_widths : Sequence[float or None]</span>
+<span class="sd">		``(half_width_x, half_width_y)`` in metres; ``None`` leaves an axis open.</span>
+<span class="sd">	antialias : bool, optional</span>
+<span class="sd">		Edge-coverage transmission, by default True; ``False`` is binary.</span>
+
+<span class="sd">	Returns</span>
+<span class="sd">	-------</span>
+<span class="sd">	np.ndarray</span>
+<span class="sd">		Real transmission in ``[0, 1]``, shape ``shape``.</span>
+
+<span class="sd">	Raises</span>
+<span class="sd">	------</span>
+<span class="sd">	None</span>
+
+<span class="sd">	See Also</span>
+<span class="sd">	--------</span>
+<span class="sd">	aperture_transmission : The round aperture.</span>
+
+<span class="sd">	Examples</span>
+<span class="sd">	--------</span>
+<span class="sd">	&gt;&gt;&gt; slit_transmission((8, 8), 1e-6, 1e-6, (2e-6, None)).shape</span>
+<span class="sd">	(8, 8)</span>
+<span class="sd">	"""</span>
+	<span class="n">X</span><span class="p">,</span> <span class="n">Y</span> <span class="o">=</span> <span class="n">transverse_coordinates</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">)</span>
+	<span class="n">T</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
+	<span class="k">for</span> <span class="n">coordinate</span><span class="p">,</span> <span class="n">pitch</span><span class="p">,</span> <span class="n">width</span> <span class="ow">in</span> <span class="p">((</span><span class="n">X</span><span class="p">,</span> <span class="n">dx</span><span class="p">,</span> <span class="n">half_widths</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="p">(</span><span class="n">Y</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">half_widths</span><span class="p">[</span><span class="mi">1</span><span class="p">])):</span>
+		<span class="k">if</span> <span class="n">width</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">np</span><span class="o">.</span><span class="n">isinf</span><span class="p">(</span><span class="n">width</span><span class="p">):</span>
+			<span class="k">continue</span>
+		<span class="k">if</span> <span class="n">antialias</span><span class="p">:</span>
+			<span class="n">T</span> <span class="o">=</span> <span class="n">T</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="mf">0.5</span> <span class="o">+</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">width</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">coordinate</span><span class="p">))</span> <span class="o">/</span> <span class="nb">abs</span><span class="p">(</span><span class="n">pitch</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+		<span class="k">else</span><span class="p">:</span>
+			<span class="n">T</span> <span class="o">=</span> <span class="n">T</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">coordinate</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">width</span><span class="p">)</span>
+	<span class="k">return</span> <span class="n">T</span></div>
 
 
 
