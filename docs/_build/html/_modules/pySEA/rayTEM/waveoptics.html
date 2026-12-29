@@ -117,7 +117,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">.seashells</span><span class="w"> </span><span class="kn">import</span> <span class="n">array_backend</span><span class="p">,</span> <span class="n">wave_array</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.seashells</span><span class="w"> </span><span class="kn">import</span> <span class="n">array_backend</span><span class="p">,</span> <span class="n">as_ndarray</span>
 
 
 <div class="viewcode-block" id="transverse_coordinates">
@@ -3210,8 +3210,9 @@
 <span class="sd">		ValueError</span>
 <span class="sd">			If ``field`` does not have the planned shape.</span>
 <span class="sd">		"""</span>
-		<span class="k">if</span> <span class="n">array_backend</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">array_backend</span><span class="o">.</span><span class="n">_is_tensor</span><span class="p">(</span><span class="n">wave_array</span><span class="p">(</span><span class="n">field</span><span class="p">)):</span>
-			<span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_apply_backend</span><span class="p">(</span><span class="n">wave_array</span><span class="p">(</span><span class="n">field</span><span class="p">))</span>
+		<span class="n">field</span> <span class="o">=</span> <span class="n">as_ndarray</span><span class="p">(</span><span class="n">field</span><span class="p">)[</span><span class="o">...</span><span class="p">]</span>
+		<span class="k">if</span> <span class="n">array_backend</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">array_backend</span><span class="o">.</span><span class="n">_is_tensor</span><span class="p">(</span><span class="n">field</span><span class="p">):</span>
+			<span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_apply_backend</span><span class="p">(</span><span class="n">field</span><span class="p">)</span>
 		<span class="n">f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">field</span><span class="p">)</span>
 		<span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
 			<span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CollinsPlan was planned for shape </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">; got </span><span class="si">{</span><span class="n">f</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
@@ -3440,8 +3441,9 @@
 <span class="sd">	--------</span>
 <span class="sd">	collins_field_at : The complex field at points.</span>
 <span class="sd">	"""</span>
-	<span class="k">if</span> <span class="n">array_backend</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">array_backend</span><span class="o">.</span><span class="n">_is_tensor</span><span class="p">(</span><span class="n">wave_array</span><span class="p">(</span><span class="n">field</span><span class="p">)):</span>
-		<span class="k">return</span> <span class="n">_collins_backend_intensity</span><span class="p">(</span><span class="n">wave_array</span><span class="p">(</span><span class="n">field</span><span class="p">),</span> <span class="n">lattice</span><span class="p">,</span> <span class="n">center</span><span class="p">,</span> <span class="n">shape</span><span class="p">,</span> <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">grid_center</span><span class="p">)</span>
+	<span class="n">field</span> <span class="o">=</span> <span class="n">as_ndarray</span><span class="p">(</span><span class="n">field</span><span class="p">)[</span><span class="o">...</span><span class="p">]</span>
+	<span class="k">if</span> <span class="n">array_backend</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">array_backend</span><span class="o">.</span><span class="n">_is_tensor</span><span class="p">(</span><span class="n">field</span><span class="p">):</span>
+		<span class="k">return</span> <span class="n">_collins_backend_intensity</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">lattice</span><span class="p">,</span> <span class="n">center</span><span class="p">,</span> <span class="n">shape</span><span class="p">,</span> <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">grid_center</span><span class="p">)</span>
 	<span class="n">f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">field</span><span class="p">)</span>
 	<span class="n">ny</span><span class="p">,</span> <span class="n">nx</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">shape</span>
 	<span class="n">rows</span><span class="p">,</span> <span class="n">cols</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
