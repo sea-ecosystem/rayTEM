@@ -38,7 +38,7 @@ from typing import Any, Sequence
 
 import numpy as np
 
-from .seashells import array_backend, wave_array
+from .seashells import array_backend
 
 from .seashells import as_collins_wavefield, make_collins_wavefield_signal, read_collins_wavefield
 from .waveoptics import CollinsPlan
@@ -424,7 +424,7 @@ class CollinsTransfer:
 		"""
 		wave = as_collins_wavefield(signal)
 		f, L, x0, t0, Q, wavelength, z = read_collins_wavefield(wave)
-		f = wave_array(f)
+		f = f[...]
 		z = 0.0 if z is None else float(z)
 		name = getattr(wave, "name", "collins wavefield") or "collins wavefield"
 		for index, (kind, item, length) in enumerate(self.steps):

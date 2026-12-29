@@ -26,7 +26,7 @@ from __future__ import annotations
 import numpy as np
 from collections.abc import Sequence
 
-from .seashells import array_backend, wave_array
+from .seashells import array_backend, as_ndarray
 
 
 def transverse_coordinates(shape: tuple, dx: float, dy: float) -> tuple:
@@ -3001,8 +3001,9 @@ class CollinsPlan:
 		ValueError
 			If ``field`` does not have the planned shape.
 		"""
-		if array_backend is not None and array_backend._is_tensor(wave_array(field)):
-			return self._apply_backend(wave_array(field))
+		field = as_ndarray(field)[...]
+		if array_backend is not None and array_backend._is_tensor(field):
+			return self._apply_backend(field)
 		f = np.asarray(field)
 		if f.shape != self.shape:
 			raise ValueError(f"CollinsPlan was planned for shape {self.shape}; got {f.shape}.")
@@ -3221,8 +3222,9 @@ def collins_intensity_on_grid(field: np.ndarray, lattice, center, shape: tuple, 
 	--------
 	collins_field_at : The complex field at points.
 	"""
-	if array_backend is not None and array_backend._is_tensor(wave_array(field)):
-		return _collins_backend_intensity(wave_array(field), lattice, center, shape, dx, dy, grid_center)
+	field = as_ndarray(field)[...]
+	if array_backend is not None and array_backend._is_tensor(field):
+		return _collins_backend_intensity(field, lattice, center, shape, dx, dy, grid_center)
 	f = np.asarray(field)
 	ny, nx = f.shape
 	rows, cols = int(shape[0]), int(shape[1])
