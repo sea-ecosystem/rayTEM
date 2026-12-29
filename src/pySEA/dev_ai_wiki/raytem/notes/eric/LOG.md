@@ -2,6 +2,12 @@
 
 Newest entries at top.
 
+## 2026-12-28 — [Done] Torch waves through Collins propagation, on dev
+**Goal:** a sea-scatter exit wave stays a Torch array from the sample to the detector.
+**Why:** the commit (`fd4c37e`, 2026-12-21) was only on `main`; Eric (2026-12-28): we work only in dev. Applied by itself, not by merging `main`, which reverts the physical-wave work.
+- [x] `seashells.wave_array`, Torch paths in `CollinsPlan`, `CollinsTransfer` and `collins_intensity_on_grid`; `tests/test_collins_backend.py`
+**Outcome:** rayTEM's wave tests pass, and sea-scatter's optics test runs again.
+
 ## 2026-12-18 — [Done] Rectangular apertures (beam trap)
 **Goal:** an `Aperture` can be a rectangle, `half_widths=(x, y)`, either axis open, for the spectrometer's beam trap.
 **Why:** Eric (2026-12-18): the beam trap is a two-sided rectangular aperture, its short axis sometimes adjustable; rayTEM's aperture was round only.
