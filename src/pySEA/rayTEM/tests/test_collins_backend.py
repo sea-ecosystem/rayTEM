@@ -4,7 +4,7 @@ import pytest
 from pySEA.rayTEM.waveoptics import CollinsPlan,collins_intensity_on_grid
 from pySEA.rayTEM.collins import CollinsTransfer
 from pySEA.rayTEM import Drift,Lens
-from pySEA.rayTEM.seashells import make_wavefield_signal,read_collins_wavefield
+from pySEA.rayTEM.seashells import make_wavefield_signal
 
 
 def test_tensor_collins_near_far_and_detector_sampling():
@@ -30,6 +30,4 @@ def test_signal_handoff_keeps_tensor_wave():
     field=torch.ones((16,16),dtype=torch.complex128)
     wave=make_wavefield_signal(field,2e-10,2e-10,2.5e-12)
     out=CollinsTransfer([Drift(length=1e-7),Lens(focal_length=1e-3)]).apply(wave)
-    data,*_=read_collins_wavefield(out)
-    from pySEA.rayTEM.seashells import wave_array
-    assert isinstance(wave_array(data),torch.Tensor)
+    assert isinstance(out.data[...],torch.Tensor)

@@ -2,6 +2,12 @@
 
 Newest entries at top.
 
+## 2026-12-28 — [Done] `wave_array` removed
+**Goal:** waves are used as Signals, or through `.data`, like everywhere else in pySEA.
+**Why:** Eric, 2026-12-28: a helper to get a Signal's array breaks the usual behaviour.
+- [x] builders and Collins code read `[...]`; `CollinsPlan.apply` and `collins_intensity_on_grid` also take a Signal; new `tests/test_wave_signals_as_arrays.py`; two tests updated with Eric's OK
+**Outcome:** all rayTEM tests pass with NumPy and Torch. Seen in sea-eco, not changed: with a Torch wave, `backend.fftn(signal.data)` and `backend.sum(signal)` give NumPy arrays.
+
 ## 2026-12-28 — [Done] Torch waves through Collins propagation, on dev
 **Goal:** a sea-scatter exit wave stays a Torch array from the sample to the detector.
 **Why:** the commit (`fd4c37e`, 2026-12-21) was only on `main`; Eric (2026-12-28): we work only in dev. Applied by itself, not by merging `main`, which reverts the physical-wave work.

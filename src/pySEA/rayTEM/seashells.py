@@ -317,7 +317,7 @@ def make_wavefield_signal(data, dx, dy, wavelength, z=None, name="wavefield", ma
 	read_wavefield : Inverse accessor returning ``(data, dx, dy, wavelength, z)``.
 	"""
 	import numpy as _np
-	data = wave_array(data)
+	data = data[...]  # the samples of a Signal's .data; an array is unchanged
 	if not sea_available:
 		warn("sea_eco is not installed; make_wavefield_signal returns a lightweight "
 			 "_Wavefield fallback (no .sea serialization).")
@@ -467,8 +467,7 @@ def make_screen_phase_signal(data, dx, dy, name="phase screen"):
 	make_kernel_phase_signal : Reciprocal-space counterpart.
 	phase_space_of : Reads the domain tag back.
 	"""
-	import numpy as _np
-	data = wave_array(data)
+	data = data[...]  # the samples of a Signal's .data; an array is unchanged
 	if not sea_available:
 		return _Phase(data, "position", name)
 	ny, nx = data.shape[-2:]
@@ -512,7 +511,7 @@ def make_kernel_phase_signal(data, fx, fy, name="propagator phase"):
 	phase_space_of : Reads the domain tag back.
 	"""
 	import numpy as _np
-	data = wave_array(data)
+	data = data[...]  # the samples of a Signal's .data; an array is unchanged
 	if not sea_available:
 		return _Phase(data, "scattering", name)
 	fxdim = _Dimension(name="f_x", space="scattering", scale=1, offset=0, size=len(fx),
@@ -774,7 +773,7 @@ def make_scaled_wavefield_signal(U, dxi, deta, wavelength, s, R, tau, z=None,
 	make_wavefield_signal : The physical (unscaled) wavefield factory.
 	"""
 	import numpy as _np
-	U = wave_array(U)
+	U = U[...]  # the samples of a Signal's .data; an array is unchanged
 	if not sea_available:
 		warn("sea_eco is not installed; make_scaled_wavefield_signal returns a "
 			 "lightweight _ScaledWavefield fallback (no .sea serialization).")
@@ -982,7 +981,7 @@ def make_scaled_wave_signalset(U, dxi, deta, wavelength, s, R, tau, z, tags=None
 	if not sea_available:
 		warn("sea_eco is not installed; make_scaled_wave_signalset requires sea_eco and returns None.")
 		return None
-	U = wave_array(U)
+	U = U[...]  # the samples of a Signal's .data; an array is unchanged
 	n_planes, neta, nxi = U.shape
 	zvals = _np.asarray(z, dtype=float)
 	zscale = float(zvals[1] - zvals[0]) if len(zvals) > 1 else 1.0
@@ -2102,7 +2101,7 @@ def make_collins_wavefield_signal(data, lattice, center, tilt, curvature, wavele
 	as_collins_wavefield : Convert a fixed or scaled wavefield.
 	"""
 	import numpy as _np
-	data = wave_array(data)
+	data = data[...]  # the samples of a Signal's .data; an array is unchanged
 	L = _np.asarray(lattice, dtype=float).reshape(2, 2)
 	x0 = _np.asarray(center, dtype=float).reshape(2)
 	t0 = _np.asarray(tilt, dtype=float).reshape(2)
@@ -2192,36 +2191,13 @@ def as_collins_wavefield(signal):
 		U, dxi, deta, wavelength, s, R, _tau, z = read_scaled_wavefield(signal)
 		s_x, s_y = (s if isinstance(s, (tuple, list)) else (s, s))
 		R_x, R_y = (R if isinstance(R, (tuple, list)) else (R, R))
-		U = wave_array(U)
 		if U.ndim != 2:
 			raise ValueError("as_collins_wavefield converts one plane; got a stack.")
 		Q = _np.diag([0.0 if not _np.isfinite(R_x) else 1.0 / R_x, 0.0 if not _np.isfinite(R_y) else 1.0 / R_y])
 		return make_collins_wavefield_signal(U / _np.sqrt(abs(s_x * s_y)), _np.diag([s_x * dxi, s_y * deta]),
 											 (0.0, 0.0), (0.0, 0.0), Q, wavelength, z=z, name=name)
 	data, dx, dy, wavelength, z = read_wavefield(signal)
-	data = wave_array(data)
 	if data.ndim != 2:
 		raise ValueError("as_collins_wavefield converts one plane; got a stack.")
 	return make_collins_wavefield_signal(data, _np.diag([dx, dy]), (0.0, 0.0), (0.0, 0.0),
 										 _np.zeros((2, 2)), wavelength, z=z, name=name)
-
-
-def wave_array(value):
-    """Read a wave's samples without moving tensors to the host.
-
-    Parameters
-    ----------
-    value : array-like
-        Wave samples or a SEA lazy array view.
-
-    Returns
-    -------
-    array-like
-        Existing NumPy/Torch samples. Metadata arrays remain host-side.
-    """
-    import numpy as np
-    if hasattr(value, '_read'):
-        value = value._read()
-    if array_backend is not None and array_backend._is_tensor(value):
-        return value
-    return np.asarray(value)
